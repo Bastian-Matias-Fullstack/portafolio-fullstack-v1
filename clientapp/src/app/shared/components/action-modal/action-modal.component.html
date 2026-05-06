@@ -1,0 +1,53 @@
+<div class="action-modal-backdrop" (click)="onCancel()">
+  <div
+    class="action-modal action-modal-window"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="config.title"
+  >
+    <div class="action-modal-header">
+      <h3>{{ config.title }}</h3>
+    </div>
+
+    <div class="action-modal-body">
+      <p *ngIf="config.message">{{ config.message }}</p>
+
+      <ng-container *ngIf="config.requireInput">
+        <!-- multiline (comentario) -->
+        <textarea
+          *ngIf="config.multiline; else singleLine"
+          [(ngModel)]="inputValue"
+          [placeholder]="config.placeholder || ''"
+          class="action-modal-input"
+          rows="3"
+        ></textarea>
+
+        <!-- single line (cliente, etc.) -->
+        <ng-template #singleLine>
+          <input
+            [(ngModel)]="inputValue"
+            [placeholder]="config.placeholder || ''"
+            class="action-modal-input"
+            type="text"
+          />
+        </ng-template>
+      </ng-container>
+    </div>
+
+    <div class="action-modal-footer">
+      <button class="btn ghost" type="button" (click)="onCancel()">
+        {{ config.cancelText || 'Cancelar' }}
+      </button>
+
+      <button
+        class="btn primary"
+        type="button"
+        (click)="onConfirm()"
+        [disabled]="config.requireInput && !inputValue.trim()"
+      >
+        {{ config.confirmText || 'Guardar' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,553 @@
+<!-- =========================================================
+     MODAL DEMO EMPRESARIAL (VENTANA SIMULADA PREMIUM)
+========================================================= -->
+<div class="demo-modal-backdrop" (click)="closeDemo()">
+  <div  class="demo-modal-window"  data-scroll-lock-allow-y  (click)="$event.stopPropagation()">
+
+<!-- HEADER -->
+<div class="demo-modal-header">
+  <div class="demo-header-left">
+    <div class="demo-header-dots">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+
+    <div class="demo-header-text">
+      <h2>Demostración · Sistema Interno Empresarial</h2>
+      <p>Sistema interno simulado para gestión de casos, roles e informes.</p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="demo-close-btn"
+    aria-label="Cerrar demostración empresarial"
+    (click)="closeDemo()">
+    ✕
+  </button>
+</div>
+
+<!-- TABS -->
+<div class="demo-tabs" data-scroll-lock-allow-x>
+  <button
+    class="demo-tab"
+    type="button"
+    [class.active]="activeDemoView === 'resumen'"
+    (click)="setDemoView('resumen')">
+    Resumen
+  </button>
+
+  <button
+    class="demo-tab"
+    type="button"
+    [class.active]="activeDemoView === 'login'"
+    (click)="setDemoView('login')">
+    Acceso
+  </button>
+
+  <button
+    class="demo-tab"
+    type="button"
+    [class.active]="activeDemoView === 'dashboard'"
+    (click)="setDemoView('dashboard')">
+    Panel
+  </button>
+
+  <button
+    class="demo-tab"
+    type="button"
+    [class.active]="activeDemoView === 'casos'"
+    (click)="setDemoView('casos')">
+    Casos
+  </button>
+
+  <button
+    class="demo-tab"
+    type="button"
+    [class.active]="activeDemoView === 'roles'"
+    (click)="setDemoView('roles')">
+    Roles
+  </button>
+
+  <button
+    class="demo-tab"
+    type="button"
+    [class.active]="activeDemoView === 'reportes'"
+    (click)="setDemoView('reportes')">
+    Informes
+  </button>
+</div>
+
+<div class="demo-tabs-scroll-cue" aria-hidden="true"></div>
+
+    <!-- CONTENT AREA -->
+    <div class="demo-modal-content">
+
+      <!-- RESUMEN -->
+      <div *ngIf="activeDemoView === 'resumen'">
+        <h3>Visión general del sistema</h3>
+        <p>
+          Este sistema interno permite gestionar casos, usuarios, permisos y operaciones,
+          manteniendo trazabilidad completa y control de estados para las áreas jurídicas,
+          operativas o de servicio.
+        </p>
+
+        <div class="demo-summary-grid">
+          <ul>
+            <li>Inicio de sesión seguro con control de roles.</li>
+            <li>Gestión de solicitudes, casos y tareas internas.</li>
+            <li>Panel con métricas clave de la operación.</li>
+            <li>Histórico detallado de cada acción registrada.</li>
+          </ul>
+
+          <div class="demo-summary-box">
+            <h4>Modular y escalable</h4>
+            <p>El sistema se organiza por módulos internos: Casos, Usuarios, Roles, Reportes y Auditoría.</p>
+            <p class="chip">Arquitectura limpia · .NET + Angular</p>
+          </div>
+        </div>
+<div class="demo-deep-link">
+  <button
+    class="demo-deep-link-btn"
+      (mouseenter)="precalentarLegalApp()"
+        (focus)="precalentarLegalApp()"
+          (touchstart)="precalentarLegalApp()"
+    (click)="openTechnicalProfileReference()"
+    [disabled]="isOpeningTechnicalDemo">
+    <span *ngIf="!isOpeningTechnicalDemo">Explorar demo técnica completa →</span>
+
+    <span *ngIf="isOpeningTechnicalDemo" class="demo-deep-link-loading">
+      <span class="demo-deep-link-spinner"></span>
+      Preparando demo técnica...
+    </span>
+  </button>
+</div>
+
+        <p class="demo-footnote">
+          *Esta demostración representa cómo se vería un sistema empresarial real desarrollado a medida.*
+        </p>
+      </div>
+
+      <!-- LOGIN / ACCESO -->
+<div *ngIf="activeDemoView === 'login'">
+  <h3>Pantalla de inicio de sesión</h3>
+
+  <p class="login-description">
+    Acceso seguro al sistema mediante autenticación corporativa y asignación de roles.
+    Los permisos se aplican automáticamente según el perfil del usuario.
+  </p>
+
+  <div class="mock-window login-window">
+
+    <div class="login-field">
+      <span class="field-label">Correo corporativo</span>
+      <div class="field-box icon-left">
+        <span class="input-icon">@</span>
+      </div>
+    </div>
+
+    <div class="login-field">
+      <span class="field-label">Contraseña</span>
+      <div class="field-box icon-left">
+        <span class="input-icon">●●●</span>
+      </div>
+    </div>
+
+<div class="login-footer">
+  <div class="remember-pill"></div>
+  <div class="login-btn-wrapper" (click)="simulateLogin()">
+    <div class="mock-button login-btn">
+      <span *ngIf="!isLoading && !loginSuccess">Iniciar sesión</span>
+      <span *ngIf="isLoading" class="loader"></span>
+      <span *ngIf="loginSuccess">✔ Acceso permitido</span>
+    </div>
+  </div>
+</div>
+    <div class="login-error">
+      <span class="error-icon">!</span>
+      <span>Error simulado · Credenciales incorrectas</span>
+    </div>
+  </div>
+  <ul class="demo-bullets">
+    <li>Autenticación con políticas de seguridad corporativa.</li>
+    <li>Roles: Administrador, Supervisor, Operador.</li>
+<li>Preparado para incorporar doble validación según el alcance y nivel de seguridad requerido.</li>  </ul>
+</div>
+      <!-- DASHBOARD / PANEL -->
+      <div *ngIf="activeDemoView === 'dashboard'">
+        <h3>Panel de métricas operativas</h3>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <p class="kpi-label">Casos activos</p>
+            <div class="kpi-main">
+              <span class="kpi-value">14</span>
+              <span class="kpi-trend positive">+12%</span>
+            </div>
+            <p class="kpi-sub">Respecto a la semana anterior.</p>
+          </div>
+
+          <div class="kpi-card">
+            <p class="kpi-label">Solicitudes en revisión</p>
+            <div class="kpi-main">
+              <span class="kpi-value">5</span>
+              <span class="kpi-trend neutral">=</span>
+            </div>
+            <p class="kpi-sub">Revisión en curso por el área jurídica.</p>
+          </div>
+
+          <div class="kpi-card">
+            <p class="kpi-label">Casos cerrados</p>
+            <div class="kpi-main">
+              <span class="kpi-value">32</span>
+              <span class="kpi-trend positive">+21%</span>
+            </div>
+            <p class="kpi-sub">Casos resueltos este mes.</p>
+          </div>
+        </div>
+
+        <div class="demo-chart-wrapper">
+          <div class="demo-chart">
+            <div class="chart-bar bar-1"></div>
+            <div class="chart-bar bar-2"></div>
+            <div class="chart-bar bar-3"></div>
+            <div class="chart-bar bar-4"></div>
+            <div class="chart-bar bar-5"></div>
+          </div>
+          <p class="demo-chart-caption">Tendencia de casos por semana (simulado)</p>
+        </div>
+      </div>
+<div *ngIf="activeDemoView === 'casos'">
+  <h3>Gestión de Casos</h3>
+
+  <p class="demo-hint">
+    Flujo simulado de gestión interna (datos no persistentes).
+  </p>
+
+  <div class="cases-toolbar">
+    <input
+      type="text"
+      placeholder="Buscar por ID o cliente"
+      [(ngModel)]="searchTerm"
+      class="cases-search" />
+
+    <button
+      class="action-btn primary"
+      type="button"
+      (click)="agregarCaso()">
+      + Nuevo caso
+    </button>
+  </div>
+
+  <div class="cases-desktop">
+    <div class="demo-table">
+      <div class="demo-table-header">
+        <span>#</span>
+        <span>Cliente</span>
+        <span>Tipo</span>
+        <span>Estado</span>
+        <span>Fecha</span>
+        <span>Comentario</span>
+        <span>Acciones</span>
+      </div>
+
+      <div
+        class="demo-table-row"
+        *ngFor="let caso of casosFiltrados">
+        <span>{{ caso.id }}</span>
+        <span>{{ caso.cliente }}</span>
+        <span>{{ caso.tipo }}</span>
+
+        <span>
+          <span
+            class="status-pill"
+            [ngClass]="{
+              'status-pending': caso.estado === 'Pendiente',
+              'status-review': caso.estado === 'En revisión',
+              'status-closed': caso.estado === 'Cerrado'
+            }">
+            {{ caso.estado }}
+          </span>
+        </span>
+
+        <span>Fecha demo</span>
+        <span>
+          <ng-container *ngIf="caso.comentario; else sinComentarioDesktop">
+            {{ caso.comentario | slice:0:30 }}{{ caso.comentario.length > 30 ? '…' : '' }}
+          </ng-container>
+
+          <ng-template #sinComentarioDesktop>
+            <span class="muted">—</span>
+          </ng-template>
+        </span>
+
+        <span class="case-actions">
+          <button
+            class="action-btn primary"
+            type="button"
+            (click)="abrirDetalleCaso(caso)">
+            Ver
+          </button>
+
+          <ng-container *ngIf="caso.estado === 'Pendiente'">
+            <button
+              class="action-btn ghost"
+              type="button"
+              (click)="iniciarRevision(caso)">
+              Iniciar revisión
+            </button>
+
+            <button
+              class="action-btn danger"
+              type="button"
+              (click)="rechazarCaso(caso)">
+              Rechazar
+            </button>
+          </ng-container>
+
+          <ng-container *ngIf="caso.estado === 'En revisión'">
+            <button
+              class="action-btn ghost"
+              type="button"
+              (click)="comentarCaso(caso)">
+              Comentar
+            </button>
+
+            <button
+              class="action-btn danger"
+              type="button"
+              (click)="cerrarCaso(caso)">
+              Cerrar
+            </button>
+          </ng-container>
+
+          <ng-container *ngIf="caso.estado === 'Cerrado'">
+            <button
+              class="action-btn ghost"
+              type="button"
+              (click)="exportarCasoPDF(caso)">
+              PDF
+            </button>
+
+            <button
+              class="action-btn danger"
+              type="button"
+              (click)="eliminarCaso(caso)">
+              Eliminar
+            </button>
+          </ng-container>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cases-mobile">
+    <div class="demo-cases-mobile-list">
+      <div
+        class="demo-case-card"
+        *ngFor="let caso of casosFiltrados">
+
+        <div class="demo-case-id">{{ caso.id }}</div>
+        <div class="demo-case-client">{{ caso.cliente }}</div>
+        <div class="demo-case-type">{{ caso.tipo }}</div>
+
+        <div class="demo-case-status">
+          <span
+            class="status-pill"
+            [ngClass]="{
+              'status-pending': caso.estado === 'Pendiente',
+              'status-review': caso.estado === 'En revisión',
+              'status-closed': caso.estado === 'Cerrado'
+            }">
+            {{ caso.estado }}
+          </span>
+        </div>
+
+        <div class="demo-case-date">Fecha demo</div>
+        <div class="demo-case-comment">
+          <ng-container *ngIf="caso.comentario; else sinComentarioMobile">
+            {{ caso.comentario | slice:0:50 }}{{ caso.comentario.length > 50 ? '…' : '' }}
+          </ng-container>
+
+          <ng-template #sinComentarioMobile>—</ng-template>
+        </div>
+
+        <div class="case-actions">
+          <button
+            class="action-btn primary"
+            type="button"
+            (click)="abrirDetalleCaso(caso)">
+            Ver
+          </button>
+
+          <ng-container *ngIf="caso.estado === 'Pendiente'">
+            <button
+              class="action-btn ghost"
+              type="button"
+              (click)="iniciarRevision(caso)">
+              Iniciar revisión
+            </button>
+
+            <button
+              class="action-btn danger"
+              type="button"
+              (click)="rechazarCaso(caso)">
+              Rechazar
+            </button>
+          </ng-container>
+
+          <ng-container *ngIf="caso.estado === 'En revisión'">
+            <button
+              class="action-btn ghost"
+              type="button"
+              (click)="comentarCaso(caso)">
+              Comentar
+            </button>
+
+            <button
+              class="action-btn danger"
+              type="button"
+              (click)="cerrarCaso(caso)">
+              Cerrar
+            </button>
+          </ng-container>
+
+          <ng-container *ngIf="caso.estado === 'Cerrado'">
+            <button
+              class="action-btn ghost"
+              type="button"
+              (click)="exportarCasoPDF(caso)">
+              PDF
+            </button>
+
+            <button
+              class="action-btn danger"
+              type="button"
+              (click)="eliminarCaso(caso)">
+              Eliminar
+            </button>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <!-- ROLES -->
+      <div *ngIf="activeDemoView === 'roles'">
+        <h3>Roles y permisos</h3>
+
+        <div class="role-grid">
+          <div class="role-card">
+            <div class="role-icon admin"></div>
+            <div class="role-body">
+              <h4>Administrador</h4>
+              <ul>
+                <li>Acceso total a configuraciones y reportes.</li>
+                <li>Gestión de usuarios y permisos.</li>
+                <li>Puede ver y auditar todas las acciones.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role-card">
+            <div class="role-icon supervisor"></div>
+            <div class="role-body">
+              <h4>Supervisor</h4>
+              <ul>
+                <li>Aprueba o rechaza casos.</li>
+                <li>Supervisa tiempos de respuesta.</li>
+                <li>Acceso a reportes resumidos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role-card">
+            <div class="role-icon operator"></div>
+            <div class="role-body">
+              <h4>Operador</h4>
+              <ul>
+                <li>Gestiona tareas internas asignadas.</li>
+                <li>Actualiza estados y comentarios.</li>
+                <li>Acceso sólo a su bandeja de trabajo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFORMES -->
+      <div *ngIf="activeDemoView === 'reportes'">
+  <h3>Informes y análisis</h3>
+
+  <p class="report-intro">
+    Este módulo permite obtener visibilidad completa del rendimiento operativo: creación de casos,
+    tiempos de resolución, productividad de áreas y tendencias históricas.  
+    Ideal para supervisores, jefaturas o áreas de control interno.
+  </p>
+
+  <div class="report-layout">
+
+    <!-- Gráfico simulado -->
+    <div class="mock-report report-chart">
+      <div class="chart-line"></div>
+      <div class="chart-point p1"></div>
+      <div class="chart-point p2"></div>
+      <div class="chart-point p3"></div>
+      <div class="chart-point p4"></div>
+      <div class="chart-point p5"></div>
+    </div>
+
+    <!-- Lateral -->
+    <div class="report-side">
+
+      <div class="kpi-mini">
+        <p class="kpi-label">Casos creados este mes</p>
+        <p class="kpi-value">22</p>
+        <p class="kpi-note">↑ 8% respecto al mes anterior</p>
+      </div>
+
+      <div class="kpi-mini">
+        <p class="kpi-label">Tasa de cierre</p>
+        <p class="kpi-value">74%</p>
+        <p class="kpi-note">Objetivo mínimo: 70%</p>
+      </div>
+
+      <div class="kpi-mini">
+        <p class="kpi-label">Tiempo promedio de resolución</p>
+        <p class="kpi-value">3,2 días</p>
+        <p class="kpi-note">Meta óptima: 2,5 días</p>
+      </div>
+
+      <div class="kpi-mini">
+        <p class="kpi-label">Áreas con mayor carga</p>
+        <p class="kpi-sub">• Jurídico (37%)</p>
+        <p class="kpi-sub">• Operaciones (33%)</p>
+        <p class="kpi-sub">• Atención (30%)</p>
+      </div>
+
+<button
+  class="btn-export-pdf"
+  type="button"
+  (click)="exportMonthlyReport()">
+  Exportar informe mensual (PDF)
+</button>
+    </div>
+  </div>
+</div>
+<app-action-modal
+  *ngIf="showActionModal"
+  [config]="actionModalConfig"
+  (confirm)="onActionConfirm($event)"
+  (cancel)="showActionModal = false">
+</app-action-modal>
+  </div>
+</div>
+</div>
+
+<app-caso-detalle-modal
+  *ngIf="showCasoDetalle"
+  [caso]="casoSeleccionado"
+  (close)="cerrarDetalleCaso()">
+</app-caso-detalle-modal>
+
+

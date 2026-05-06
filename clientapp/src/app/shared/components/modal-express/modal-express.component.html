@@ -1,0 +1,456 @@
+<div class="overlay" (click)="cerrarModal()"></div>
+
+<div class="modal" (click)="$event.stopPropagation()">
+  <header class="modal-header">
+    <div>
+      <h2>{{ serviceLabel }}</h2>
+      <p class="modal-sub">
+Completa estos datos para revisar si tu caso califica como Express y darte el siguiente paso de alcance, tiempo y valor.
+      </p>
+    </div>
+
+<button  class="close-btn"  type="button"  aria-label="Cerrar solicitud express"  (click)="cerrarModal()">✕</button>
+</header>
+
+<div class="modal-body" data-scroll-lock-allow>
+    <!-- BASE -->
+    <label class="field">
+      <span>Nombre *</span>
+<input  [(ngModel)]="nombre"  type="text"  placeholder="Tu nombre"  autocomplete="name"/>   
+ </label>
+
+    <label class="field">
+      <span>Correo *</span>
+<input  [(ngModel)]="email"  type="email"  placeholder="tu@correo.com"  autocomplete="email"  inputmode="email"/>
+<small class="field-help" *ngIf="email && !isEmailValid">
+        Ingresa un correo válido.
+      </small>
+    </label>
+
+    <label class="field">
+      <span>WhatsApp *</span>
+<input  [(ngModel)]="telefono"  type="tel"  placeholder="+56..."  autocomplete="tel"  inputmode="tel"/>
+     <small class="field-help" *ngIf="telefono && !telefonoValido">
+        Ingresa un número válido.
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Proyecto / empresa</span>
+<input  [(ngModel)]="empresaProyecto"  type="text"  placeholder="Nombre del proyecto o empresa"  autocomplete="organization"/>   
+ </label>
+    <label class="field">
+      <span>Servicio seleccionado</span>
+      <input [value]="serviceLabel" type="text" disabled class="readonly" />
+    </label>
+
+    <label class="field">
+      <span>Urgencia *</span>
+      <select [(ngModel)]="urgencia">
+        <option value="Esta semana">Esta semana</option>
+        <option value="Lo antes posible">Lo antes posible</option>
+        <option value="Sin urgencia">Sin urgencia</option>
+      </select>
+    </label>
+
+<label class="field">
+  <span>¿Prefieres revisar esto en una llamada breve?</span>
+  <select [(ngModel)]="necesitaReunion">
+    <option value="No por ahora">No por ahora</option>
+    <option value="Sí, me ayudaría">Sí, me ayudaría</option>
+  </select>
+</label>
+<div class="meeting-cta" *ngIf="necesitaReunion === 'Sí, me ayudaría'">
+  <p class="field-help">
+    Si prefieres, puedes agendar una llamada breve ahora mismo. Se abrirá en una nueva pestaña y el flujo principal por WhatsApp sigue disponible.
+  </p>
+
+  <button
+    class="btn-secondary meeting-btn"
+    type="button"
+    (click)="abrirCalendly()">
+    Agendar llamada breve
+  </button>
+</div>
+
+<!-- FIX -->
+<ng-container *ngIf="serviceKey === 'fix'">
+  <label class="field">
+    <span>Stack actual *</span>
+    <input
+      [(ngModel)]="stack"
+      type="text"
+      placeholder=".NET, Angular, SQL Server..."
+    />
+  </label>
+
+  <label class="field">
+    <span>¿Qué está fallando? *</span>
+    <input
+      [(ngModel)]="problemaVisible"
+      type="text"
+      placeholder="Error visible, flujo roto, no carga, no guarda..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Evidencia disponible *</span>
+    <select [(ngModel)]="evidenciaDisponible">
+      <option value="">Selecciona una opción</option>
+      <option value="Captura del error">Captura del error</option>
+      <option value="Video del problema">Video del problema</option>
+      <option value="Mensaje de error o logs">Mensaje de error o logs</option>
+      <option value="URL o pantalla afectada">URL o pantalla afectada</option>
+      <option value="Pasos para reproducirlo">Pasos para reproducirlo</option>
+      <option value="No tengo evidencia todavía">No tengo evidencia todavía</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Acceso disponible si hace falta *</span>
+    <select [(ngModel)]="accesoDisponibleFix">
+      <option value="">Selecciona una opción</option>
+      <option value="Repo o código fuente">Repo o código fuente</option>
+      <option value="Acceso a staging">Acceso a staging</option>
+      <option value="Panel admin">Panel admin</option>
+      <option value="Acceso remoto">Acceso remoto</option>
+      <option value="Acceso a producción solo si es necesario">Acceso a producción solo si es necesario</option>
+      <option value="No tengo acceso directo">No tengo acceso directo</option>
+      <option value="Todavía no lo sé">Todavía no lo sé</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Impacto actual *</span>
+    <select [(ngModel)]="impactoActual">
+      <option value="">Selecciona una opción</option>
+      <option value="Bloquea ventas">Bloquea ventas</option>
+      <option value="Bloquea operación interna">Bloquea operación interna</option>
+      <option value="Afecta experiencia del usuario">Afecta experiencia del usuario</option>
+      <option value="Error visual o molesto">Error visual o molesto</option>
+      <option value="Es intermitente">Es intermitente</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Detalle adicional</span>
+    <input
+      [(ngModel)]="detalleAdicionalFix"
+      type="text"
+      placeholder="Ej: tengo repo privado, hay staging, puedo enviar video..."
+    />
+  </label>
+</ng-container>
+
+<!-- API -->
+<ng-container *ngIf="serviceKey === 'api'">
+  <label class="field">
+    <span>Sistema origen *</span>
+    <input
+      [(ngModel)]="sistemaOrigenApi"
+      type="text"
+      placeholder="ERP, sistema interno, formulario web..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Sistema destino *</span>
+    <input
+      [(ngModel)]="sistemaDestinoApi"
+      type="text"
+      placeholder="API externa, CRM, webhook, servicio tercero..."
+    />
+  </label>
+
+  <label class="field">
+    <span>¿Hay documentación? *</span>
+    <select [(ngModel)]="documentacionApi">
+      <option value="">Selecciona una opción</option>
+      <option value="Sí, completa">Sí, completa</option>
+      <option value="Parcial">Parcial</option>
+      <option value="No">No</option>
+      <option value="No lo sé">No lo sé</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Tipo de autenticación *</span>
+    <select [(ngModel)]="autenticacionApi">
+      <option value="">Selecciona una opción</option>
+      <option value="API Key">API Key</option>
+      <option value="Bearer Token">Bearer Token</option>
+      <option value="OAuth">OAuth</option>
+      <option value="Autenticación básica">Autenticación básica</option>
+      <option value="Sin autenticación">Sin autenticación</option>
+      <option value="No lo sé">No lo sé</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Acción esperada *</span>
+    <select [(ngModel)]="accionEsperadaApi">
+      <option value="">Selecciona una opción</option>
+      <option value="Enviar datos">Enviar datos</option>
+      <option value="Consultar datos">Consultar datos</option>
+      <option value="Sincronizar sistemas">Sincronizar sistemas</option>
+      <option value="Webhook o evento">Webhook o evento</option>
+      <option value="Automatizar flujo puntual">Automatizar flujo puntual</option>
+    </select>
+  </label>
+</ng-container>
+
+<!-- LANDING -->
+<ng-container *ngIf="serviceKey === 'landing'">
+  <label class="field">
+    <span>Objetivo de la landing *</span>
+    <input
+      [(ngModel)]="objetivoLanding"
+      type="text"
+      placeholder="Captar leads, vender un servicio, validar una oferta..."
+    />
+  </label>
+
+  <label class="field">
+    <span>CTA principal *</span>
+    <input
+      [(ngModel)]="ctaLanding"
+      type="text"
+      placeholder="WhatsApp, formulario, agendar reunión..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Estado del contenido *</span>
+    <select [(ngModel)]="estadoContenidoLanding">
+      <option value="">Selecciona una opción</option>
+      <option value="Ya tengo el contenido">Ya tengo el contenido</option>
+      <option value="Tengo parte del contenido">Tengo parte del contenido</option>
+      <option value="Necesito ayuda con el contenido">Necesito ayuda con el contenido</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Material visual disponible *</span>
+    <select [(ngModel)]="materialVisualLanding">
+      <option value="">Selecciona una opción</option>
+      <option value="Logo y colores">Logo y colores</option>
+      <option value="Logo, colores e imágenes">Logo, colores e imágenes</option>
+      <option value="Solo logo">Solo logo</option>
+      <option value="Nada todavía">Nada todavía</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Tipo de conversión buscada *</span>
+    <select [(ngModel)]="tipoConversionLanding">
+      <option value="">Selecciona una opción</option>
+      <option value="WhatsApp">WhatsApp</option>
+      <option value="Formulario">Formulario</option>
+      <option value="Agendar reunión">Agendar reunión</option>
+      <option value="Correo">Correo</option>
+      <option value="Otro">Otro</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Referencia visual</span>
+    <input
+      [(ngModel)]="referenciaVisualLanding"
+      type="text"
+      placeholder="Ej: me gusta el estilo de X sitio o una referencia similar..."
+    />
+  </label>
+</ng-container>
+
+<!-- DASHBOARD -->
+<ng-container *ngIf="serviceKey === 'dashboard'">
+  <label class="field">
+    <span>Métricas principales *</span>
+    <input
+      [(ngModel)]="metricasDashboard"
+      type="text"
+      placeholder="Ventas, tickets, estados, indicadores..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Fuente de datos *</span>
+    <input
+      [(ngModel)]="fuenteDashboard"
+      type="text"
+      placeholder="Excel, API, SQL, datos simulados..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Usuarios del dashboard</span>
+    <input
+      [(ngModel)]="usuariosDashboard"
+      type="text"
+      placeholder="Solo yo, equipo, supervisor..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Frecuencia de actualización *</span>
+    <select [(ngModel)]="frecuenciaDashboard">
+      <option value="">Selecciona una opción</option>
+      <option value="Manual">Manual</option>
+      <option value="Diaria">Diaria</option>
+      <option value="Semanal">Semanal</option>
+      <option value="Automática si el alcance lo permite">Automática si el alcance lo permite</option>
+      <option value="No lo sé">No lo sé</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Uso principal *</span>
+    <select [(ngModel)]="usoDashboard">
+      <option value="">Selecciona una opción</option>
+      <option value="Uso interno">Uso interno</option>
+      <option value="Reporting">Reporting</option>
+      <option value="Supervisión">Supervisión</option>
+      <option value="Ventas">Ventas</option>
+      <option value="Negocio">Negocio</option>
+    </select>
+  </label>
+</ng-container>
+
+<!-- IA -->
+<ng-container *ngIf="serviceKey === 'ia'">
+  <label class="field">
+    <span>Tarea manual actual *</span>
+    <input
+      [(ngModel)]="tareaIa"
+      type="text"
+      placeholder="Clasificar, resumir, responder, extraer..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Frecuencia de la tarea *</span>
+    <select [(ngModel)]="frecuenciaIa">
+      <option value="">Selecciona una opción</option>
+      <option value="Varias veces al día">Varias veces al día</option>
+      <option value="Diaria">Diaria</option>
+      <option value="Semanal">Semanal</option>
+      <option value="Ocasional">Ocasional</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Nivel de automatización esperado *</span>
+    <select [(ngModel)]="nivelAutomatizacionIa">
+      <option value="">Selecciona una opción</option>
+      <option value="Apoyo al proceso">Apoyo al proceso</option>
+      <option value="Semi-automático">Semi-automático</option>
+      <option value="Lo más automático posible">Lo más automático posible</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Tipo de material que entra *</span>
+    <select [(ngModel)]="tipoMaterialIa">
+      <option value="">Selecciona una opción</option>
+      <option value="Texto">Texto</option>
+      <option value="Formularios">Formularios</option>
+      <option value="Documentos">Documentos</option>
+      <option value="Correos">Correos</option>
+      <option value="Base de datos">Base de datos</option>
+      <option value="Mixto">Mixto</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Input esperado *</span>
+    <input
+      [(ngModel)]="inputIa"
+      type="text"
+      placeholder="Texto, formulario, documento..."
+    />
+  </label>
+
+  <label class="field">
+    <span>Output esperado *</span>
+    <input
+      [(ngModel)]="outputIa"
+      type="text"
+      placeholder="Resumen, clasificación, respuesta..."
+    />
+  </label>
+</ng-container>
+
+<!-- GENERAL -->
+    <ng-container *ngIf="serviceKey === 'general'">
+      <label class="field">
+        <span>Tipo de necesidad *</span>
+        <select [(ngModel)]="tipoNecesidadGeneral">
+          <option value="">Selecciona una opción</option>
+          <option value="Fix o corrección puntual">Fix o corrección puntual</option>
+          <option value="Integración puntual">Integración puntual</option>
+          <option value="Landing o página puntual">Landing o página puntual</option>
+          <option value="Panel interno express">Panel interno express</option>
+          <option value="" disabled>Automatización operativa con IA — próximamente</option>
+          <option value="No lo tengo claro todavía">No lo tengo claro todavía</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Impacto actual *</span>
+        <select [(ngModel)]="impactoActualGeneral">
+          <option value="">Selecciona una opción</option>
+          <option value="Bloquea ventas">Bloquea ventas</option>
+          <option value="Bloquea operación">Bloquea operación</option>
+          <option value="Afecta experiencia del usuario">Afecta experiencia del usuario</option>
+          <option value="Es mejora interna">Es mejora interna</option>
+          <option value="Es preventivo o preparación">Es preventivo o preparación</option>
+        </select>
+      </label>
+    </ng-container>
+
+    <!-- DESCRIPCIÓN -->
+<label class="field">
+  <span>Descripción del problema / idea *</span>
+  <textarea
+    [(ngModel)]="descripcion"
+    rows="5"
+    placeholder="Cuéntame qué necesitas, qué problema estás viendo y qué esperas resolver."
+  ></textarea>
+  <small class="field-help">
+    Mínimo 20 caracteres para poder revisar tu caso.
+  </small>
+  <small class="field-help" *ngIf="descripcion && !descripcionValida">
+    La descripción todavía es muy corta.
+  </small>
+</label>
+
+<div class="modal-note">
+  <p>Al enviar, se abrirá WhatsApp con tu solicitud ya armada para revisarla más rápido.</p>
+  <p>Enviar tu caso no tiene costo. Si califica como Express y decides avanzar, se confirma alcance, tiempo y pago inicial antes de comenzar.</p>
+  <p>Si el alcance crece o deja de ser puntual, se reevalúa como solución mayor.</p>
+</div>
+
+<div
+  class="form-status"
+  *ngIf="!formularioValido"
+  role="status"
+  aria-live="polite">
+  {{ ayudaFormulario }}
+</div>
+
+  </div>
+
+  <footer class="modal-footer">
+<button
+  class="btn-primary"
+  type="button"
+  (click)="enviarWhatsApp()"
+  [disabled]="!formularioValido">
+  Abrir WhatsApp con mi solicitud
+</button>
+
+    <button class="btn-secondary" type="button" (click)="cerrarModal()">
+      Cancelar
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,40 @@
+// ============================================================
+// CONFIGURACIÓN DEL MÓDULO TÉCNICO
+// Aquí centralizamos TODAS las URLs y valores globales usados
+// en los demos, swagger, repos y elementos compartidos.
+// ============================================================
+
+export const TECNICO_CONFIG = {
+
+// -------------------------------
+// 1. URLs DE LOS DEMOS
+// -------------------------------
+demoUrls: {
+  casos: 'https://legalapp-demo.onrender.com/login.html',
+  roles: 'https://legalapp-demo.onrender.com/login.html',
+  usuarios: 'https://legalapp-demo.onrender.com/login.html'
+},
+
+  // -------------------------------
+  // 3. REPOSITORIOS GITHUB PLACEHOLDER
+  // -------------------------------
+repos: {
+  casos: '',
+  roles: '',
+  usuarios: ''
+},
+
+  // -------------------------------
+  // 4. RUTA PARA EL CV DEL USUARIO
+  // -------------------------------
+  cvPath: 'assets/cv/cv_bastian_espinoza.pdf',
+
+  // -------------------------------
+  // 5. OPCIONES VISUALES / MODALES
+  // -------------------------------
+  modalOptions: {
+    animationDuration: 350,      // milisegundos
+    blurBackground: true,
+    closeOnBackdropClick: true,
+  }
+};

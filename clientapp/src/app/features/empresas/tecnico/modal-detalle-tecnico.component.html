@@ -1,0 +1,176 @@
+<div class="tech-modal-backdrop" (click)="close()">
+<div
+  class="tech-modal-window"
+  data-scroll-lock-allow-y
+  [class.closing]="isClosing"
+  (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="tech-modal-header">
+      <div class="tech-header-left">
+        <div class="tech-header-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+
+        <div class="tech-header-text">
+          <h2>Ficha Técnica · Sistema Interno Empresarial</h2>
+          <p>Arquitectura, seguridad y criterios técnicos aplicados a este tipo de sistema interno.</p>
+        </div>
+      </div>
+
+      <button
+        class="tech-close-btn"
+        type="button"
+        aria-label="Cerrar ficha técnica"
+        (click)="close()">
+        ✕
+      </button>
+    </div>
+
+    <!-- TABS -->
+<div class="tech-tabs" data-scroll-lock-allow-x>
+        <button
+        class="tech-tab"
+        type="button"
+        *ngFor="let tab of tabs"
+        [class.active]="tab.id === activeTab"
+        (click)="setActiveTab(tab.id)">
+        {{ tab.label }}
+      </button>
+    </div>
+    <div class="tech-tabs-scroll-cue" aria-hidden="true"></div>
+
+    <!-- CONTENT -->
+    <div class="tech-modal-content">
+
+      <!-- Arquitectura -->
+      <div *ngIf="activeTab === 'arquitectura'">
+        <h3>Arquitectura general del sistema</h3>
+        <p>
+          El sistema está construido utilizando Arquitectura Limpia, separando UI, dominio,
+          casos de uso y acceso a datos para asegurar escalabilidad, mantenibilidad y claridad.
+        </p>
+
+        <ul class="tech-list">
+          <li><strong>API (.NET 8):</strong> Controladores livianos, endpoints REST, middleware y validaciones.</li>
+          <li><strong>Aplicación:</strong> Casos de uso → lógica del negocio → DTOs y validaciones.</li>
+          <li><strong>Dominio:</strong> Entidades puras, reglas internas, modelos desacoplados.</li>
+          <li><strong>Infraestructura:</strong> Repositorios, EF Core, integración con SQL Server.</li>
+        </ul>
+
+        <div class="tech-box">
+          <p>● Patrón aplicado: Arquitectura Limpia</p>
+          <p>● Backend: ASP.NET Core 8 · CQRS opcional</p>
+          <p>● Frontend: Angular o frontend desacoplado según el alcance</p>
+        </div>
+      </div>
+
+      <!-- Backend -->
+      <div *ngIf="activeTab === 'backend'">
+        <h3>Backend y casos de uso</h3>
+        <p>El backend sigue un enfoque orientado a casos de uso, manteniendo reglas de negocio claras y aisladas.</p>
+
+        <ul class="tech-list">
+          <li>Controladores minimalistas → delegan todo a la capa de aplicación.</li>
+          <li>Casos de uso: CrearCaso, ActualizarEstado, ObtenerDashboard, etc.</li>
+          <li>Repositorios desacoplados mediante interfaces.</li>
+          <li>Manejo robusto de excepciones y validaciones.</li>
+        </ul>
+      </div>
+
+<!-- Frontend -->
+<div *ngIf="activeTab === 'frontend'">
+  <h4>Frontend y diseño modular</h4>
+
+  <p>
+    La interfaz puede implementarse con Angular o con un frontend desacoplado,
+    según el alcance del sistema, el tipo de usuario y la complejidad esperada.
+  </p>
+
+  <ul class="tech-list">
+    <li>Vistas modulares para Panel, Casos, Roles, Informes y otros módulos internos.</li>
+    <li>Separación clara entre interfaz, consumo de datos y reglas de presentación.</li>
+    <li>Componentes reutilizables para formularios, tablas, estados y acciones frecuentes.</li>
+    <li>Diseño responsive con foco en claridad operativa, lectura rápida y uso diario.</li>
+  </ul>
+</div>
+
+      <!-- Seguridad -->
+      <div *ngIf="activeTab === 'seguridad'">
+        <h3>Seguridad, roles y permisos</h3>
+        <p>El sistema implementa seguridad basada en roles con control granular por módulo.</p>
+
+        <ul class="tech-list">
+          <li><strong>Roles incluidos:</strong> Administrador, Supervisor, Operador.</li>
+          <li>Permisos asignados por backend, no por frontend.</li>
+          <li>JWT para autenticar y firmar las sesiones.</li>
+          <li>Auditoría de acciones críticas del sistema.</li>
+        </ul>
+      </div>
+
+      <!-- Datos -->
+      <div *ngIf="activeTab === 'datos'">
+        <h3>Estructura de datos y auditoría</h3>
+        <p>Modelo de datos diseñado para trazabilidad completa y consultas rápidas.</p>
+
+        <ul class="tech-list">
+          <li>Tabla <strong>Casos</strong>: tipo, estado, fecha, área responsable.</li>
+          <li>Tabla <strong>Usuarios</strong>: roles, permisos y credenciales.</li>
+          <li>Tabla <strong>Historial</strong>: cambios, comentarios, timestamps.</li>
+          <li>Índices optimizados para búsquedas por estado y fechas.</li>
+        </ul>
+      </div>
+
+      <!-- Integraciones -->
+      <div *ngIf="activeTab === 'integraciones'">
+        <h3>Integraciones y escalabilidad</h3>
+        <p>Módulos desacoplados que permiten crecimiento continuo del sistema.</p>
+
+        <ul class="tech-list">
+          <li>Integración con sistemas internos vía API REST.</li>
+          <li>Módulos aislados que agregan funcionalidades sin romper los existentes.</li>
+          <li>Posibilidad de integrar flujos automáticos con servicios externos.</li>
+          <li>Base preparada para despliegue cloud, evolución por módulos e integración progresiva con otros sistemas.</li>        </ul>
+      </div>
+
+      <!-- Footer CTA -->
+      <div class="tech-footer">
+        <p>¿Quieres un sistema similar para tu empresa?</p>
+
+        <div class="tech-footer-actions">
+          <button
+            class="btn-primary"
+            type="button"
+            (click)="openWhatsApp()">
+            Solicitar propuesta
+          </button>
+
+          <button
+            class="btn-secondary technical-demo-link-btn"
+            type="button"
+            (mouseenter)="precalentarLegalApp()"
+            (focus)="precalentarLegalApp()"
+            (touchstart)="precalentarLegalApp()"
+            (click)="openTechnicalProfileReference()"
+            [disabled]="isOpeningTechnicalDemo">
+
+            <span *ngIf="!isOpeningTechnicalDemo">
+              Ver demo técnica completa
+            </span>
+
+            <span *ngIf="isOpeningTechnicalDemo" class="technical-demo-link-loading">
+              <span class="technical-demo-link-spinner"></span>
+              Preparando demo técnica...
+            </span>
+          </button>
+        </div>
+
+        <p class="tech-footer-note">
+          Explora una implementación más profunda de este tipo de sistema interno, con flujo, arquitectura y lógica aplicada.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

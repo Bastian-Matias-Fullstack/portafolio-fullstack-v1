@@ -1,0 +1,23 @@
+<section class="services-section">
+
+  <div class="title-container animate-fade-up">
+    <h2 class="section-title">Soluciones Profesionales</h2>
+    <p class="section-subtitle">
+      Desarrollo software con enfoque en calidad, escalabilidad y arquitectura moderna.
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card animate-fade-up"
+         *ngFor="let item of services; let i = index"
+         [style.--delay]="(100 * (i + 1)) + 'ms'">
+      <div class="service-icon">{{ item.icon }}</div>
+
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+    </div>
+
+  </div>
+
+</section>

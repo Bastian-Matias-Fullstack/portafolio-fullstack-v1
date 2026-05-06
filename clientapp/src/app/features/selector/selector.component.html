@@ -1,0 +1,105 @@
+<section class="selector-hero reveal-init" role="main" aria-labelledby="selector-title">
+
+  <!-- Partículas -->
+  <div class="particles">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+  </div>
+
+  <!-- Glow ambiental -->
+  <div class="back-glow"></div>
+
+  <!-- Código decorativo -->
+  <pre class="code-ghost">
+/* stack: Angular • .NET • SQL • Clean Architecture */
+import App from "bastian-portfolio";
+const build = () => optimize();
+  </pre>
+
+  <!-- Contenido principal -->
+  <div class="content-wrap">
+    <header class="header">
+      <h1 id="selector-title" class="headline">
+      Desarrollo sistemas, APIs y soluciones web con .NET y Angular
+      </h1>
+
+      <p class="subhead">
+        Desde integraciones y paneles internos hasta mejoras puntuales: desarrollo soluciones web con base técnica sólida y foco en resultados reales.
+      </p>
+
+<div class="tech-badges">
+  <span class="badge">Angular</span>
+  <span class="badge">.NET</span>
+  <span class="badge">SQL Server</span>
+  <span class="badge">APIs</span>
+  <span class="badge badge-optional">Integraciones</span>
+  <span class="badge badge-optional">Dashboards</span>
+</div>
+    </header>
+    <!-- Cards principales -->
+    <main class="cards">
+
+      <article class="card" tabindex="0" role="button"
+               (click)="go('/empresas')" (keyup.enter)="go('/empresas')">
+        <div class="card-top">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" width="36" height="36">
+              <path stroke="currentColor" stroke-width="1.6" fill="none"
+                    d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+          </div>
+          <h3>Soluciones para Empresas</h3>
+        </div>
+        <p class="desc">Sistemas internos, automatizaciones, paneles e integraciones para ordenar procesos y ahorrar tiempo operativo.</p>
+        <button class="btn" (click)="go('/empresas'); $event.stopPropagation()">Ver soluciones</button>
+      </article>
+
+      <article class="card" tabindex="0" role="button"
+               (click)="go('/tecnico')" (keyup.enter)="go('/tecnico')">
+        <div class="card-top">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" width="36" height="36">
+              <path stroke="currentColor" stroke-width="1.2" fill="none"
+                    d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7zM19.4 15a7.9 7.9 0 0 0 .1-1 7.9 7.9 0 0 0-.1-1l2.1-1.6-2-3.4-2.5.6a8.2 8.2 0 0 0-1.6-.9L15 2h-6l-.5 2.7c-.6.2-1.2.5-1.8.9L4.6 5.9 2.6 9.3l2.1 1.6c-.1 0-.1 1.3 0 2l-2.1 1.6 2 3.4 2.5-.6c.5.4 1 .7 1.6.9L9 22h6l.5-2.7c.6-.2 1.2-.5 1.8-.9l2.5.6 2-3.4-2.1-1.6z" />
+            </svg>
+          </div>
+          <h3>Perfil Técnico / Evaluación</h3>
+        </div>
+        <p class="desc">Demo real, arquitectura y decisiones técnicas para validar mi nivel en escenarios aplicados.</p>
+        <button class="btn" (click)="go('/tecnico'); $event.stopPropagation()">Ver perfil técnico</button>
+      </article>
+
+      <article class="card" tabindex="0" role="button"
+               (click)="go('/servicios')" (keyup.enter)="go('/servicios')">
+        <div class="card-top">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 24 24" width="36" height="36">
+              <path stroke="currentColor" stroke-width="1.6" fill="none"
+                    d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg>
+          </div>
+          <h3>Servicios Express</h3>
+        </div>
+        <p class="desc">Arreglos, mejoras e integraciones para resolver necesidades concretas de forma rápida, sin entrar a un proyecto grande.</p>
+        <button class="btn" (click)="go('/servicios'); $event.stopPropagation()">Ver servicios express</button>
+      </article>
+
+    </main>
+
+    <!-- Fallback -->
+    <div class="fallback">
+      <button class="explore" (click)="go('explorar')">
+      No sé qué opción elegir — Ver todo
+      </button>
+      <p class="tiny">Explora el portafolio completo.</p>
+    </div>
+
+  </div>
+
+  <div class="tech-badge">Built with • Angular • .NET</div>
+
+</section>

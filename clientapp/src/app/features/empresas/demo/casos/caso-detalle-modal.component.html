@@ -1,0 +1,26 @@
+<div class="detalle-backdrop" (click)="cerrar()">
+  <div class="detalle-window" (click)="$event.stopPropagation()">
+
+    <header class="detalle-header">
+      <h3>Detalle del Caso {{ caso.id }}</h3>
+      <button class="detalle-close" (click)="cerrar()">✕</button>
+    </header>
+
+    <section class="detalle-body">
+      <p><strong>Cliente:</strong> {{ caso.cliente }}</p>
+      <p><strong>Tipo:</strong> {{ caso.tipo }}</p>
+      <p><strong>Estado:</strong> {{ caso.estado }}</p>
+      <p><strong>Responsable:</strong> {{ caso.responsable }}</p>
+      <p *ngIf="caso.comentario">
+  <strong>Comentario:</strong> {{ caso.comentario }}
+</p>
+    </section>
+
+    <footer class="detalle-footer">
+<button class="detalle-btn-primary" (click)="cerrar()">
+  Cerrar
+</button>
+    </footer>
+
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<section class="projects-section">
+
+  <div class="title-container animate-fade-up">
+    <h2 class="section-title">Proyectos Destacados</h2>
+    <p class="section-subtitle">
+      Algunos de los sistemas y aplicaciones que he desarrollado utilizando .NET, Angular y arquitectura limpia.
+    </p>
+  </div>
+
+  <div class="projects-list">
+    <div class="project-card animate-fade-up"
+         *ngFor="let p of projects; let i = index"
+         [style.--delay]="(150 * (i + 1)) + 'ms'">
+
+      <!-- IMAGEN -->
+      <div class="project-image-container">
+        <img [src]="p.image" alt="{{ p.title }}" />
+      </div>
+
+      <!-- CONTENIDO -->
+      <div class="project-content">
+
+        <h3 class="project-title">{{ p.title }}</h3>
+        <p class="project-description">{{ p.description }}</p>
+
+        <!-- BADGES DEL STACK -->
+        <div class="project-stack">
+          <span *ngFor="let tag of p.stack" class="stack-badge">{{ tag }}</span>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="project-buttons">
+          <a [href]="p.demo" target="_blank" class="primary-btn">Ver Demo</a>
+          <a [href]="p.code" target="_blank" class="secondary-btn">Código</a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>

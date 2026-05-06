@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../Portfolio.Application/Portfolio.Application.csproj" Id="c61cd4cd-1a40-4844-9907-50d49db8f001" />
+  <Project Path="../Portfolio.Domain/Portfolio.Domain.csproj" Id="d0ce088a-4f8c-48af-9326-7fb146c1e77e" />
+  <Project Path="../Portfolio.Infrastructure/Portfolio.Infrastructure.csproj" Id="94809b88-2a9e-455b-8045-ca59cbdd5b9b" />
+  <Project Path="../Portfolio.Tests/Portfolio.Tests.csproj" Id="da1a9fd9-4f6b-4db2-88ca-41757fe38eb3" />
+  <Project Path="Portfolio.API.csproj" />
+</Solution>

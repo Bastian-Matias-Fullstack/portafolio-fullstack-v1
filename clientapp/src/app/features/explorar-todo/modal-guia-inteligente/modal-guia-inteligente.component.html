@@ -1,0 +1,161 @@
+<div class="modal-overlay" (click)="cerrarModal()"></div>
+
+<div
+  class="modal-contenido"
+  [class.step-1]="paso === 1"
+  [class.step-2]="paso === 2"
+  [class.step-3]="paso === 3"
+  [class.step-4]="paso === 4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="guiaTitulo"
+>
+  <div class="modal-head">
+    <button
+      *ngIf="puedeVolver"
+      type="button"
+      class="volver-btn"
+      (click)="volver()"
+    >
+      ← Volver
+    </button>
+
+    <div class="paso-indicador" *ngIf="paso < 4">
+      {{ pasoTexto }}
+    </div>
+  </div>
+
+<!-- PASO 1 -->
+<div *ngIf="paso === 1" class="paso">
+  <div class="avatar-ai"></div>
+
+  <h2 id="guiaTitulo">¿Qué necesitas resolver hoy?</h2>
+
+  <button type="button" (click)="seleccionar('tipo', 'express')">
+    ⚡ Algo puntual que quiero sacar rápido
+  </button>
+
+  <button type="button" (click)="seleccionar('tipo', 'empresa')">
+    🏢 Algo más grande para mi negocio o equipo
+  </button>
+
+  <button type="button" (click)="seleccionar('tipo', 'tecnico')">
+    👨‍💻 Quiero ver cómo trabajas antes de decidir
+  </button>
+
+  <button type="button" (click)="seleccionar('tipo', 'duda')">
+    🤔 Todavía no tengo claro qué me conviene
+  </button>
+</div>
+
+<!-- PASO 2 -->
+<div *ngIf="paso === 2" class="paso">
+  <div class="avatar-ai"></div>
+
+  <h2 id="guiaTitulo">¿Cuál se parece más a tu caso?</h2>
+
+  <button type="button" (click)="seleccionar('situacion', 'arreglo')">
+    🛠 Ya tengo algo hecho y hay que corregirlo
+  </button>
+
+  <button type="button" (click)="seleccionar('situacion', 'integracion')">
+    🔗 Necesito conectar algo o automatizar una parte
+  </button>
+
+  <button type="button" (click)="seleccionar('situacion', 'landing')">
+    🌐 Necesito una página o entrega web puntual
+  </button>
+
+  <button type="button" (click)="seleccionar('situacion', 'panel')">
+    📊 Necesito una herramienta interna simple para mi equipo
+  </button>
+
+  <button type="button" (click)="seleccionar('situacion', 'alcance')">
+    🧭 Mi caso ya involucra varias partes, procesos o usuarios
+  </button>
+
+  <button type="button" (click)="seleccionar('situacion', 'referencia')">
+    🔎 Antes de decidir, quiero ver una demo real
+  </button>
+</div>
+
+<!-- PASO 3 -->
+<div *ngIf="paso === 3" class="paso">
+  <div class="avatar-ai"></div>
+
+  <h2 id="guiaTitulo">¿Qué te ayudaría más para avanzar?</h2>
+
+  <button type="button" (click)="seleccionar('prioridad', 'rapido')">
+    ⚡ Resolver una parte puntual primero
+  </button>
+
+  <button type="button" (click)="seleccionar('prioridad', 'alcance')">
+    🧩 Ordenar algo más completo
+  </button>
+
+  <button type="button" (click)="seleccionar('prioridad', 'validar')">
+    👨‍💻 Ver una demo antes de decidir
+  </button>
+</div>
+
+  <!-- RESULTADO FINAL -->
+  <div *ngIf="paso === 4" class="resultado">
+    <div class="avatar-ai"></div>
+
+<h2 id="guiaTitulo">La mejor ruta para ti sería:</h2>
+
+    <ng-container [ngSwitch]="recomendacion">
+      <!-- EXPRESS -->
+    <div *ngSwitchCase="'express'" class="reco express">
+      <h3>⚡ Servicios Express</h3>
+
+      <p class="texto-resultado">
+        Esta opción te conviene si lo que necesitas es algo puntual, acotado y
+        rápido de ejecutar. Aquí encajan correcciones, integraciones puntuales,
+        páginas específicas y herramientas internas simples dentro de mi stack
+        actual. Si al revisar el caso vemos que ya supera ese alcance, lo movemos
+        a una solución mayor.
+      </p>
+
+      <button type="button" (click)="navegarYcerrar('/servicios')">
+        Ir a Servicios Express
+      </button>
+    </div>
+
+      <!-- EMPRESAS -->
+<div *ngSwitchCase="'empresas'" class="reco empresas">
+  <h3>🏢 Soluciones Empresariales</h3>
+
+  <p class="texto-resultado">
+    Esta opción te conviene si tu caso ya involucra más estructura, más partes
+    o una necesidad más completa para tu negocio o equipo. Aquí entran módulos
+    internos, flujos con usuarios o roles, lógica de negocio y desarrollos que
+    ya no calzan como una entrega puntual.
+  </p>
+
+  <button type="button" (click)="navegarYcerrar('/empresas')">
+    Ir a Soluciones Empresariales
+  </button>
+</div>
+
+      <!-- TÉCNICO -->
+    <div *ngSwitchCase="'tecnico'" class="reco tecnico">
+      <h3>👨‍💻 Módulo Técnico</h3>
+
+      <p class="texto-resultado">
+        Esta opción te conviene si antes de avanzar quieres ver cómo trabajo en la
+        práctica. Aquí puedes revisar módulos reales del portafolio para evaluar
+        criterio técnico, estructura, seguridad aplicada y forma de implementación.
+      </p>
+
+      <button type="button" (click)="navegarYcerrar('/tecnico', { from: 'guia' })">
+        Ir al Módulo Técnico
+      </button>
+    </div>
+    </ng-container>
+
+    <button type="button" class="cerrar-btn" (click)="cerrarModal()">
+      Cerrar
+    </button>
+  </div>
+</div>

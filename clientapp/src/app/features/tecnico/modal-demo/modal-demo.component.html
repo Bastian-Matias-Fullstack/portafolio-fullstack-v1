@@ -1,0 +1,57 @@
+<div class="modal-overlay" (click)="cerrarModal()"></div>
+
+<div class="modal-contenido" (click)="$event.stopPropagation()">
+  <div class="modal-header">
+    <h2 class="titulo-modal">{{ modulo.nombre }}</h2>
+
+    <button type="button" class="btn-cerrar" (click)="cerrarModal()">
+      ✕
+    </button>
+  </div>
+
+  <p class="descripcion-modal">{{ modulo.descripcion }}</p>
+
+  <div class="loader-contenedor" *ngIf="cargando">
+    <div class="loader-neon"></div>
+    <span class="loader-title">{{ mensajeCarga }}</span>
+    <small class="loader-detail">{{ detalleCarga }}</small>
+  </div>
+
+  <div class="iframe-contenedor" [class.oculto]="cargando">
+    <iframe
+      *ngIf="iframeSrc"
+        title="Demo funcional"
+      [src]="iframeSrc"
+      (load)="iframeCargado()"
+      referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads">
+    </iframe>
+  </div>
+
+<div class="acciones-modal">
+<a
+  *ngIf="modulo.repoUrl"
+  class="btn-accion"
+  [href]="modulo.repoUrl"
+  target="_blank"
+  rel="noopener noreferrer">
+  Ver Código (GitHub)
+</a>
+
+  <button
+    *ngIf="modulo.credenciales as c"
+    type="button"
+    class="btn-accion copiar"
+    (click)="copyToClipboard(c.usuario)">
+    Copiar usuario
+  </button>
+
+  <button
+    *ngIf="modulo.credenciales as c"
+    type="button"
+    class="btn-accion copiar"
+    (click)="copyToClipboard(c.password)">
+    Copiar contraseña
+  </button>
+</div>
+</div>

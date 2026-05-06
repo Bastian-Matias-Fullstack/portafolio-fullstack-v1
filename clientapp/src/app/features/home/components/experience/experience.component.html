@@ -1,0 +1,37 @@
+<section class="experience-section">
+
+  <div class="title-container animate-fade-up">
+    <h2 class="section-title">Experiencia</h2>
+    <p class="section-subtitle">
+      Mi trayectoria combinando análisis, desarrollo, arquitectura limpia y trabajo con datos en entornos empresariales.
+    </p>
+  </div>
+
+  <div class="experience-list">
+
+    <div class="experience-card animate-fade-up"
+         *ngFor="let exp of experiences; let i = index"
+         [style.--delay]="(120 * (i + 1)) + 'ms'">
+
+      <div class="experience-header">
+        <h3 class="experience-role">{{ exp.role }}</h3>
+        <span class="experience-period">{{ exp.period }}</span>
+      </div>
+
+      <h4 class="experience-place">{{ exp.place }}</h4>
+
+      <p class="experience-description">{{ exp.description }}</p>
+
+      <ul class="experience-achievements">
+        <li *ngFor="let a of exp.achievements">✔ {{ a }}</li>
+      </ul>
+
+      <div class="experience-stack">
+        <span class="stack-badge" *ngFor="let s of exp.stack">{{ s }}</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,581 @@
+
+<main class="tecnico-page">
+  <div class="bg-parallax-layer"></div>
+    <!-- ========================================================= -->
+  <!-- 1) go home  -->
+  <!-- ========================================================= -->
+  <header class="sx-topbar sx-topbar--tecnico">
+    <button
+      class="sx-topbar-back"
+      type="button"
+      (click)="goHome()"
+      aria-label="Volver al menú">
+      <span class="sx-topbar-back-icon">←</span>
+      <span>Volver al menú</span>
+    </button>
+
+    <div class="sx-topbar-meta">
+      <span class="sx-topbar-pill">Selección técnica</span>
+      <span class="sx-topbar-sep">•</span>
+      <span class="sx-topbar-text">Bastián · .NET + Angular</span>
+    </div>
+  </header>
+  <!-- ========================================================= -->
+  <!-- 1) HERO — Presentación Principal -->
+  <!-- ========================================================= -->
+  <section id="hero-tecnico" class="hero-tecnico glass-panel">
+    <p class="hero-kicker">Demos empresariales listas · .NET 8 + Angular</p>
+
+    <h1>
+      Desarrollo módulos empresariales con arquitectura limpia, seguridad aplicada y flujos listos para producción
+    </h1>
+
+    <p class="hero-subtitle">
+      Explora 3 mini-demos reales: <strong>Casos</strong>, <strong>Roles</strong> y
+      <strong>Usuarios</strong>. Backend en <strong>.NET 8</strong> +
+      <strong>EF Core 8</strong> + <strong>SQL Server</strong> y frontend desacoplado en
+      <strong>HTML, CSS y JavaScript (Bootstrap)</strong> protegido con <strong>JWT, roles y policies.</strong>.
+    </p>
+
+    <ul class="hero-stats">
+      <li><span>⚡</span> CRUD + filtros reales</li>
+      <li><span>🛡️</span> Roles/Claims aplicados</li>
+    </ul>
+
+    <div class="hero-ctas">
+<button  type="button"  class="btn-primary"  (mouseenter)="precalentarLegalApp()"
+  (focus)="precalentarLegalApp()"  (touchstart)="precalentarLegalApp()"  (click)="scrollToModulos()">
+  Explorar demos técnicas
+</button>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge">.NET 8</span>
+      <span class="hero-badge">Clean Architecture</span>
+      <span class="hero-badge">EF Core 8</span>
+      <span class="hero-badge">SQL Server</span>
+      <span class="hero-badge">JWT / Policies</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2) MINI PERFIL TÉCNICO -->
+  <!-- ========================================================= -->
+  <section id="mini-perfil" class="mini-perfil-section sr-advanced">
+    <div class="mini-perfil glass-panel">
+
+      <div class="mini-perfil-main">
+        <h2 class="sr-advanced">Perfil Técnico</h2>
+        <p class="technical-intent">
+  Este módulo está diseñado como una <strong>evaluación técnica realista</strong>, 
+  orientada a mostrar cómo diseño, estructuro y entrego 
+  <strong>sistemas empresariales en entornos reales</strong>.
+  <br/>
+Las demos replican flujos reales con autenticación, roles y reglas de negocio activas.</p>
+
+       <p class="mini-perfil-nivel">
+  Enfoque: <strong>Fullstack .NET orientado a arquitectura, seguridad y mantenibilidad</strong>
+       </p>
+<p class="mini-perfil-desc">
+  Estas demos utilizan <strong>arquitectura limpia</strong> y un
+  <strong>frontend desacoplado (HTML, CSS, JavaScript y Bootstrap)</strong>
+  para centrar la evaluación en <strong>arquitectura, seguridad, diseño de dominio
+  y reglas de negocio</strong>, más que en el framework de UI.
+</p>
+      </div>
+
+      <!-- Mini Cards -->
+      <div class="mini-perfil-listas">
+        <div class="mini-card glass-panel sr-advanced">
+          <h3>Competencias clave</h3>
+          <ul>
+            <li>Clean Architecture y SOLID</li>
+            <li>SQL Server </li>
+            <li>Seguridad con JWT, roles y policies</li>
+            <li>Frontend desacoplado (HTML/CSS/JS)</li>
+            <li>Manejo de errores + validaciones</li>
+          </ul>
+        </div>
+
+        <div class="mini-card glass-panel sr-advanced">
+          <h3>Enfoque de trabajo</h3>
+          <ul>
+            <li>UI/UX moderno estilo enterprise</li>
+            <li>APIs documentadas y escalables</li>
+            <li>Código mantenible y modular</li>
+            <li>Flujos preparados para producción</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<!-- ========================================================= -->
+<!-- 3) ARQUITECTURA Y DECISIONES TÉCNICAS -->
+<!-- ========================================================= -->
+<section class="modulo-organizacion glass-panel sr-advanced">
+  <h2>Arquitectura y decisiones técnicas</h2>
+  <p>
+    Estas mini-demos están diseñadas para evaluar
+    <strong>arquitectura, seguridad, mantenibilidad  y escalabilidad en escenarios empresariales reales</strong>.
+  </p>
+
+  <ul>
+    <li><strong>Backend desacoplado con Clean Architecture</strong></li>
+    <li><strong>Frontend liviano en HTML, CSS, JavaScript y Bootstrap</strong></li>
+    <li><strong>Reglas de negocio y seguridad residen en backend</strong></li>
+    <li><strong>JWT, roles y policies para autorización aplicada</strong></li>
+    <li><strong>Swagger para validar contratos y endpoints</strong></li>
+  </ul>
+</section>
+<!-- ========================================================= -->
+<!-- 4) QUÉ RESUELVEN ESTAS MINI-DEMOS -->
+<!-- ========================================================= -->
+<section class="decisiones-tecnicas glass-panel sr-advanced">
+  <h2>Qué resuelven estas mini-demos</h2>
+
+  <ul>
+    <li><strong>Gestión de casos</strong> con CRUD, filtros y validaciones</li>
+    <li><strong>Administración de roles, claims y permisos</strong></li>
+    <li><strong>Gestión de usuarios</strong> con seguridad y control de acceso</li>
+  </ul>
+</section>
+
+
+  <!-- ========================================================= -->
+  <!-- 6) GRID DE DEMOS -->
+  <!-- ========================================================= -->
+  <section id="modulos-tecnicos" class="modulos-section sr-advanced">
+<div  *ngIf="fromEmpresas"  id="empresas-reference-entry"  class="from-empresas-banner glass-panel">  <div class="from-empresas-copy">
+    <p class="from-empresas-eyebrow">
+      <span class="from-empresas-eyebrow-dot"></span>
+      Vienes desde Soluciones para Empresas
+    </p>
+
+<h3>
+  Ahora estás viendo la
+  <span class="from-empresas-title-accent">validación técnica</span>
+  de una solución interna empresarial
+</h3>
+
+<p>
+  Aquí puedes revisar cómo se estructura una solución interna con
+  <strong>gestión operativa</strong>, <strong>roles</strong>,
+  <strong>usuarios</strong>, <strong>permisos</strong>,
+  <strong>trazabilidad</strong> y módulos conectados sobre una base técnica real.
+</p>
+  </div>
+
+  <div class="from-empresas-actions">
+    <button type="button" class="btn-ghost" (click)="volverAEmpresas()">
+      Volver al módulo empresas
+    </button>
+
+    <button type="button" class="btn-primary" (click)="openCalendlyModal()">
+      Agendar reunión
+    </button>
+  </div>
+</div>
+<div *ngIf="fromExpress"   id="express-reference-entry" class="from-express-banner glass-panel">
+  <div class="from-express-copy">
+    <p class="from-express-eyebrow">
+      <span class="from-express-eyebrow-dot"></span>
+      Vienes desde Servicios Express
+    </p>
+
+    <ng-container *ngIf="expressReferenceMode === 'real'; else expressTechnicalBanner">
+  <h3>
+    Ahora estás viendo una
+    <span class="from-express-title-accent">referencia real</span>
+    de cómo trabajo
+  </h3>
+
+  <p>
+    Esta sección te permite revisar una implementación funcional que uso como
+    <strong>evidencia real de capacidad</strong>, <strong>criterio técnico</strong>
+    y forma de resolver <strong>flujos</strong>, <strong>validaciones</strong>
+    y estructura de sistema.
+  </p>
+</ng-container>
+
+<ng-template #expressTechnicalBanner>
+  <h3>
+    Ahora estás viendo una
+    <span class="from-express-title-accent">referencia técnica</span>
+    para entregas puntuales
+  </h3>
+
+  <p>
+    Aquí puedes evaluar cómo estructuro soluciones funcionales con
+    <strong>lógica</strong>, <strong>validaciones</strong>,
+    <strong>seguridad</strong> e <strong>interfaz clara</strong>,
+    incluso cuando el alcance inicial es acotado.
+  </p>
+</ng-template>
+  </div>
+
+  <div class="from-express-actions">
+    <button type="button" class="btn-ghost" (click)="volverAExpress()">
+      Volver y cotizar Express
+    </button>
+
+    <button type="button" class="btn-primary" (click)="openCalendlyModal()">
+      Agendar reunión
+    </button>
+  </div>
+</div>
+<div *ngIf="fromGuia" id="guia-reference-entry" class="from-guia-banner glass-panel">
+  <div class="from-guia-copy">
+    <p class="from-guia-eyebrow">
+      <span class="from-guia-eyebrow-dot"></span>
+      Vienes desde Guíame
+    </p>
+
+<h3>
+  Aquí puedes ver
+  <span class="from-guia-title-accent">ejemplos reales</span>
+  del tipo de soluciones que desarrollo
+</h3>
+
+<p>
+  Esta sección te ayuda a entender qué nivel de solución podría calzar con tu necesidad:
+  una <strong>entrega puntual</strong>, una <strong>base técnica más robusta</strong>
+  o un <strong>sistema interno más completo</strong>.
+</p>
+  </div>
+
+  <div class="from-guia-actions">
+    <button type="button" class="btn-ghost" (click)="volverAGuia()">
+      Volver a Guíame
+    </button>
+
+    <button type="button" class="btn-primary" (click)="openCalendlyModal()">
+      Agendar reunión
+    </button>
+  </div>
+</div>
+<header class="modulos-header" *ngIf="!fromExpress">
+  <h2>{{ getSectionTitle() }}</h2>
+  <p>{{ getSectionSubtitle() }}</p>
+</header>
+<div
+  *ngIf="fromExpress"
+  class="express-reference-guide glass-panel"
+  [ngClass]="{
+    'express-reference-guide--real': expressReferenceMode === 'real',
+    'express-reference-guide--technical': expressReferenceMode === 'tecnica'
+  }">
+
+  <ng-container *ngIf="expressReferenceMode === 'real'; else expressTechnicalGuide">
+    <span class="express-reference-guide-kicker">Cómo leer esta referencia</span>
+
+    <p>
+      No necesitas revisar todo como si fuera un proyecto completo. Úsalo para validar
+      cómo trabajo cuando un entregable necesita orden, claridad visual y criterio técnico.
+    </p>
+
+    <ul>
+      <li>Abre un módulo.</li>
+      <li>Usa las credenciales demo.</li>
+      <li>Revisa flujo, estados, validaciones y experiencia de uso.</li>
+    </ul>
+  </ng-container>
+
+  <ng-template #expressTechnicalGuide>
+    <span class="express-reference-guide-kicker">Qué puedes evaluar aquí</span>
+
+    <p>
+      Esta referencia te permite revisar señales concretas de implementación,
+      sin asumir que tu caso Express necesita un sistema completo como este.
+    </p>
+
+    <ul>
+      <li>Estructura de interfaz y flujo funcional.</li>
+      <li>Validaciones, permisos y seguridad aplicada.</li>
+      <li>Base técnica ordenada para fixes, integraciones o mejoras puntuales.</li>
+    </ul>
+  </ng-template>
+</div>
+
+<div class="modulos-grid">
+<article
+  class="tarjeta-modulo glass-panel"
+  *ngFor="let m of modulos"
+  [attr.id]="'modulo-' + m.id"
+  [ngClass]="{
+    'accent-cyan': m.id === 'casos',
+    'accent-violet': m.id === 'roles',
+    'accent-coral': m.id === 'usuarios',}">
+
+
+  <div class="tarjeta-header">
+    <span class="tarjeta-dot"></span>
+<h3>{{ getCardTitle(m) }}</h3>
+  </div>
+
+<p class="tarjeta-descripcion">{{ getCardDescription(m) }}</p>
+<p class="impact-line" *ngIf="getCardImpact(m)">
+  {{ getCardImpact(m) }}
+</p>
+
+<div class="tarjeta-tecnologias">
+  <span class="badge-tech" *ngFor="let t of getCardBadges(m)">
+    {{ t }}
+  </span>
+</div>
+
+<ul class="tarjeta-flujos">
+  <li *ngFor="let f of getCardFlows(m)">
+    {{ f }}
+  </li>
+</ul>
+
+<div class="eval-box" *ngIf="getCardEvalItems(m).length">
+  <p class="eval-title">Lo que evalúas</p>
+
+  <ul class="eval-list">
+    <li *ngFor="let item of getCardEvalItems(m)">
+      {{ item }}
+    </li>
+  </ul>
+</div>
+
+ <div class="tarjeta-actions">
+  <!-- CTA principal: evaluación -->
+<button  type="button"  class="btn-primary"  (mouseenter)="precalentarLegalApp()"
+  (focus)="precalentarLegalApp()"  (touchstart)="precalentarLegalApp()"  (click)="abrirModal(m, $event)">
+{{ getCardCtaLabel() }}
+</button>
+</div>
+        <div class="tarjeta-credenciales" *ngIf="m.credenciales as c">
+          <p>Credenciales:</p>
+          <div class="cred-row">
+            <span>Usuario: {{ c.usuario }}</span>
+            <button type="button" class="link-button" (click)="copyToClipboard(c.usuario)">Copiar</button>
+          </div>
+          <div class="cred-row">
+            <span>Pass: {{ c.password }}</span>
+            <button type="button" class="link-button" (click)="copyToClipboard(c.password)">Copiar</button>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 7) MODAL -->
+  <!-- ========================================================= -->
+  <app-modal-demo *ngIf="modalAbierto"
+                  [modulo]="moduloSeleccionado"
+                  (cerrar)="cerrarModal()"></app-modal-demo>
+<!-- ========================================================= -->
+<!-- 9) STACK TÉCNICO -->
+<!-- ========================================================= -->
+<section id="stack-tecnico" class="stack-section glass-panel sr-advanced">
+  <h2>Stack Técnico Utilizado</h2>
+
+  <div class="stack-grid">
+
+    <!-- ================= BACKEND ================= -->
+    <div>
+      <h3>Backend</h3>
+      <table class="stack-table">
+        <thead>
+          <tr>
+            <th>Tecnología</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>.NET 8</td>
+            <td>API REST empresarial</td>
+          </tr>
+          <tr>
+            <td>EF Core 8</td>
+            <td>ORM y control de persistencia</td>
+          </tr>
+          <tr>
+            <td>SQL Server</td>
+            <td>Base de datos relacional</td>
+          </tr>
+          <tr>
+            <td>Clean Architecture</td>
+            <td>Separación de capas y responsabilidades</td>
+          </tr>
+          <tr>
+            <td>JWT + Policies</td>
+            <td>Autenticación y autorización avanzada</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= FRONTEND ================= -->
+    <div>
+      <h3>Frontend</h3>
+      <table class="stack-table">
+        <thead>
+          <tr>
+            <th>Tecnología</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTML / CSS / JavaScript</td>
+            <td>Frontend desacoplado orientado a evaluación técnica</td>
+          </tr>
+          <tr>
+            <td>Bootstrap</td>
+            <td>Estructura visual y layout responsivo</td>
+          </tr>
+          <tr>
+            <td>Glassmorphism</td>
+            <td>UI moderna sin interferir en la evaluación lógica</td>
+          </tr>
+          <tr>
+            <td>GSAP</td>
+            <td>Animaciones suaves y controladas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ========================================================= -->
+  <!-- 10) PARA RECLUTADORES -->
+  <!-- ========================================================= -->
+  <section id="para-reclutadores" class="reclutadores-section glass-panel sr-advanced">
+    <h2>Qué puede evaluar un reclutador o líder técnico</h2>
+
+    <ul class="reclutadores-list">
+      <li>✔ Arquitectura limpia</li>
+      <li>✔ División clara de capas</li>
+      <li>✔ Reglas de negocio aplicadas</li>
+      <li>✔ UI/UX moderna</li>
+      <li>✔ Integración real con API</li>
+      <li>✔ Seguridad aplicada</li>
+      <li>✔ CRUD + filtros + validaciones</li>
+      <li>✔ Mantenibilidad</li>
+      <li>✔ Intención de código clara</li>
+    </ul>
+  </section>
+
+<!-- ========================================================= -->
+<!-- 11) ENFOQUE PROFESIONAL -->
+<!-- ========================================================= -->
+<section id="nivel-objetivo" class="nivel-section glass-panel sr-advanced">
+  <h2>Enfoque profesional</h2>
+
+  <p>
+    Este módulo refleja una forma de trabajo orientada a
+    <strong>arquitectura mantenible, seguridad aplicada y diseño técnico claro</strong>
+    en escenarios empresariales reales.
+  </p>
+
+  <ul>
+    <li>Arquitectura limpia y separación de responsabilidades</li>
+    <li>Seguridad aplicada en backend con JWT, roles y policies</li>
+    <li>Validaciones, reglas de negocio y control de acceso</li>
+    <li>Integración entre backend .NET y frontend desacoplado</li>
+    <li>Diseño de módulos empresariales mantenibles y escalables</li>
+  </ul>
+
+  <p class="nivel-meta">
+    Orientado a entregar soluciones <strong>Fullstack .NET</strong> con foco en
+    mantenibilidad, seguridad y criterio técnico.
+  </p>
+</section>
+
+<!-- ========================================================= -->
+<!-- 12) FOOTER -->
+<!-- ========================================================= -->
+<footer id="footer-tecnico" class="footer-tecnico">
+  <!-- Divider superior -->
+  <div class="footer-content">
+    <div class="footer-texto">
+      <h3>Contacto profesional</h3>
+
+      <p>
+        Disponible para entrevistas técnicas, evaluaciones y proyectos empresariales.
+      </p>
+
+      <p class="footer-support">
+        Este módulo técnico está orientado a mostrar arquitectura, seguridad aplicada
+        y criterio de implementación en escenarios reales.
+      </p>
+
+      <p class="footer-support">
+        CV actualizado disponible bajo solicitud para procesos técnicos y oportunidades profesionales.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a
+        href="https://www.linkedin.com/in/bastian-espinoza-ubilla-4663a6189/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link">
+        LinkedIn
+      </a>
+
+      <a
+        href="https://github.com/Bastian-Matias-Fullstack"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link">
+        GitHub
+      </a>
+
+      <a
+        href="mailto:bastian.dev.fullstack@gmail.com"
+        class="footer-link">
+        Correo
+      </a>
+    </div>
+  </div>
+
+  <!-- Firma -->
+  <div class="footer-sign">
+    <span>© 2026 · Desarrollado por <strong>Bastian Espinoza</strong></span>
+  </div>
+
+  <!-- Glow cinético inferior -->
+  <div class="footer-glow"></div>
+</footer>
+
+<!-- MODAL DE CALENDLY -->
+<div
+  class="calendly-backdrop"
+  *ngIf="isCalendlyOpen"
+  (click)="closeCalendlyModal()">
+
+  <div class="calendly-window" (click)="$event.stopPropagation()">
+    <div class="calendly-header">
+      <h2>Agenda una reunión</h2>
+
+      <button
+        type="button"
+        class="calendly-close"
+        aria-label="Cerrar modal de agenda"
+        (click)="closeCalendlyModal()">
+        ✕
+      </button>
+    </div>
+
+    <div class="calendly-body">
+      <iframe
+        src="https://calendly.com/bastian-dev-fullstack-mzjy/30min?hide_gdpr_banner=1&primary_color=6cf4ff"
+        title="Agenda una reunión en Calendly"
+        frameborder="0"
+        class="calendly-iframe">
+      </iframe>
+    </div>
+  </div>
+</div>
+</main>

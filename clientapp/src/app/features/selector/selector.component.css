@@ -1,0 +1,821 @@
+/* ==========================================================================================
+   SELECTOR v2 — Neon Tech Premium
+   ========================================================================================== */
+
+
+/* =========================================================
+   1) VARIABLES DEL TEMA — Paleta Neon-Tech Premium
+   ========================================================= */
+:host {
+  display: block;
+
+  --bg-dark: #050510;
+  --bg-deep: #090b1c;
+  --glass-bg: rgba(255,255,255,0.045);
+  --glass-border: rgba(255,255,255,0.09);
+  --neon-a: #4fc3ff;
+  --neon-b: #d86bff;
+  --accent-1: #ff4fa3;
+  --accent-2: #00eaff;
+  --text: #f2f6ff;
+  --muted: #9fbaff;
+  --card-radius: 20px;
+  --transition: 360ms cubic-bezier(.23,.9,.25,1);
+}
+
+
+/* =========================================================
+   2) ESTRUCTURA BASE DEL HERO
+   ========================================================= */
+.selector-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(79,195,255,0.18), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(216,107,255,0.20), transparent 38%),
+    radial-gradient(circle at 48% 100%, rgba(0,234,255,0.12), transparent 42%),
+    linear-gradient(180deg, var(--bg-dark), var(--bg-deep) 70%);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   3) GLOW DE FONDO
+   ========================================================= */
+.back-glow {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(79,195,255,0.28), transparent 38%),
+    radial-gradient(circle at 82% 18%, rgba(216,107,255,0.26), transparent 40%),
+    radial-gradient(circle at 50% 54%, rgba(255,79,163,0.14), transparent 52%),
+    radial-gradient(circle at 48% 92%, rgba(0,234,255,0.14), transparent 46%);
+  filter: blur(64px) saturate(1.16);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+  animation: ambientGlowDrift 18s ease-in-out infinite alternate;
+}
+
+.back-glow::after {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background:
+    conic-gradient(
+      from 180deg at 50% 52%,
+      rgba(79,195,255,0.06),
+      rgba(216,107,255,0.16),
+      rgba(255,79,163,0.08),
+      rgba(0,234,255,0.12),
+      rgba(79,195,255,0.06)
+    );
+  filter: blur(80px) saturate(1.18);
+  opacity: 0.82;
+  pointer-events: none;
+  animation: ambientGlowSpin 22s ease-in-out infinite alternate;
+}
+
+@keyframes ambientGlowDrift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes ambientGlowSpin {
+  0% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  100% {
+    transform: rotate(6deg) scale(1.035);
+  }
+}
+
+
+/* =========================================================
+   4) TEXTO GHOST (decorativo)
+   ========================================================= */
+.code-ghost {
+  position: absolute;
+  top: 8%;
+  left: 4%;
+  opacity: 0.065;
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  color: var(--neon-a);
+  transform: rotate(-6deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   5) PARTÍCULAS ANIMADAS
+   ========================================================= */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+
+.p1 {
+  width: 38px;
+  height: 38px;
+  left: 8%;
+  top: 20%;
+  background: radial-gradient(circle, rgba(79,195,255,0.9), rgba(216,107,255,0.6));
+  animation: floatA 10s infinite ease-in-out;
+}
+
+.p2 {
+  width: 54px;
+  height: 54px;
+  left: 78%;
+  top: 12%;
+  background: radial-gradient(circle, rgba(216,107,255,0.85), rgba(79,195,255,0.5));
+  animation: floatB 12s infinite ease-in-out;
+}
+
+.p3 {
+  width: 46px;
+  height: 46px;
+  left: 40%;
+  top: 72%;
+  background: radial-gradient(circle, rgba(0,234,255,0.85), rgba(79,195,255,0.35));
+  animation: floatC 14s infinite ease-in-out;
+}
+
+.p4 {
+  width: 30px;
+  height: 30px;
+  left: 88%;
+  top: 56%;
+  background: radial-gradient(circle, rgba(255,79,163,0.7), rgba(216,107,255,0.25));
+  animation: floatD 11s infinite ease-in-out;
+}
+
+.p5 {
+  width: 42px;
+  height: 42px;
+  left: 18%;
+  top: 86%;
+  background: radial-gradient(circle, rgba(79,195,255,0.75), rgba(255,79,163,0.3));
+  animation: floatE 13s infinite ease-in-out;
+}
+
+.p6 {
+  width: 32px;
+  height: 32px;
+  left: 56%;
+  top: 34%;
+  background: radial-gradient(circle, rgba(216,107,255,0.7), rgba(0,234,255,0.28));
+  animation: floatF 9s infinite ease-in-out;
+}
+
+
+/* Animaciones */
+@keyframes floatA {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-32px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatB {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-46px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatC {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-22px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatD {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatE {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-36px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatF {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-28px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   6) CONTENIDO CENTRAL
+   ========================================================= */
+
+.content-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  width: 94%;
+  padding: 48px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  text-align: center;
+}
+
+
+.headline {
+  position: relative;
+  z-index: 10;
+  font-size: 3rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+
+  color: #f7fbff;
+  background:
+    linear-gradient(
+      90deg,
+      #63d8ff 0%,
+      #8fb7ff 26%,
+      #c986ff 58%,
+      #ff67b7 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.18);
+  filter:
+    drop-shadow(0 0 10px rgba(99, 216, 255, 0.46))
+    drop-shadow(0 0 18px rgba(201, 134, 255, 0.38))
+    drop-shadow(0 0 28px rgba(255, 103, 183, 0.26));
+
+  transition:
+    filter 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Hover suave: más caro, menos saturado */
+@media (hover: hover) and (pointer: fine) {
+  .content-wrap:hover .headline {
+    filter:
+      drop-shadow(0 0 14px rgba(99, 216, 255, 0.62))
+      drop-shadow(0 0 26px rgba(201, 134, 255, 0.5))
+      drop-shadow(0 0 38px rgba(255, 103, 183, 0.36));
+    transform: translateY(-3px);
+  }
+}
+
+
+.subhead {
+  margin: 15px auto 0;
+  max-width: 800px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-size: 1.2rem;
+  animation: subFloat 6s ease-in-out infinite;
+}
+
+@keyframes subFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   7) BADGES
+   ========================================================= */
+
+.tech-badges {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   8) CARDS
+   ========================================================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 22px;
+  border-radius: var(--card-radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 10px 50px rgba(0,0,0,0.55);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease, opacity 0.28s ease;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,195,255,0.16), rgba(216,107,255,0.14), rgba(255,79,163,0.14));
+    opacity: 0;
+    mix-blend-mode: screen;
+    transition: opacity var(--transition);
+  }
+
+    .card:hover::after {
+      opacity: 0.30;
+    }
+
+.icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(111,177,255,0.1), rgba(198,107,255,0.08));
+  border: 1px solid rgba(255,255,255,0.05);
+  color: var(--neon-a);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+
+/* =========================================================
+   9) BOTONES
+   ========================================================= */
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--neon-a), var(--neon-b), var(--accent-1));
+  color: white;
+  box-shadow: 0 12px 36px rgba(79,195,255,0.2);
+  transition: 0.24s ease;
+}
+
+  .btn:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
+
+
+/* =========================================================
+   10) FALLBACK
+   ========================================================= */
+
+.explore {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  font-weight: 700;
+  transition: var(--transition);
+  backdrop-filter: blur(6px);
+}
+  .explore:hover {
+    border-color: var(--neon-a);
+    background: rgba(79,195,255,0.12);
+    box-shadow: 0 0 25px rgba(79,195,255,0.22);
+    transform: translateY(-4px) scale(1.03);
+  }
+
+
+/* =========================================================
+   11) BADGE FIJO
+   ========================================================= */
+
+.tech-badge {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+
+/* =========================================================
+   12) RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 980px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .headline {
+    font-size: 2.2rem;
+  }
+
+  .code-ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .selector-hero {
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: max(18px, env(safe-area-inset-top)) 0 max(18px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(79,195,255,0.24), transparent 34%),
+      radial-gradient(circle at 86% 12%, rgba(216,107,255,0.28), transparent 38%),
+      radial-gradient(circle at 42% 96%, rgba(0,234,255,0.16), transparent 42%),
+      linear-gradient(180deg, #050510 0%, #080a1f 54%, #030411 100%);
+  }
+
+  .back-glow {
+    inset: -18% -36%;
+    filter: blur(34px) saturate(1.22);
+    opacity: 1;
+  }
+
+  .back-glow::after {
+    inset: -8%;
+    filter: blur(42px) saturate(1.25);
+    opacity: 0.72;
+  }
+
+  .particles {
+    z-index: 2;
+    opacity: 1;
+  }
+
+  .particle {
+    display: block;
+    opacity: 0.58;
+    filter: blur(8px);
+  }
+
+  .p1 {
+    width: 44px;
+    height: 44px;
+    left: 6%;
+    top: 13%;
+  }
+
+  .p2 {
+    width: 58px;
+    height: 58px;
+    left: 76%;
+    top: 9%;
+  }
+
+  .p3 {
+    width: 52px;
+    height: 52px;
+    left: 42%;
+    top: 64%;
+  }
+
+  .p4 {
+    width: 38px;
+    height: 38px;
+    left: 82%;
+    top: 48%;
+  }
+
+  .p5 {
+    width: 48px;
+    height: 48px;
+    left: 10%;
+    top: 82%;
+  }
+
+  .p6 {
+    width: 36px;
+    height: 36px;
+    left: 58%;
+    top: 30%;
+  }
+
+  .content-wrap {
+    width: min(100% - 28px, 430px);
+    padding: 28px 0 24px;
+    gap: 18px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+.headline {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(1.94rem, 8.4vw, 2.48rem);
+  line-height: 1.08;
+  text-wrap: balance;
+
+  background:
+    linear-gradient(
+      92deg,
+      #72ddff 0%,
+      #9fb9ff 28%,
+      #d28cff 60%,
+      #ff72bd 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.25px rgba(255, 255, 255, 0.2);
+
+  filter:
+    drop-shadow(0 0 9px rgba(114, 221, 255, 0.5))
+    drop-shadow(0 0 17px rgba(210, 140, 255, 0.42))
+    drop-shadow(0 0 25px rgba(255, 114, 189, 0.3));
+}
+
+  .subhead {
+    max-width: 33ch;
+    margin-inline: auto;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .tech-badges {
+    align-items: center;
+    gap: 8px;
+    max-width: 340px;
+    margin: 8px auto 0;
+  }
+
+  .badge {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+
+  .card {
+    padding: 18px;
+    border-color: rgba(170,214,255,0.18);
+    background:
+      radial-gradient(circle at top left, rgba(79,195,255,0.14), transparent 42%),
+      radial-gradient(circle at top right, rgba(216,107,255,0.12), transparent 40%),
+      linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.035));
+    box-shadow:
+      0 18px 46px rgba(0,0,0,0.62),
+      0 0 24px rgba(79,195,255,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+  }
+
+  .card::after {
+    opacity: 0.16;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .tech-badge {
+    display: none;
+  }
+}
+
+/* Keyframes */
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* Estado inicial antes de revelar */
+.reveal-init .content-wrap,
+.reveal-init .header,
+.reveal-init .hero-category,
+.reveal-init .hero-name,
+.reveal-init .hero-role,
+.reveal-init .hero-subtitle,
+.reveal-init .tech-badges,
+.reveal-init .cards,
+.reveal-init .fallback {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* =========================================================
+   13) REVEAL DE ENTRADA (lo que faltaba)
+   ========================================================= */
+
+/* Estado final al aparecer */
+.selector-hero.reveal-ready .content-wrap,
+.selector-hero.reveal-ready .header,
+.selector-hero.reveal-ready .subhead,
+.selector-hero.reveal-ready .tech-badges,
+.selector-hero.reveal-ready .fallback {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.55s ease;
+}
+
+/* ===== CARDS — animación por escalón ===== */
+.cards .card {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.selector-hero.reveal-ready .cards .card:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.selector-hero.reveal-ready .cards .card:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.selector-hero.reveal-ready .cards .card:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* ===== BADGES flotando con reveal ===== */
+
+.selector-hero.reveal-ready .badge {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.45s ease 0.45s;
+}
+
+/* =========================================================
+   FIX DEFINITIVO: Hover vuelve a funcionar como antes
+   ========================================================= */
+
+/* =========================================================
+   14) INTERACCIÓN PREMIUM — Desktop hover + Mobile touch
+   ========================================================= */
+
+.selector-hero.reveal-ready .card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.selector-hero.reveal-ready .card:focus-visible {
+  outline: 2px solid rgba(79,195,255,0.62);
+  outline-offset: 4px;
+  border-color: rgba(255,255,255,0.22);
+  box-shadow:
+    0 20px 60px rgba(79,195,255,0.24),
+    0 0 36px rgba(216,107,255,0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .selector-hero.reveal-ready .card:hover {
+    transform: translateY(-14px) scale(1.04) !important;
+    border-color: rgba(255,255,255,0.18);
+    box-shadow:
+      0 20px 60px rgba(79,195,255,0.30),
+      0 0 40px rgba(216,107,255,0.25),
+      0 0 55px rgba(255,79,163,0.20);
+  }
+
+  .selector-hero.reveal-ready .card:hover::after {
+    opacity: 0.9 !important;
+  }
+}
+
+@media (hover: none) {
+  .selector-hero.reveal-ready .card:active {
+    transform: translateY(-8px) scale(1.015) !important;
+    border-color: rgba(210,234,255,0.32);
+    box-shadow:
+      0 24px 58px rgba(0,0,0,0.72),
+      0 0 34px rgba(79,195,255,0.22),
+      0 0 34px rgba(216,107,255,0.16);
+  }
+
+  .selector-hero.reveal-ready .card:active::after {
+    opacity: 0.42 !important;
+  }
+}
+
+
+
+
+
+

@@ -1,0 +1,179 @@
+/* ===========================================================
+   CONTACT SECTION - PREMIUM HÍBRIDO
+   =========================================================== */
+
+.contact-section {
+  padding: 120px 24px;
+  background: linear-gradient(180deg, #0b0f1c, #080c16);
+  color: #e8ecf7;
+}
+
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: linear-gradient( 135deg, rgba(50, 70, 140, 0.18), rgba(20, 30, 70, 0.12) );
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  padding: 50px;
+  box-shadow: 0 0 35px rgba(80,110,255,0.20);
+  position: relative;
+}
+
+  /* GLOW elegante */
+  .contact-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( circle at 40% 20%, rgba(110, 110, 255, 0.18), transparent 70% );
+    z-index: 0;
+  }
+
+.contact-title {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #9fb4ff;
+}
+
+.contact-subtitle {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  color: #c0cae7;
+}
+
+/* CONTENIDO */
+.contact-content {
+  display: flex;
+  gap: 40px;
+  z-index: 2;
+  position: relative;
+}
+
+.contact-form,
+.contact-direct {
+  flex: 1;
+}
+
+/* FORM */
+.form-title {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #b4c5ff;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+  .form-field label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #9eb0dd;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 14px;
+    outline: none;
+  }
+
+textarea {
+  resize: none;
+  height: 120px;
+}
+
+.send-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #3a5bff, #8a47ff);
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+  .send-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(80,120,255,0.45);
+  }
+
+/* CONTACTO DIRECTO */
+.direct-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #b4c5ff;
+}
+
+.direct-btn {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Colores específicos */
+.linkedin {
+  background: rgba(0,119,181,0.25);
+}
+
+.github {
+  background: rgba(36,36,36,0.35);
+}
+
+.email {
+  background: rgba(255,255,255,0.10);
+}
+
+.whatsapp {
+  background: rgba(37,211,102,0.25);
+}
+
+.direct-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(80,120,255,0.45);
+}
+
+/* ANIMACIÓN */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1.1s ease forwards;
+  animation-delay: 0.2s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .contact-content {
+    flex-direction: column;
+  }
+}

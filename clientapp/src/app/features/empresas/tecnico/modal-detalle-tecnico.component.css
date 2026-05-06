@@ -1,0 +1,572 @@
+/* =========================================================
+   FICHA TÉCNICA · MISMO DISEÑO BASE QUE DEMO EMPRESARIAL
+========================================================= */
+
+.tech-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: techBackdropFadeIn 0.25s ease-out;
+}
+
+@keyframes techBackdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tech-modal-window {
+  width: 92%;
+  max-width: 1150px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: rgba(15, 20, 45, 0.78);
+  border-radius: 28px;
+  padding: 2.2rem 2.4rem;
+  border: 1px solid rgba(255,255,255,0.11);
+  box-shadow:
+    0 0 70px rgba(79,195,255,0.28),
+    inset 0 0 40px rgba(255,255,255,0.04);
+  animation: techModalFadeUp 0.25s ease-out;
+  backdrop-filter: blur(28px);
+  box-sizing: border-box;
+}
+
+.tech-modal-window.closing {
+  animation: techModalFadeOut 0.28s ease forwards;
+}
+
+@keyframes techModalFadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes techModalFadeOut {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(24px); opacity: 0; }
+}
+
+/* Scroll premium */
+.tech-modal-window::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tech-modal-window::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+.tech-modal-window::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Header igual a demo */
+.tech-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.8rem;
+}
+
+.tech-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tech-header-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.tech-header-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  opacity: 0.85;
+}
+
+.tech-header-dots .dot.red { background: #ff5f57; }
+.tech-header-dots .dot.yellow { background: #febc2e; }
+.tech-header-dots .dot.green { background: #28c840; }
+
+.tech-header-text h2 {
+  font-size: 1.55rem;
+  margin: 0;
+  color: #edf5ff;
+}
+
+.tech-header-text p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #aeb9d8;
+}
+
+.tech-close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.7rem;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.tech-close-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Tabs igual a demo */
+.tech-tabs {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 1.9rem;
+  flex-wrap: wrap;
+}
+
+.tech-tab {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(6, 10, 28, 0.9);
+  color: #c9ddff;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.18s ease;
+}
+
+.tech-tab:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.tech-tab.active {
+  background: linear-gradient(90deg, #ff7bff, #6cf4ff);
+  color: #111;
+  font-weight: 600;
+  border: none;
+}
+
+/* Content */
+.tech-modal-content {
+  color: #edf5ff;
+}
+
+.tech-modal-content > div {
+  animation: techFadeTab 0.25s ease;
+}
+
+@keyframes techFadeTab {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tech-modal-content h3 {
+  font-size: 1.28rem;
+  margin: 0 0 0.9rem;
+  color: #edf5ff;
+}
+
+.tech-modal-content p {
+  color: #c9d6ef;
+  line-height: 1.65;
+}
+
+/* Lista técnica */
+.tech-list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.tech-list li {
+  margin-bottom: 0.55rem;
+  line-height: 1.6rem;
+  color: #d5daf5;
+}
+
+.tech-list strong {
+  color: #ffffff;
+}
+
+/* Box técnico */
+.tech-box {
+  margin-top: 1.3rem;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(79,195,255,0.22), rgba(216,107,255,0.12));
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.tech-box p {
+  margin: 0.35rem 0;
+  color: #edf5ff;
+}
+
+/* Footer CTA */
+.tech-footer {
+  margin-top: 2.2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+}
+
+.tech-footer p {
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem;
+  color: #cdd3f8;
+}
+
+.tech-footer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.tech-footer .btn-primary,
+.tech-footer .btn-secondary {
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.26s ease;
+}
+
+.tech-footer .btn-primary {
+  border: none;
+  background: linear-gradient(90deg, #ff7bff, #6cf4ff);
+  color: #060a1b;
+}
+
+.tech-footer .btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.tech-footer .btn-secondary {
+  border: 1px solid rgba(108, 244, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce3ff;
+}
+
+.tech-footer .btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(108, 244, 255, 0.55);
+}
+
+.technical-demo-link-btn[disabled] {
+  cursor: wait;
+  opacity: 0.95;
+}
+
+.technical-demo-link-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.technical-demo-link-spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #6cf4ff;
+  border-right-color: #ff7bff;
+  animation: technicalDemoSpin 0.8s linear infinite;
+}
+
+@keyframes technicalDemoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tech-footer-note {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  color: #b8c3ea;
+  opacity: 0.88;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tech-modal-window {
+    padding: 1.6rem 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .tech-modal-backdrop {
+    align-items: flex-start;
+    padding-top: 1rem;
+  }
+
+  .tech-modal-window {
+    width: 100%;
+    height: 100vh;
+    max-width: 100%;
+    max-height: 100vh;
+    padding: 1.2rem 1rem;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  .tech-modal-header {
+    margin-bottom: 1rem;
+  }
+
+  .tech-header-text h2 {
+    font-size: 1.2rem;
+  }
+
+  .tech-header-text p {
+    font-size: 0.8rem;
+  }
+
+  .tech-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.4rem;
+  }
+
+  .tech-tab {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.9rem;
+  }
+
+  .tech-modal-content h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .tech-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tech-footer .btn-primary,
+  .tech-footer .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tech-modal-content {
+    padding-bottom: 3rem;
+  }
+}
+
+/* =========================================================
+   MOBILE TOUCH SCROLL FIX — FICHA TÉCNICA EMPRESARIAL
+   Objetivo:
+   - Mismo comportamiento móvil que el modal demo.
+   - Scroll vertical interno.
+   - Tabs técnicos con scroll horizontal cómodo.
+========================================================= */
+@media (max-width: 768px) {
+
+  .tech-modal-backdrop {
+    align-items: stretch;
+    justify-content: center;
+    padding-top: 0;
+    overflow: hidden;
+  }
+
+  .tech-modal-window {
+    width: 100dvw;
+    max-width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-width: 0;
+
+    border-radius: 0;
+    box-sizing: border-box;
+
+    padding:
+      calc(1rem + env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      calc(1.4rem + env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tech-modal-header {
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .tech-header-left {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .tech-header-text {
+    min-width: 0;
+  }
+
+  .tech-header-text h2 {
+    font-size: 1.18rem;
+    line-height: 1.25;
+  }
+
+  .tech-header-text p {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .tech-close-btn {
+    flex: 0 0 auto;
+  }
+
+  .tech-tabs {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 0 0.8rem 0.55rem 0;
+    margin: 0 0 0.35rem 0;
+
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(108, 244, 255, 0.45) transparent;
+  }
+
+  .tech-tabs::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .tech-tabs::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 999px;
+  }
+
+  .tech-tabs::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #ff7bff, #6cf4ff);
+    border-radius: 999px;
+  }
+
+  .tech-tab,
+  .tech-tabs > button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
+  .tech-modal-content {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    padding-bottom: 3rem;
+  }
+
+  .tech-modal-content > div {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .tech-list,
+  .tech-box,
+  .tech-footer,
+  .tech-footer-actions {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .tech-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tech-footer .btn-primary,
+  .tech-footer .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* =========================================================
+   FINAL TOUCH PATCH — FICHA TÉCNICA EMPRESARIAL
+   - Vertical touch dentro del modal.
+   - Horizontal touch solo en tabs.
+   - No toca otros modales.
+========================================================= */
+@media (max-width: 768px) {
+  .tech-modal-window {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .tech-modal-content,
+  .tech-modal-content * {
+    touch-action: pan-y;
+  }
+
+  .tech-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+
+    scroll-snap-type: none !important;
+  }
+
+  .tech-tabs *,
+  .tech-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    touch-action: pan-x;
+  }
+  .tech-tabs-scroll-cue {
+  display: block;
+  width: min(54%, 230px);
+  height: 4px;
+  margin: 0 0 1.25rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(255, 123, 255, 0.95), rgba(108, 244, 255, 0.95));
+  box-shadow:
+    0 0 12px rgba(108, 244, 255, 0.28),
+    0 0 18px rgba(255, 123, 255, 0.16);
+  animation: techTabsCuePulse 1.9s ease-in-out infinite;
+}
+}
+@keyframes techTabsCuePulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scaleX(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}

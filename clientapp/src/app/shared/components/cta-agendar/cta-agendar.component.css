@@ -1,0 +1,226 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  display: grid;
+  place-items: start center;
+  padding: 4vh 1rem 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 20, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cta-modal {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  max-width: 720px;
+  max-height: calc(100dvh - 8vh);
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 26px;
+  border: 1px solid rgba(188, 214, 255, 0.24);
+  background:
+    radial-gradient(circle at top left, rgba(79, 195, 255, 0.15), transparent 38%),
+    radial-gradient(circle at top right, rgba(216, 107, 255, 0.12), transparent 36%),
+    linear-gradient(145deg, rgba(10, 14, 44, 0.985), rgba(5, 6, 22, 0.995));
+  box-shadow:
+    0 30px 84px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  padding: 1.35rem 1.35rem 1.1rem;
+  color: #eef2ff;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cta-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.025) 42%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.025) 58%,
+    transparent 82%
+  );
+  transform: translateX(-125%);
+  animation: ctaModalSheen 11s ease-in-out infinite;
+}
+
+.cta-modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(182, 204, 255, 0.26);
+  border-radius: 999px;
+  background: rgba(11, 16, 45, 0.95);
+  color: #eef2ff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.cta-close:hover {
+  transform: scale(1.04);
+  background: rgba(16, 22, 56, 0.98);
+  border-color: rgba(248, 252, 255, 0.46);
+  box-shadow: 0 14px 30px rgba(3, 8, 28, 0.34);
+}
+
+.cta-title {
+  margin: 0 0 0.42rem;
+  text-align: center;
+  color: #f7fbff;
+  font-size: clamp(1.2rem, 1.2vw + 1rem, 1.55rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 12px 28px rgba(111, 177, 255, 0.08),
+    0 0 14px rgba(216, 107, 255, 0.04);
+}
+
+.cta-sub {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: #b9c5f0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  max-width: 58ch;
+  margin-inline: auto;
+}
+
+.cta-iframe {
+  width: 100%;
+  height: clamp(480px, calc(100dvh - 13rem), 72dvh);
+  border: 1px solid rgba(169, 194, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(8, 12, 38, 0.96);
+  display: block;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 14px 34px rgba(3, 7, 24, 0.24);
+}
+
+@keyframes ctaModalSheen {
+  0%,
+  76%,
+  100% {
+    transform: translateX(-125%);
+  }
+  88% {
+    transform: translateX(125%);
+  }
+}
+
+@media (max-width: 640px) {
+  :host {
+    padding: 0.75rem;
+  }
+
+  .cta-modal {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    padding: 1rem 1rem 0.9rem;
+    border-radius: 22px;
+  }
+
+  .cta-title {
+    padding-inline: 2.8rem;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .cta-sub {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 0.9rem;
+    padding-inline: 0.25rem;
+  }
+
+  .cta-iframe {
+    height: calc(100dvh - 12.5rem);
+    min-height: 420px;
+    border-radius: 16px;
+  }
+
+  .cta-close {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+  }
+}
+.cta-overlay {
+  animation: ctaOverlayIn 0.22s ease-out;
+}
+
+.cta-modal {
+  transform-origin: center top;
+  animation: ctaModalIn 0.30s cubic-bezier(.22,.88,.24,1);
+}
+
+.cta-overlay.closing {
+  animation: ctaOverlayOut 0.22s ease-in forwards;
+}
+
+.cta-modal.closing {
+  animation: ctaModalOut 0.24s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes ctaOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ctaOverlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ctaModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ctaModalOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}

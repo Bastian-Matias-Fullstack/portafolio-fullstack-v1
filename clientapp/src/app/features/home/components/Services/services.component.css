@@ -1,0 +1,117 @@
+/* ===========================================================
+   SERVICES SECTION - CORPORATE PREMIUM
+   =========================================================== */
+
+.services-section {
+  padding: 100px 24px;
+  background: linear-gradient(180deg, #0b101c, #0a0e18);
+  color: #e8ecf7;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 16px;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  color: #a4aec7;
+}
+
+/* GRID */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+/* CARD CORPORATE GLASS */
+.service-card {
+  background: linear-gradient( 135deg, rgba(40, 60, 120, 0.18), rgba(25, 40, 85, 0.14) );
+  padding: 32px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 26px rgba(40, 100, 255, 0.18);
+  transition: 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+  /* GLOW */
+  .service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( circle at 50% 30%, rgba(80, 120, 255, 0.22), transparent 70% );
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* REFLEXION CORPORATIVA */
+  .service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.05), transparent );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* HOVER */
+  .service-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(255,255,255,0.22);
+    box-shadow: 0 0 42px rgba(80, 120, 255, 0.40);
+  }
+
+/* ICONO */
+.service-icon {
+  font-size: 34px;
+  margin-bottom: 18px;
+  z-index: 2;
+  position: relative;
+}
+
+/* TITULO */
+.service-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #7fa2ff;
+  position: relative;
+  z-index: 2;
+}
+
+/* TEXTO */
+.service-card p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #c7d2e9;
+  position: relative;
+  z-index: 2;
+}
+
+/* ANIMACION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards;
+  animation-delay: var(--delay);
+}

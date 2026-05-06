@@ -1,0 +1,7 @@
+﻿Force Vercel stable deployment
+Timestamp: 2026-05-06 03:02:07
+Includes:
+- addee18 perf(portfolio): improve mobile premium stability
+- mobile selector polish
+- empresas modal mobile fixes
+- express mobile stability optimization

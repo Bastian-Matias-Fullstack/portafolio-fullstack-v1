@@ -1,0 +1,176 @@
+/* === Layout general === */
+.hero-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6rem 4rem;
+  height: 90vh;
+  background: radial-gradient(circle at top left, #0f1535, #070b1e);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* === Texto principal === */
+.hero-title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  letter-spacing: 0.08rem;
+  font-weight: 600;
+  color: #8aa2ff;
+}
+
+.hero-description {
+  max-width: 550px;
+  color: #cbd3e7;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* === Botones === */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.primary-btn {
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #3a5bff, #8a47ff);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 20px #3a5cff38;
+}
+
+  .primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px #3a5cff7a;
+  }
+
+.secondary-btn {
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  border: 1px solid #ffffff40;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+  .secondary-btn:hover {
+    background: #ffffff15;
+    transform: translateY(-3px);
+  }
+
+/* === Links inferiores === */
+.hero-links {
+  margin-top: 1rem;
+}
+
+  .hero-links a {
+    color: #9fb7ff;
+    margin-right: 1.2rem;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+    .hero-links a:hover {
+      color: #d8e0ff;
+    }
+
+/* === Foto / tarjeta de vidrio === */
+.hero-photo-wrapper {
+  width: 350px;
+  height: 420px;
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  transition: 0.4s ease;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+  .hero-photo-wrapper:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 40px #4e44ff45;
+  }
+
+/* Glass layer */
+.hero-photo-glass {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(14px);
+  background: linear-gradient( 135deg, rgba(138, 68, 255, 0.18), rgba(45, 105, 255, 0.10) );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 1;
+}
+
+/* Imagen detrás del glass */
+.hero-photo {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+  z-index: 0;
+  filter: blur(2px);
+}
+
+/* === Animaciones Premium === */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.animate-slide-up {
+  opacity: 0;
+  animation: slideUp 1.4s ease forwards;
+}
+
+/* Delay inteligente para que el contenido entre escalonado */
+.hero-title {
+  animation-delay: 0.1s;
+}
+
+.hero-description {
+  animation-delay: 0.2s;
+}
+
+.hero-buttons {
+  animation-delay: 0.3s;
+}
+
+.hero-links {
+  animation-delay: 0.4s;
+}

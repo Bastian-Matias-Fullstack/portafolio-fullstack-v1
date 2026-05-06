@@ -1,0 +1,119 @@
+/* ===========================================================
+   TECH STACK - GLASS PREMIUM (MATCH HERO)
+   =========================================================== */
+
+.tech-stack-section {
+  padding: 90px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #e5e9f5;
+  background: linear-gradient(180deg, #0c0f1c, #090c18);
+}
+
+/* TITULOS */
+.section-title {
+  font-size: 38px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  text-align: center;
+  color: #9aa4c2;
+  max-width: 680px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+/* GRID */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px;
+}
+
+/* CARD GLASS */
+.stack-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient( 135deg, rgba(155, 95, 255, 0.15), rgba(60, 110, 255, 0.12) );
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 0 26px rgba(110, 85, 255, 0.25);
+  transition: 0.38s ease;
+  overflow: hidden;
+}
+
+  /* GLOW */
+  .stack-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( circle at 50% 35%, rgba(150, 95, 255, 0.25), transparent 70% );
+    opacity: 0.8;
+    z-index: 0;
+  }
+
+  /* REFLEXIÓN */
+  .stack-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( to bottom, rgba(255,255,255,0.20), rgba(255,255,255,0.08), transparent );
+    z-index: 1;
+  }
+
+  /* HOVER PREMIUM */
+  .stack-card:hover {
+    transform: translateY(-6px) scale(1.025);
+    border-color: rgba(255,255,255,0.25);
+    box-shadow: 0 0 48px rgba(150, 95, 255, 0.55);
+  }
+
+/* TITULO */
+.stack-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #8ea6ff;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+/* LISTA */
+.stack-card ul {
+  list-style: none;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.stack-card li {
+  font-size: 15px;
+  padding: 5px 0;
+  color: #c7d0ea;
+  letter-spacing: 0.3px;
+}
+
+/* ANIMACION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: var(--delay);
+}

@@ -1,0 +1,787 @@
+/* ============================
+   SECCIÓN EXPLORAR TODO — ULTRA PREMIUM
+============================ */
+
+.explorar-section {
+  padding: 2rem 2rem 6rem;
+  text-align: center;
+  background: radial-gradient(circle at top, rgba(25, 30, 50, 0.7), rgba(5, 8, 20, 0.92));
+  min-height: 100vh;
+  color: #e6f7ff;
+  overflow: hidden;
+}
+
+/* Contenedor principal */
+.explorar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* TOPBAR */
+.explorar-topbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.explorar-back-btn {
+  appearance: none;
+  border: 1px solid rgba(140, 255, 255, 0.22);
+  background: rgba(8, 12, 28, 0.72);
+  color: #e6f7ff;
+  border-radius: 999px;
+  padding: 0.82rem 1.1rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+.explorar-back-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 123, 255, 0.42);
+  box-shadow:
+    0 0 20px rgba(108, 244, 255, 0.12),
+    0 0 28px rgba(255, 123, 255, 0.12);
+}
+
+.explorar-back-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* Título */
+.explorar-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(90deg, #ff7bff, #6cf4ff);
+  -webkit-background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Subtítulo */
+.explorar-subtitle {
+  font-size: 1.15rem;
+  color: #cfd9e5;
+  max-width: 720px;
+  margin: 0 auto 3.5rem auto;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Grid de tarjetas */
+.explorar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.4rem;
+  margin-bottom: 3rem;
+  padding: 0 1rem;
+}
+
+/* Tarjeta individual */
+.explorar-card {
+  position: relative;
+  padding: 2.2rem;
+  border-radius: 22px;
+  background: rgba(10, 15, 35, 0.42);
+  border: 1px solid rgba(140, 255, 255, 0.17);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.05);
+  transition: all 0.28s ease;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Glow dinámico */
+.explorar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x) var(--y),
+      rgba(255, 123, 255, 0.18),
+      transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+/* Hover ULTRA */
+.explorar-card:hover {
+  transform: translateY(-14px) scale(1.03);
+  border-color: rgba(255, 123, 255, 0.5);
+  box-shadow: 0 0 35px rgba(108, 244, 255, 0.35),
+              0 0 55px rgba(255, 123, 255, 0.35);
+}
+
+.explorar-card:hover::before {
+  opacity: 1;
+}
+
+/* Ícono */
+.explorar-icon {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+
+.explorar-card:hover .explorar-icon {
+  transform: scale(1.15) rotate(4deg);
+}
+
+/* Título tarjeta */
+.explorar-card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(90deg, #ff7bff, #6cf4ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Descripción */
+.explorar-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #dce7f5;
+}
+
+/* Botón interno */
+.explorar-btn {
+  padding: 0.7rem 1.3rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 200, 0.45);
+  background: rgba(0, 255, 200, 0.15);
+  color: #c1ffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.explorar-btn:hover {
+  background: rgba(0, 255, 200, 0.28);
+  border-color: rgba(0, 255, 200, 0.85);
+}
+
+/* MODO BLUR PARA TARJETAS NO SELECCIONADAS */
+.card-blur {
+  filter: blur(2.2px);
+  opacity: 0.6;
+  transform: scale(0.97);
+}
+
+
+/* BLOQUE DE AYUDA */
+.explorar-help {
+  display: flex;
+  justify-content: center;
+  margin: 2.8rem auto 0;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.explorar-help-box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(900px, 100%);
+  padding: 2.2rem 2rem 2rem;
+  border-radius: 28px;
+  border: 1px solid rgba(108, 244, 255, 0.14);
+  background:
+    radial-gradient(circle at top left, rgba(108, 244, 255, 0.08), transparent 36%),
+    radial-gradient(circle at top right, rgba(255, 123, 255, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(8, 12, 32, 0.82), rgba(6, 10, 24, 0.94));
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.38),
+    0 0 36px rgba(88, 220, 255, 0.06);
+  text-align: center;
+  animation: explorarHelpFloat 8.5s ease-in-out infinite;
+}
+
+.explorar-help-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(108, 244, 255, 0.06),
+      transparent 24%,
+      transparent 76%,
+      rgba(255, 123, 255, 0.05)
+    );
+  opacity: 0.9;
+}
+
+.explorar-help-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.015) 40%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.015) 60%,
+    transparent 82%
+  );
+  transform: translateX(-130%);
+  opacity: 0.65;
+  animation: explorarHelpSheen 9s ease-in-out infinite;
+}
+
+.explorar-help-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.explorar-help h4 {
+  margin: 0 0 0.9rem;
+  font-size: 2.15rem;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow:
+    0 8px 20px rgba(108, 244, 255, 0.06),
+    0 0 18px rgba(255, 123, 255, 0.06);
+}
+
+.explorar-help-intro {
+  max-width: 700px;
+  margin: 0 auto 1.8rem;
+  color: #cfd9e8;
+  line-height: 1.65;
+  font-size: 1.02rem;
+  opacity: 0.96;
+}
+
+.explorar-help-list {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.9rem;
+  text-align: left;
+}
+
+.explorar-help-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(120, 255, 255, 0.11);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.02),
+    0 10px 24px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+.explorar-help-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(108, 244, 255, 0.45),
+    rgba(255, 123, 255, 0.22),
+    transparent
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.explorar-help-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(108, 244, 255, 0.22);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.22),
+    0 0 18px rgba(108, 244, 255, 0.05);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+}
+
+.explorar-help-label {
+  font-weight: 800;
+  font-size: 1.04rem;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.explorar-help-text {
+  color: #d6e0ef;
+  line-height: 1.62;
+  font-size: 1rem;
+}
+
+
+
+/* CTA FINAL */
+.explorar-cta-final {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.2rem;
+}
+.explorar-btn-alt {
+  position: relative;
+  overflow: hidden;
+  padding: 0.95rem 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 123, 255, 0.55);
+  background:
+    linear-gradient(135deg, rgba(115, 56, 132, 0.52), rgba(74, 44, 108, 0.44));
+  color: #ffd9ff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background 0.28s ease;
+  box-shadow:
+    0 0 22px rgba(255, 123, 255, 0.14),
+    0 0 34px rgba(108, 244, 255, 0.05);
+}
+
+.explorar-btn-alt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.06) 44%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 82%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.explorar-btn-alt:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: rgba(255, 123, 255, 0.72);
+  box-shadow:
+    0 0 28px rgba(255, 123, 255, 0.2),
+    0 0 42px rgba(108, 244, 255, 0.08);
+}
+
+.explorar-btn-alt:hover::before {
+  transform: translateX(125%);
+}
+
+.explorar-btn-alt:hover {
+  background: rgba(255, 123, 255, 0.32);
+  border-color: rgba(255, 123, 255, 0.8);
+}
+
+/* Pulsación */
+.pulse {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+@media (max-width: 768px) {
+  .explorar-section {
+    padding: 1.2rem 1rem 3.5rem;
+  }
+
+  .explorar-topbar {
+    margin-bottom: 1.4rem;
+  }
+
+  .explorar-back-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .explorar-title {
+    font-size: 2.2rem;
+  }
+
+  .explorar-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2.4rem;
+  }
+  .explorar-help {
+    margin-top: 2rem;
+  }
+
+  .explorar-help-box {
+    padding: 1.45rem;
+    border-radius: 22px;
+  }
+
+  .explorar-help h4 {
+    font-size: 1.7rem;
+  }
+
+  .explorar-help-intro {
+    font-size: 0.97rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .explorar-help-item {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 0.95rem 1rem;
+  }
+
+  .explorar-help-label {
+    font-size: 1rem;
+  }
+
+  .explorar-help-text {
+    font-size: 0.95rem;
+  }
+
+  .explorar-btn-alt {
+    width: 100%;
+  }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 rgba(255, 123, 255, 0.4); }
+  50% { box-shadow: 0 0 18px rgba(255, 123, 255, 0.6); }
+  100% { box-shadow: 0 0 0 rgba(255, 123, 255, 0.4); }
+}
+
+@keyframes explorarHelpFloat {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow:
+      0 22px 55px rgba(0, 0, 0, 0.38),
+      0 0 36px rgba(88, 220, 255, 0.06);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow:
+      0 28px 65px rgba(0, 0, 0, 0.42),
+      0 0 42px rgba(88, 220, 255, 0.08);
+  }
+}
+
+@keyframes explorarHelpSheen {
+  0%, 78%, 100% {
+    transform: translateX(-130%);
+  }
+  90% {
+    transform: translateX(130%);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .explorar-card {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .explorar-card::before {
+    opacity: 0 !important;
+  }
+
+  .explorar-card:hover {
+    transform: none !important;
+    border-color: rgba(140, 255, 255, 0.17) !important;
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.05) !important;
+  }
+
+  .explorar-card:hover .explorar-icon {
+    transform: none !important;
+  }
+
+  .card-blur {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* =========================================
+   MOBILE PREMIUM PATCH — EXPLORAR TODO
+========================================= */
+@media (max-width: 768px) {
+  .explorar-section {
+    position: relative;
+    padding: 1.15rem 0.95rem 3.75rem;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(108, 244, 255, 0.12), transparent 24%),
+      radial-gradient(circle at 82% 12%, rgba(255, 123, 255, 0.12), transparent 22%),
+      radial-gradient(circle at 50% 32%, rgba(20, 38, 80, 0.32), transparent 42%),
+      linear-gradient(180deg, #050816 0%, #050b1b 58%, #040813 100%);
+  }
+
+  .explorar-section::before,
+  .explorar-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(42px);
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  .explorar-section::before {
+    width: 180px;
+    height: 180px;
+    top: 72px;
+    left: -42px;
+    background: rgba(108, 244, 255, 0.12);
+  }
+
+  .explorar-section::after {
+    width: 170px;
+    height: 170px;
+    top: 260px;
+    right: -54px;
+    background: rgba(255, 123, 255, 0.10);
+  }
+
+  .explorar-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .explorar-topbar {
+    margin-bottom: 1.1rem;
+  }
+
+  .explorar-back-btn {
+    width: auto;
+    min-height: 46px;
+    justify-content: center;
+    padding: 0.82rem 1.12rem;
+    border-color: rgba(140, 255, 255, 0.26);
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(108, 244, 255, 0.08);
+  }
+
+  .explorar-title {
+    font-size: 2.05rem;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-shadow:
+      0 0 18px rgba(255, 123, 255, 0.08),
+      0 0 18px rgba(108, 244, 255, 0.08);
+  }
+
+  .explorar-subtitle {
+    max-width: 34rem;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+  }
+
+  .explorar-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+
+  .explorar-card {
+    padding: 1.22rem 1.05rem 1.08rem;
+    border-radius: 20px;
+    border-color: rgba(140, 255, 255, 0.18);
+    background:
+      linear-gradient(180deg, rgba(12, 18, 42, 0.92), rgba(7, 12, 28, 0.97));
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      0 0 24px rgba(108, 244, 255, 0.05);
+  }
+
+.explorar-card::before {
+  opacity: 0.62 !important;
+  transition: none;
+  background: radial-gradient(circle at 14% 0%, rgba(108, 244, 255, 0.16), transparent 42%);
+}
+
+
+  .explorar-card::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 0;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(108, 244, 255, 0.55),
+      rgba(255, 123, 255, 0.38),
+      transparent
+    );
+    opacity: 0.95;
+    pointer-events: none;
+  }
+
+  .explorar-card:active {
+    transform: scale(0.985) !important;
+    border-color: rgba(255, 123, 255, 0.30) !important;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.30),
+      0 0 20px rgba(255, 123, 255, 0.10) !important;
+  }
+
+.explorar-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.018);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 18px rgba(108, 244, 255, 0.06);
+}
+
+  .card-express .explorar-icon {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 18px rgba(255, 123, 255, 0.08);
+  }
+
+  .explorar-card h3 {
+    font-size: 1.32rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .explorar-card p {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .explorar-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    font-weight: 600;
+    box-shadow:
+      0 10px 18px rgba(0, 0, 0, 0.18),
+      0 0 18px rgba(0, 255, 200, 0.08);
+  }
+
+  .explorar-btn:active {
+    transform: scale(0.985);
+  }
+
+  .explorar-help {
+    margin-top: 1.55rem;
+  }
+
+  .explorar-help-box {
+    padding: 1.35rem 1rem 1.15rem;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at top left, rgba(108, 244, 255, 0.12), transparent 34%),
+      radial-gradient(circle at top right, rgba(255, 123, 255, 0.12), transparent 30%),
+      linear-gradient(180deg, rgba(8, 12, 32, 0.90), rgba(6, 10, 24, 0.98));
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.38),
+      0 0 28px rgba(88, 220, 255, 0.08);
+    animation: none;
+  }
+
+  .explorar-help-box::after {
+    opacity: 0.48;
+    animation-duration: 10.5s;
+  }
+
+  .explorar-help h4 {
+    font-size: 1.82rem;
+    line-height: 1.05;
+  }
+
+  .explorar-help-intro {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .explorar-help-list {
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .explorar-help-item {
+    padding: 0.95rem 0.95rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      0 10px 22px rgba(0, 0, 0, 0.16);
+  }
+
+  .explorar-help-label {
+    font-size: 1rem;
+  }
+
+  .explorar-help-text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .explorar-btn-alt {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 16px;
+    font-size: 0.98rem;
+    box-shadow:
+      0 0 24px rgba(255, 123, 255, 0.18),
+      0 0 34px rgba(108, 244, 255, 0.08);
+  }
+}
+
+@media (max-width: 560px) {
+  .explorar-title {
+    font-size: 1.88rem;
+  }
+
+  .explorar-card {
+    padding: 1.15rem 0.95rem 1rem;
+  }
+
+  .explorar-help h4 {
+    font-size: 1.62rem;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .explorar-card:hover {
+    border-color: rgba(140, 255, 255, 0.20) !important;
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      0 0 24px rgba(108, 244, 255, 0.05) !important;
+  }
+}
+

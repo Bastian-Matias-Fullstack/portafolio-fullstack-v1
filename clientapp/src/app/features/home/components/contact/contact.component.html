@@ -1,0 +1,66 @@
+<section class="contact-section">
+
+  <div class="contact-container animate-fade-up">
+
+    <h2 class="contact-title">Trabajemos juntos</h2>
+    <p class="contact-subtitle">
+      Si tienes un proyecto, idea o necesitas apoyo en desarrollo, estaré encantado de ayudarte.
+    </p>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contact-content">
+
+      <!-- FORMULARIO -->
+      <div class="contact-form">
+        <h3 class="form-title">Envíame un mensaje</h3>
+
+        <form (ngSubmit)="sendForm()" class="form">
+
+          <div class="form-field">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="name" name="name" placeholder="Tu nombre" />
+          </div>
+
+          <div class="form-field">
+            <label>Correo</label>
+            <input type="email" [(ngModel)]="email" name="email" placeholder="correo@ejemplo.com" />
+          </div>
+
+          <div class="form-field">
+            <label>Mensaje</label>
+            <textarea [(ngModel)]="message" name="message" placeholder="Cuéntame sobre tu proyecto"></textarea>
+          </div>
+
+          <button class="send-btn" type="submit">Enviar mensaje</button>
+
+        </form>
+
+      </div>
+
+      <!-- BOTONES DIRECTOS -->
+      <div class="contact-direct">
+        <h3 class="direct-title">Contacto directo</h3>
+
+        <a href="https://www.linkedin.com" target="_blank" class="direct-btn linkedin">
+          LinkedIn
+        </a>
+
+        <a href="https://github.com" target="_blank" class="direct-btn github">
+          GitHub
+        </a>
+
+        <a href="mailto:tucorreo@dominio.com" class="direct-btn email">
+          Enviar Email
+        </a>
+
+        <a href="https://wa.me/569XXXXXXXX" target="_blank" class="direct-btn whatsapp">
+          WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

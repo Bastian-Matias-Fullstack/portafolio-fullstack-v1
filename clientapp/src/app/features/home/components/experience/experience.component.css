@@ -1,0 +1,151 @@
+/* ===========================================================
+   EXPERIENCE - CORPORATE PREMIUM
+   =========================================================== */
+
+.experience-section {
+  padding: 100px 24px;
+  background: linear-gradient(180deg, #090d17, #0b0f1c);
+  color: #e8ecf7;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  color: #a4aec7;
+}
+
+/* LISTA */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* CARD */
+.experience-card {
+  padding: 32px;
+  border-radius: 22px;
+  background: linear-gradient( 135deg, rgba(40, 60, 120, 0.16), rgba(25, 40, 85, 0.12) );
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 28px rgba(60,110,255,0.18);
+  position: relative;
+  overflow: hidden;
+  transition: .35s ease;
+}
+
+  /* GLOW SUAVE */
+  .experience-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( circle at 35% 25%, rgba(105, 110, 255, 0.18), transparent 70% );
+    z-index: 0;
+  }
+
+  /* HOVER */
+  .experience-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px rgba(110,110,255,0.35);
+  }
+
+/* CONTENIDO */
+.experience-role {
+  font-size: 22px;
+  font-weight: 700;
+  color: #8ea6ff;
+  z-index: 2;
+  position: relative;
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.experience-period {
+  font-size: 14px;
+  color: #c7d2e9;
+  opacity: .85;
+}
+
+.experience-place {
+  font-size: 16px;
+  margin-top: 6px;
+  font-weight: 600;
+  color: #b7c5eb;
+}
+
+.experience-description {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #c7d2e9;
+}
+
+/* LOGROS */
+.experience-achievements {
+  margin-top: 18px;
+  list-style: none;
+  padding: 0;
+}
+
+  .experience-achievements li {
+    margin-bottom: 8px;
+    color: #cbd6f5;
+    font-size: 15px;
+  }
+
+/* STACK BADGES */
+.experience-stack {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(120, 140, 255, 0.18);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 13px;
+  color: #b4c2ff;
+}
+
+/* ANIMACION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: var(--delay);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .experience-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}

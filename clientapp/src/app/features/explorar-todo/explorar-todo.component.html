@@ -1,0 +1,130 @@
+<section class="explorar-section">
+  <div class="explorar-container">
+ <!-- TOPBAR -->
+    <header class="explorar-topbar">
+      <button class="explorar-back-btn" type="button" (click)="goHome()">
+        <span class="explorar-back-icon">←</span>
+        <span>Volver al menú</span>
+      </button>
+    </header>
+    <!-- TÍTULO -->
+    <h2 class="explorar-title">¿No sabes qué camino elegir?</h2>
+    <p class="explorar-subtitle">
+      Explora rápido si tu caso calza mejor con un servicio Express,
+      una solución mayor para empresa o una evaluación técnica de mi perfil.    </p>
+
+    <!-- TARJETAS -->
+    <div class="explorar-grid">
+      <!-- EMPRESAS -->
+      <div 
+        class="explorar-card"
+        (mousemove)="onCardMouseMove($event, 0)"
+        (mouseleave)="onCardLeave(0)"
+        (mouseenter)="onCardEnter(0)"
+        (click)="go('empresas')">
+        <div class="explorar-icon">
+          <svg viewBox="0 0 24 24" stroke="#6cf4ff" fill="none" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </div>
+        <h3>Soluciones Empresariales</h3>
+        <p>
+          Para casos más grandes o con varias etapas: sistemas internos,
+          módulos completos, paneles, roles, trazabilidad y flujos empresariales reales.        </p>
+        <button class="explorar-btn">Ver soluciones empresariales</button>
+      </div>
+
+      <!-- EXPRESS -->
+      <div 
+        class="explorar-card"
+        (mousemove)="onCardMouseMove($event, 1)"
+        (mouseleave)="onCardLeave(1)"
+        (mouseenter)="onCardEnter(1)"
+        (click)="go('servicios')">
+        <div class="explorar-icon">
+          <svg viewBox="0 0 24 24" stroke="#ff7bff" fill="none" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h18M3 6h12M3 18h12" />
+          </svg>
+        </div>
+
+        <h3>Servicios Express</h3>
+        <p>
+          Para entregas puntuales entre 1 y 5 días hábiles:
+          fixes urgentes, integraciones puntuales, landing express y panel interno simple.        </p>
+        <button class="explorar-btn">Ver servicios express</button>
+      </div>
+
+      <!-- TÉCNICO -->
+      <div 
+        class="explorar-card"
+        (mousemove)="onCardMouseMove($event, 2)"
+        (mouseleave)="onCardLeave(2)"
+        (mouseenter)="onCardEnter(2)"
+        (click)="go('tecnico')"
+      >
+        <div class="explorar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6cf4ff" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33" />
+          </svg>
+        </div>
+
+        <h3>Módulo Técnico</h3>
+        <p>
+          Para reclutadores y líderes técnicos que quieren evaluar mi nivel real
+          en .NET, Angular, APIs, SQL y criterio de implementación.        </p>
+        <button class="explorar-btn">Ver módulo técnico</button>
+      </div>
+    </div>
+
+<!-- AYUDA -->
+<div class="explorar-help">
+  <div class="explorar-help-box">
+    <h4>¿Cuál te conviene más?</h4>
+
+    <p class="explorar-help-intro">
+      Si aún no lo tienes claro, esta guía rápida te orienta según el tipo de necesidad que tengas.
+    </p>
+
+    <div class="explorar-help-list">
+      <div class="explorar-help-item">
+        <div class="explorar-help-label">Express</div>
+        <div class="explorar-help-text">
+          Para resolver algo puntual en pocos días, con alcance claro y entrega rápida.
+        </div>
+      </div>
+
+      <div class="explorar-help-item">
+        <div class="explorar-help-label">Empresas</div>
+        <div class="explorar-help-text">
+          Para una solución más grande, con más etapas, módulos, flujos o continuidad.
+        </div>
+      </div>
+
+      <div class="explorar-help-item">
+        <div class="explorar-help-label">Técnico</div>
+        <div class="explorar-help-text">
+          Para evaluar mi perfil, experiencia y nivel real de ejecución técnica.
+        </div>
+      </div>
+    </div>
+
+    <div class="explorar-cta-final">
+      <button class="explorar-btn-alt pulse" (click)="abrirAsistente()">
+        Aún tengo dudas — Guíame
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+</section>
+
+<!-- MODAL ULTRA PREMIUM -->
+<app-modal-guia-inteligente *ngIf="modalAbierto" (cerrar)="cerrarModal()"></app-modal-guia-inteligente>
