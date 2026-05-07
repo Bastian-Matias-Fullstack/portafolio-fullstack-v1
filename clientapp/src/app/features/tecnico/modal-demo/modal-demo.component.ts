@@ -27,6 +27,8 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
 
   cargando = true;
   preparando = true;
+  cerrando = false;
+
   iframeSrc: SafeResourceUrl | null = null;
 
   mensajeCarga = 'Preparando demo real...';
@@ -34,6 +36,11 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
 
   animacion!: gsap.core.Timeline;
   private softGateTimer: ReturnType<typeof setTimeout> | null = null;
+
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
+private iframeLoadTimer: ReturnType<typeof setTimeout> | null = null;
+private closeEmitted = false;
+private destroyed = false;
 
   constructor(
     private el: ElementRef,
@@ -45,15 +52,14 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
     void this.prepararDemo();
   }
 
-  ngOnDestroy(): void {
-    this.limpiarAnimaciones();
+ngOnDestroy(): void {
+  this.destroyed = true;
+  this.clearTimers();
+  this.limpiarAnimaciones();
 
-    if (this.softGateTimer) {
-      clearTimeout(this.softGateTimer);
-      this.softGateTimer = null;
-    }
-  }
-
+  // Importante en Safari móvil: liberar iframe al desmontar.
+  this.iframeSrc = null;
+}
   iniciarAnimacionEntrada() {
     this.animacion = gsap.timeline();
 
@@ -70,21 +76,50 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
       }, '-=0.1');
   }
 
-  cerrarModal() {
-    gsap.timeline()
-      .to(this.el.nativeElement.querySelector('.modal-contenido'), {
-        y: 60,
-        opacity: 0,
-        duration: 0.3,
-        ease: 'power2.in'
-      })
-      .to(this.el.nativeElement.querySelector('.modal-overlay'), {
-        opacity: 0,
-        duration: 0.25,
-        ease: 'power2.in',
-        onComplete: () => this.cerrar.emit()
-      }, '-=0.1');
+cerrarModal() {
+  if (this.cerrando || this.closeEmitted) return;
+
+  this.cerrando = true;
+
+  /*
+    Fix clave:
+    en Safari móvil el iframe puede seguir capturando foco/touch.
+    Lo desmontamos apenas empieza el cierre, no al final de la animación.
+  */
+  this.iframeSrc = null;
+  this.cargando = false;
+  this.preparando = false;
+  this.clearTimers();
+
+  const contenido = this.el.nativeElement.querySelector('.modal-contenido');
+  const overlay = this.el.nativeElement.querySelector('.modal-overlay');
+
+  this.closeTimer = setTimeout(() => {
+    this.emitCloseOnce();
+  }, 360);
+
+  if (!contenido || !overlay) {
+    this.emitCloseOnce();
+    return;
   }
+
+  gsap.timeline({
+    onComplete: () => this.emitCloseOnce()
+  })
+    .to(contenido, {
+      y: 34,
+      opacity: 0,
+      duration: 0.16,
+      ease: 'power2.in',
+      overwrite: 'auto'
+    })
+    .to(overlay, {
+      opacity: 0,
+      duration: 0.12,
+      ease: 'power2.in',
+      overwrite: 'auto'
+    }, '-=0.06');
+}
 
   copyToClipboard(text: string | undefined) {
     if (!text || typeof navigator === 'undefined' || !navigator.clipboard) return;
@@ -109,6 +144,7 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
       clearTimeout(this.softGateTimer);
       this.softGateTimer = null;
     }
+    if (this.destroyed || this.cerrando) return;
 
     if (resultado.tipo === 'warmup' && resultado.ok) {
       this.mensajeCarga = 'Cargando demo...';
@@ -117,17 +153,51 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
       this.mensajeCarga = 'Preparando demo real...';
       this.detalleCarga = 'La primera carga puede tardar un poco mientras despiertan el backend y la base de datos.';
     }
+       
+    if (this.destroyed || this.cerrando) return;
+
 
     this.iframeSrc = this.modulo.demoUrl;
   }
 
-  iframeCargado() {
-    setTimeout(() => {
-      this.cargando = false;
-      this.preparando = false;
-    }, 350);
+iframeCargado() {
+  if (this.destroyed || this.cerrando) return;
+
+  if (this.iframeLoadTimer) {
+    clearTimeout(this.iframeLoadTimer);
   }
 
+  this.iframeLoadTimer = setTimeout(() => {
+    if (this.destroyed || this.cerrando) return;
+
+    this.cargando = false;
+    this.preparando = false;
+  }, 350);
+}
+private emitCloseOnce(): void {
+  if (this.closeEmitted) return;
+
+  this.closeEmitted = true;
+  this.clearTimers();
+  this.cerrar.emit();
+}
+
+private clearTimers(): void {
+  if (this.softGateTimer) {
+    clearTimeout(this.softGateTimer);
+    this.softGateTimer = null;
+  }
+
+  if (this.iframeLoadTimer) {
+    clearTimeout(this.iframeLoadTimer);
+    this.iframeLoadTimer = null;
+  }
+
+  if (this.closeTimer) {
+    clearTimeout(this.closeTimer);
+    this.closeTimer = null;
+  }
+}
   limpiarAnimaciones() {
     if (this.animacion) {
       this.animacion.kill();

@@ -1,15 +1,20 @@
 <div class="cta-overlay" [class.closing]="closing" (click)="cerrarModal()"></div>
 
-<div class="cta-modal" [class.closing]="closing" (click)="$event.stopPropagation()">
+<div
+  class="cta-modal"
+  data-scroll-lock-allow-y
+  [class.closing]="closing"
+  (click)="$event.stopPropagation()">
   <button class="cta-close" type="button" (click)="cerrarModal()">✕</button>
 
   <h2 class="cta-title">Agenda una reunión conmigo</h2>
   <p class="cta-sub">Reserva una llamada breve de 30 minutos para revisar si tu caso califica como Express.</p>
 
-  <iframe
-    class="cta-iframe"
-    [src]="calendlyUrl | safeUrl"
-    frameborder="0"
-    allowfullscreen>
-  </iframe>
+<iframe
+  class="cta-iframe"
+  data-scroll-lock-allow-y
+  [src]="calendlyUrl | safeUrl"
+  frameborder="0"
+  allowfullscreen>
+</iframe>
 </div>

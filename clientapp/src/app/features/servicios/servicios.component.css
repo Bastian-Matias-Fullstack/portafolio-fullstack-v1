@@ -4515,4 +4515,160 @@
     filter: none;
   }
 }
+/* =========================================================
+   EXPRESS — FIX 01
+   Scroll fantasma + estabilidad visual desktop/mobile
+   ========================================================= */
 
+/*
+  La página Express no debe permitir que capas decorativas absolutas
+  aumenten la altura real del documento.
+*/
+.sx-page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+@supports (height: 100dvh) {
+  .sx-page {
+    min-height: 100dvh;
+  }
+}
+
+/* Las capas decorativas viven dentro del área visible de la página */
+.sx-page::before,
+.sx-page::after,
+.sx-bg-layer {
+  inset: 0;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+/* Evita que el ruido/glow interno cree área scrolleable */
+.sx-bg-noise::before {
+  inset: 0;
+}
+
+.sx-bg-orbit,
+.sx-bg-ribbon,
+.sx-bg-bloom,
+.sx-bg-glow-main {
+  pointer-events: none;
+}
+
+/* El contenido real siempre queda por encima del fondo */
+.sx-topbar,
+.sx-hero,
+.sx-section,
+.sx-final,
+.sx-float-cta {
+  position: relative;
+  z-index: 1;
+}
+
+/* Evita espacio muerto excesivo al final */
+.sx-final {
+  margin-bottom: 0;
+}
+
+.sx-final-inner {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   EXPRESS — Feedback táctil premium
+   ========================================================= */
+
+.sx-card,
+.sx-fit-card,
+.sx-benefit,
+.sx-step,
+.sx-caso,
+.sx-btn,
+.sx-btn-primary,
+.sx-btn-ghost,
+.sx-btn-reference,
+.sx-float-cta {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .sx-card,
+  .sx-fit-card,
+  .sx-benefit,
+  .sx-step,
+  .sx-caso {
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+    touch-action: manipulation;
+  }
+
+  .sx-card:active,
+  .sx-fit-card:active,
+  .sx-benefit:active,
+  .sx-step:active,
+  .sx-caso:active {
+    transform: translateY(-2px) scale(0.985);
+    border-color: rgba(130, 218, 255, 0.34);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.58),
+      0 0 24px rgba(79, 195, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.075);
+  }
+
+  .sx-btn:active,
+  .sx-btn-primary:active,
+  .sx-btn-ghost:active,
+  .sx-btn-reference:active,
+  .sx-float-cta:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+/* Mobile: más visual que “apagado”, pero sin animaciones pesadas */
+@media (max-width: 768px) {
+  .sx-page {
+    padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 3rem));
+    background:
+      radial-gradient(circle at 12% 0%, rgba(166, 106, 255, 0.34), transparent 34%),
+      radial-gradient(circle at 88% 8%, rgba(79, 195, 255, 0.30), transparent 36%),
+      radial-gradient(circle at 45% 38%, rgba(216, 107, 255, 0.16), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(0, 234, 255, 0.18), transparent 40%),
+      linear-gradient(180deg, #07081c 0%, #050617 50%, #030412 100%);
+  }
+
+  .sx-page::before,
+  .sx-page::after {
+    inset: 0;
+    animation: none;
+    filter: none;
+  }
+
+  .sx-page::before {
+    opacity: 0.5;
+  }
+
+  .sx-page::after {
+    opacity: 0.3;
+  }
+
+  .sx-hero,
+  .sx-hero-card,
+  .sx-section--glass,
+  .sx-card,
+  .sx-fit-card,
+  .sx-benefit,
+  .sx-step,
+  .sx-caso,
+  .sx-final-inner {
+    -webkit-backdrop-filter: blur(9px) saturate(1.12);
+    backdrop-filter: blur(9px) saturate(1.12);
+  }
+}

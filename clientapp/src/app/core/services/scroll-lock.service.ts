@@ -1,14 +1,29 @@
 import { Injectable } from '@angular/core';
 
+type ScrollLockSnapshot = {
+  htmlOverflow: string;
+  htmlOverscrollBehavior: string;
+  bodyOverflow: string;
+  bodyPosition: string;
+  bodyTop: string;
+  bodyLeft: string;
+  bodyRight: string;
+  bodyWidth: string;
+  bodyPaddingRight: string;
+  bodyOverscrollBehavior: string;
+  scrollY: number;
+};
+
 @Injectable({
   providedIn: 'root'
 })
 export class ScrollLockService {
   private lockCount = 0;
-  private scrollY = 0;
+  private snapshot: ScrollLockSnapshot | null = null;
 
   private touchStartX = 0;
   private touchStartY = 0;
+  private listenersActive = false;
 
   /*
     Compatibilidad:
@@ -19,15 +34,6 @@ export class ScrollLockService {
   private readonly legacyAllowedSelector = '[data-scroll-lock-allow]';
   private readonly allowedYSelector = '[data-scroll-lock-allow-y]';
   private readonly allowedXSelector = '[data-scroll-lock-allow-x]';
-
-  private previousHtmlOverflow = '';
-  private previousBodyOverflow = '';
-  private previousBodyPosition = '';
-  private previousBodyTop = '';
-  private previousBodyLeft = '';
-  private previousBodyRight = '';
-  private previousBodyWidth = '';
-  private previousBodyPaddingRight = '';
 
   private readonly wheelHandler = (event: WheelEvent) => {
     if (!this.shouldAllowScroll(event.target, event.deltaX, event.deltaY)) {
@@ -70,56 +76,27 @@ export class ScrollLockService {
   lock(): void {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
-    this.lockCount++;
-
-    if (this.lockCount > 1) return;
-
-    const html = document.documentElement;
-    const body = document.body;
-
-    this.scrollY = window.scrollY || window.pageYOffset || 0;
-
-    this.previousHtmlOverflow = html.style.overflow;
-    this.previousBodyOverflow = body.style.overflow;
-    this.previousBodyPosition = body.style.position;
-    this.previousBodyTop = body.style.top;
-    this.previousBodyLeft = body.style.left;
-    this.previousBodyRight = body.style.right;
-    this.previousBodyWidth = body.style.width;
-    this.previousBodyPaddingRight = body.style.paddingRight;
-
-    const scrollbarWidth = window.innerWidth - html.clientWidth;
-
-    html.classList.add('no-scroll');
-    body.classList.add('no-scroll');
-
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    body.style.position = 'fixed';
-    body.style.top = `-${this.scrollY}px`;
-    body.style.left = '0';
-    body.style.right = '0';
-    body.style.width = '100%';
-
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
+    if (this.lockCount === 0) {
+      this.applyLock();
     }
 
-    window.addEventListener('wheel', this.wheelHandler, { passive: false, capture: true });
-    window.addEventListener('touchstart', this.touchStartHandler, { passive: true, capture: true });
-    window.addEventListener('touchmove', this.touchMoveHandler, { passive: false, capture: true });
-    window.addEventListener('keydown', this.keydownHandler, { passive: false, capture: true });
+    this.lockCount++;
   }
 
   unlock(): void {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
-    if (this.lockCount === 0) return;
+
+    if (this.lockCount <= 0) {
+      this.lockCount = 0;
+      this.restore();
+      return;
+    }
 
     this.lockCount--;
 
-    if (this.lockCount > 0) return;
-
-    this.restore();
+    if (this.lockCount === 0) {
+      this.restore();
+    }
   }
 
   clear(): void {
@@ -129,28 +106,114 @@ export class ScrollLockService {
     this.restore();
   }
 
+  private applyLock(): void {
+    const html = document.documentElement;
+    const body = document.body;
+
+    const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const scrollbarWidth = Math.max(0, window.innerWidth - html.clientWidth);
+
+    this.snapshot = {
+      htmlOverflow: html.style.overflow,
+      htmlOverscrollBehavior: html.style.overscrollBehavior,
+      bodyOverflow: body.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      bodyPaddingRight: body.style.paddingRight,
+      bodyOverscrollBehavior: body.style.overscrollBehavior,
+      scrollY
+    };
+
+    html.classList.add('no-scroll');
+    body.classList.add('no-scroll');
+
+    html.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+
+    body.style.overflow = 'hidden';
+    body.style.overscrollBehavior = 'none';
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.width = '100%';
+
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    this.addListeners();
+  }
+
   private restore(): void {
     const html = document.documentElement;
     const body = document.body;
 
+    this.removeListeners();
+
     html.classList.remove('no-scroll');
     body.classList.remove('no-scroll');
 
-    html.style.overflow = this.previousHtmlOverflow;
-    body.style.overflow = this.previousBodyOverflow;
-    body.style.position = this.previousBodyPosition;
-    body.style.top = this.previousBodyTop;
-    body.style.left = this.previousBodyLeft;
-    body.style.right = this.previousBodyRight;
-    body.style.width = this.previousBodyWidth;
-    body.style.paddingRight = this.previousBodyPaddingRight;
+    const restoreY = this.snapshot?.scrollY ?? Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+    if (this.snapshot) {
+      html.style.overflow = this.snapshot.htmlOverflow;
+      html.style.overscrollBehavior = this.snapshot.htmlOverscrollBehavior;
+
+      body.style.overflow = this.snapshot.bodyOverflow;
+      body.style.position = this.snapshot.bodyPosition;
+      body.style.top = this.snapshot.bodyTop;
+      body.style.left = this.snapshot.bodyLeft;
+      body.style.right = this.snapshot.bodyRight;
+      body.style.width = this.snapshot.bodyWidth;
+      body.style.paddingRight = this.snapshot.bodyPaddingRight;
+      body.style.overscrollBehavior = this.snapshot.bodyOverscrollBehavior;
+    } else {
+      html.style.overflow = '';
+      html.style.overscrollBehavior = '';
+
+      body.style.overflow = '';
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
+      body.style.paddingRight = '';
+      body.style.overscrollBehavior = '';
+    }
+
+    this.snapshot = null;
+    this.touchStartX = 0;
+    this.touchStartY = 0;
+
+    requestAnimationFrame(() => {
+      window.scrollTo(0, restoreY);
+    });
+  }
+
+  private addListeners(): void {
+    if (this.listenersActive) return;
+
+    window.addEventListener('wheel', this.wheelHandler, { passive: false, capture: true });
+    window.addEventListener('touchstart', this.touchStartHandler, { passive: true, capture: true });
+    window.addEventListener('touchmove', this.touchMoveHandler, { passive: false, capture: true });
+    window.addEventListener('keydown', this.keydownHandler, { passive: false, capture: true });
+
+    this.listenersActive = true;
+  }
+
+  private removeListeners(): void {
+    if (!this.listenersActive) return;
 
     window.removeEventListener('wheel', this.wheelHandler, true);
     window.removeEventListener('touchstart', this.touchStartHandler, true);
     window.removeEventListener('touchmove', this.touchMoveHandler, true);
     window.removeEventListener('keydown', this.keydownHandler, true);
 
-    window.scrollTo(0, this.scrollY || 0);
+    this.listenersActive = false;
   }
 
   private shouldAllowScroll(
@@ -227,10 +290,10 @@ export class ScrollLockService {
     if (maxScrollTop <= 1) return false;
 
     if (deltaY > 0) {
-      return element.scrollTop < maxScrollTop;
+      return element.scrollTop < maxScrollTop - 1;
     }
 
-    return element.scrollTop > 0;
+    return element.scrollTop > 1;
   }
 
   private canScrollX(element: HTMLElement, deltaX: number): boolean {
@@ -241,10 +304,10 @@ export class ScrollLockService {
     if (maxScrollLeft <= 1) return false;
 
     if (deltaX > 0) {
-      return element.scrollLeft < maxScrollLeft;
+      return element.scrollLeft < maxScrollLeft - 1;
     }
 
-    return element.scrollLeft > 0;
+    return element.scrollLeft > 1;
   }
 
   private getKeyboardDelta(event: KeyboardEvent): number | null {

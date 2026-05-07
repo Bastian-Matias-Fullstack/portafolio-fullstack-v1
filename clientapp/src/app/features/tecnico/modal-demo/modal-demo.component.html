@@ -1,7 +1,13 @@
-<div class="modal-overlay" (click)="cerrarModal()"></div>
-
-<div class="modal-contenido" (click)="$event.stopPropagation()">
-  <div class="modal-header">
+<div
+  class="modal-overlay"
+  [class.cerrando]="cerrando"
+  (click)="cerrarModal()">
+</div>
+<div
+  class="modal-contenido"
+  data-scroll-lock-allow-y
+  [class.cerrando]="cerrando"
+  (click)="$event.stopPropagation()">  <div class="modal-header">
     <h2 class="titulo-modal">{{ modulo.nombre }}</h2>
 
     <button type="button" class="btn-cerrar" (click)="cerrarModal()">
@@ -19,7 +25,7 @@
 
   <div class="iframe-contenedor" [class.oculto]="cargando">
     <iframe
-      *ngIf="iframeSrc"
+  *ngIf="iframeSrc && !cerrando"
         title="Demo funcional"
       [src]="iframeSrc"
       (load)="iframeCargado()"

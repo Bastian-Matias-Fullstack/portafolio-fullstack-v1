@@ -224,3 +224,45 @@
     transform: translateY(10px) scale(0.985);
   }
 }
+/* =========================================================
+   CTA AGENDAR — FIX 02A
+   Permite interacción táctil/scroll interno con body bloqueado
+   ========================================================= */
+
+.cta-modal,
+.cta-iframe {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cta-modal {
+  touch-action: pan-y;
+}
+
+.cta-iframe {
+  touch-action: auto;
+}
+
+.cta-close {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cta-close:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+@media (max-width: 640px) {
+  :host {
+    place-items: start center;
+    padding:
+      max(0.75rem, env(safe-area-inset-top))
+      max(0.75rem, env(safe-area-inset-right))
+      max(0.75rem, env(safe-area-inset-bottom))
+      max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .cta-modal {
+    max-height: calc(100dvh - 1.5rem);
+  }
+}

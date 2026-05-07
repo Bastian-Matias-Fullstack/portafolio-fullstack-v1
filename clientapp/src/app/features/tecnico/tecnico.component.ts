@@ -666,18 +666,21 @@ this.legalappWarmupService.precalentar();
 abrirModal(modulo: TecnicoModule, event?: MouseEvent): void {
   event?.stopPropagation();
   event?.preventDefault();
+
+  if (this.modalAbierto || this.isCalendlyOpen) return;
+
   this.legalappWarmupService.precalentar();
   this.moduloSeleccionado = modulo;
   this.modalAbierto = true;
   this.scrollLock.lock();
-
 }
 
-  cerrarModal(): void {
-    this.modalAbierto = false;
-    this.scrollLock.unlock();
+cerrarModal(): void {
+  if (!this.modalAbierto) return;
 
-  }
+  this.modalAbierto = false;
+  this.scrollLock.unlock();
+}
 
   // ============================================================
   // COPIAR AL PORTAPAPELES

@@ -813,6 +813,72 @@
     opacity: 0.42 !important;
   }
 }
+/* =========================================================
+   SELECTOR — FIX 01
+   Scroll móvil natural + feedback táctil
+   ========================================================= */
+
+/*
+  Regla base:
+  - El selector no debe crear un scroll interno.
+  - La página debe scrollear con window/body.
+  - Las capas decorativas se recortan sin cortar el contenido real.
+*/
+.selector-hero {
+  overflow: clip;
+  min-height: 100svh;
+}
+
+@supports (height: 100dvh) {
+  .selector-hero {
+    min-height: 100dvh;
+  }
+}
+
+@media (max-width: 640px) {
+  .selector-hero {
+    align-items: flex-start;
+    height: auto;
+    overflow: clip;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 28px));
+  }
+
+  .content-wrap {
+    padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 28px));
+  }
+
+  .fallback {
+    margin-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Feedback táctil real en móvil */
+@media (hover: none) and (pointer: coarse) {
+  .selector-hero.reveal-ready .card {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .selector-hero.reveal-ready .card:active {
+    transform: translateY(-3px) scale(0.985) !important;
+    border-color: rgba(130, 218, 255, 0.42);
+    box-shadow:
+      0 16px 42px rgba(0, 0, 0, 0.72),
+      0 0 30px rgba(79, 195, 255, 0.22),
+      0 0 28px rgba(216, 107, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .selector-hero.reveal-ready .card:active::after {
+    opacity: 0.52 !important;
+  }
+
+  .selector-hero .btn:active,
+  .selector-hero .fallback:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
 
 
 

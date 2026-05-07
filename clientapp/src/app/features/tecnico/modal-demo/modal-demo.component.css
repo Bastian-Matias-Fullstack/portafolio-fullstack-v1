@@ -240,3 +240,28 @@ iframe {
     backdrop-filter: blur(2px);
   }
 }
+/* =========================================================
+   TECNICO DEMO MODAL — FIX QUIRÚRGICO
+   Evita captura temporal de taps durante cierre en mobile
+   ========================================================= */
+
+.modal-overlay.cerrando,
+.modal-contenido.cerrando {
+  pointer-events: none !important;
+}
+
+.modal-contenido {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.btn-cerrar,
+.btn-accion {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-cerrar:active,
+.btn-accion:active {
+  transform: translateY(1px) scale(0.97);
+}
