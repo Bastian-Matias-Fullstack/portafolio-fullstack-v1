@@ -7,7 +7,8 @@
   class="modal-contenido"
   data-scroll-lock-allow-y
   [class.cerrando]="cerrando"
-  (click)="$event.stopPropagation()">  <div class="modal-header">
+  (click)="$event.stopPropagation()"> 
+   <div class="modal-header">
     <h2 class="titulo-modal">{{ modulo.nombre }}</h2>
 
     <button type="button" class="btn-cerrar" (click)="cerrarModal()">
@@ -15,24 +16,79 @@
     </button>
   </div>
 
+
+<div class="modal-main" data-scroll-lock-allow-y>
   <p class="descripcion-modal">{{ modulo.descripcion }}</p>
 
-  <div class="loader-contenedor" *ngIf="cargando">
-    <div class="loader-neon"></div>
-    <span class="loader-title">{{ mensajeCarga }}</span>
-    <small class="loader-detail">{{ detalleCarga }}</small>
+  <div
+    class="demo-compat-alert"
+    [class.demo-compat-alert--warning]="mostrarAvisoExtension"
+    *ngIf="!avisoDemoCerrado || mostrarAvisoExtension"
+    [attr.role]="mostrarAvisoExtension ? 'alert' : 'note'"
+    aria-live="polite">
+
+    <div class="demo-compat-alert__icon">
+      {{ mostrarAvisoExtension ? '!' : 'i' }}
+    </div>
+
+    <div class="demo-compat-alert__body">
+      <strong>
+        {{ mostrarAvisoExtension ? 'La demo puede estar bloqueada' : 'Aviso de compatibilidad' }}
+      </strong>
+
+      <p *ngIf="!mostrarAvisoExtension">
+        Si usas extensiones de privacidad o bloqueo de rastreadores, la demo embebida podría no mostrarse correctamente.
+      </p>
+
+      <p *ngIf="mostrarAvisoExtension">
+        Parece que el navegador o una extensión está impidiendo cargar la demo embebida. Puedes reintentar o abrirla en una pestaña nueva.
+      </p>
+
+      <div class="demo-compat-alert__actions" *ngIf="mostrarAvisoExtension">
+        <button
+          type="button"
+          class="btn-accion copiar"
+          (click)="reintentarDemo()">
+          Reintentar
+        </button>
+
+        <button
+          type="button"
+          class="btn-accion"
+          (click)="abrirDemoNuevaPestana()">
+          Abrir demo en nueva pestaña
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="demo-compat-alert__close"
+      aria-label="Cerrar aviso"
+      (click)="cerrarAvisoDemo()">
+      ×
+    </button>
   </div>
 
-  <div class="iframe-contenedor" [class.oculto]="cargando">
+  <div class="iframe-contenedor">
+    <div class="loader-contenedor loader-overlay" *ngIf="cargando">
+      <div class="loader-neon"></div>
+      <span class="loader-title">{{ mensajeCarga }}</span>
+      <small class="loader-detail">{{ detalleCarga }}</small>
+    </div>
+
     <iframe
-  *ngIf="iframeSrc && !cerrando"
-        title="Demo funcional"
+      *ngIf="iframeSrc && !cerrando"
+      title="Demo funcional"
       [src]="iframeSrc"
       (load)="iframeCargado()"
       referrerpolicy="no-referrer"
+      loading="eager"
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads">
     </iframe>
   </div>
+</div>
+
 
 <div class="acciones-modal">
 <a

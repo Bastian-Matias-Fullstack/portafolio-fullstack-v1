@@ -31,14 +31,21 @@ export class ModalDemoComponent implements OnInit, OnDestroy {
 
   iframeSrc: SafeResourceUrl | null = null;
 
-  mensajeCarga = 'Preparando demo real...';
-  detalleCarga = 'Iniciando backend y base de datos para que la primera carga se sienta lo mejor posible.';
+mostrarAvisoExtension = false;
+avisoDemoCerrado = false;
+private posibleBloqueoDemo = false;
+mensajeCarga = 'Preparando demo real...';
+detalleCarga = 'Iniciando backend y base de datos para que la primera carga se sienta lo mejor posible.';
+
+private readonly demoDirectUrl = 'https://legalapp-demo.onrender.com/login.html';
+private readonly iframeFallbackMs = 9500;
 
   animacion!: gsap.core.Timeline;
   private softGateTimer: ReturnType<typeof setTimeout> | null = null;
 
-  private closeTimer: ReturnType<typeof setTimeout> | null = null;
+private closeTimer: ReturnType<typeof setTimeout> | null = null;
 private iframeLoadTimer: ReturnType<typeof setTimeout> | null = null;
+private iframeFallbackTimer: ReturnType<typeof setTimeout> | null = null;
 private closeEmitted = false;
 private destroyed = false;
 
@@ -59,27 +66,42 @@ ngOnDestroy(): void {
 
   // Importante en Safari móvil: liberar iframe al desmontar.
   this.iframeSrc = null;
+  this.liberarFocoActivo();
 }
-  iniciarAnimacionEntrada() {
-    this.animacion = gsap.timeline();
+iniciarAnimacionEntrada() {
+  const overlay = this.el.nativeElement.querySelector('.modal-overlay');
+  const contenido = this.el.nativeElement.querySelector('.modal-contenido');
 
-    this.animacion
-      .from(this.el.nativeElement.querySelector('.modal-overlay'), {
-        opacity: 0,
-        duration: 0.3,
+  this.animacion = gsap.timeline();
+
+  this.animacion
+    .fromTo(
+      overlay,
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 0.24,
         ease: 'power2.out'
-      })
-      .from(this.el.nativeElement.querySelector('.modal-contenido'), {
-        y: 24,
-        duration: 0.35,
-        ease: 'power3.out'
-      }, '-=0.1');
-  }
+      }
+    )
+    .fromTo(
+      contenido,
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 0.24,
+        ease: 'power2.out',
+        clearProps: 'transform'
+      },
+      '-=0.08'
+    );
+}
 
 cerrarModal() {
   if (this.cerrando || this.closeEmitted) return;
 
   this.cerrando = true;
+  this.prepararSalidaInteractiva();
 
   /*
     Fix clave:
@@ -106,13 +128,13 @@ cerrarModal() {
   gsap.timeline({
     onComplete: () => this.emitCloseOnce()
   })
-    .to(contenido, {
-      y: 34,
-      opacity: 0,
-      duration: 0.16,
-      ease: 'power2.in',
-      overwrite: 'auto'
-    })
+.to(contenido, {
+  opacity: 0,
+  duration: 0.14,
+  ease: 'power2.in',
+  overwrite: 'auto',
+  clearProps: 'transform'
+})
     .to(overlay, {
       opacity: 0,
       duration: 0.12,
@@ -126,39 +148,65 @@ cerrarModal() {
     navigator.clipboard.writeText(text);
   }
 
-  async prepararDemo(): Promise<void> {
-    this.preparando = true;
-    this.cargando = true;
-    this.iframeSrc = null;
+async prepararDemo(): Promise<void> {
+  this.preparando = true;
+  this.cargando = true;
+  this.mostrarAvisoExtension = false;
+  this.posibleBloqueoDemo = false;
+  this.iframeSrc = null;
 
-    const warmupPromise = this.legalappWarmupService.warmupVisible(true);
+  const montarIframe = () => {
+    if (this.destroyed || this.cerrando || this.iframeSrc) return;
 
-    const resultado = await Promise.race([
-      warmupPromise.then(ok => ({ tipo: 'warmup' as const, ok })),
-      new Promise<{ tipo: 'soft-timeout'; ok: false }>(resolve => {
-        this.softGateTimer = setTimeout(() => resolve({ tipo: 'soft-timeout', ok: false }), 4200);
-      })
-    ]);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (this.destroyed || this.cerrando || this.iframeSrc) return;
 
-    if (this.softGateTimer) {
-      clearTimeout(this.softGateTimer);
-      this.softGateTimer = null;
-    }
-    if (this.destroyed || this.cerrando) return;
+        this.iframeSrc = this.modulo.demoUrl;
+        this.iniciarAvisoExtensionSiNoCarga();
+      });
+    });
+  };
 
-    if (resultado.tipo === 'warmup' && resultado.ok) {
-      this.mensajeCarga = 'Cargando demo...';
-      this.detalleCarga = 'El entorno ya respondió. Abriendo la interfaz segura.';
-    } else {
-      this.mensajeCarga = 'Preparando demo real...';
-      this.detalleCarga = 'La primera carga puede tardar un poco mientras despiertan el backend y la base de datos.';
-    }
-       
-    if (this.destroyed || this.cerrando) return;
+  const warmupSeguro = this.legalappWarmupService
+    .warmupVisible(true)
+    .then(ok => ({ tipo: 'warmup' as const, ok }))
+    .catch(() => ({ tipo: 'warmup-error' as const, ok: false }));
 
+  const softTimeout = new Promise<{ tipo: 'soft-timeout'; ok: false }>(resolve => {
+    this.softGateTimer = setTimeout(() => {
+      resolve({ tipo: 'soft-timeout', ok: false });
+    }, 4200);
+  });
 
-    this.iframeSrc = this.modulo.demoUrl;
+  const resultado = await Promise.race([
+    warmupSeguro,
+    softTimeout
+  ]);
+
+  if (this.softGateTimer) {
+    clearTimeout(this.softGateTimer);
+    this.softGateTimer = null;
   }
+
+  if (this.destroyed || this.cerrando) return;
+
+if (resultado.tipo === 'warmup' && resultado.ok) {
+  this.mensajeCarga = 'Cargando demo...';
+  this.detalleCarga = 'El entorno ya respondió. Abriendo la interfaz segura.';
+} else {
+  this.posibleBloqueoDemo = resultado.tipo === 'warmup-error';
+
+  if (this.posibleBloqueoDemo) {
+    this.mostrarAvisoExtension = true;
+  }
+
+  this.mensajeCarga = 'Abriendo demo...';
+  this.detalleCarga = 'Si el navegador o una extensión bloquea la carga embebida, te mostraré una alternativa.';
+}
+
+  montarIframe();
+}
 
 iframeCargado() {
   if (this.destroyed || this.cerrando) return;
@@ -167,13 +215,112 @@ iframeCargado() {
     clearTimeout(this.iframeLoadTimer);
   }
 
+  if (!this.posibleBloqueoDemo && this.iframeFallbackTimer) {
+    clearTimeout(this.iframeFallbackTimer);
+    this.iframeFallbackTimer = null;
+  }
+
   this.iframeLoadTimer = setTimeout(() => {
     if (this.destroyed || this.cerrando) return;
 
-    this.cargando = false;
-    this.preparando = false;
-  }, 350);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (this.destroyed || this.cerrando) return;
+
+        this.cargando = false;
+        this.preparando = false;
+
+        if (!this.posibleBloqueoDemo) {
+          this.mostrarAvisoExtension = false;
+        }
+      });
+    });
+  }, 900);
 }
+
+reintentarDemo(): void {
+  if (this.destroyed || this.cerrando) return;
+
+  this.mostrarAvisoExtension = false;
+  this.cargando = true;
+  this.preparando = true;
+  this.iframeSrc = null;
+
+  this.mensajeCarga = 'Reintentando demo...';
+  this.detalleCarga = 'Volviendo a cargar la interfaz embebida.';
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (this.destroyed || this.cerrando) return;
+
+      this.iframeSrc = this.modulo.demoUrl;
+      this.iniciarAvisoExtensionSiNoCarga();
+    });
+  });
+}
+
+abrirDemoNuevaPestana(): void {
+  if (typeof window === 'undefined') return;
+
+  const nuevaVentana = window.open(
+    this.demoDirectUrl,
+    '_blank',
+    'noopener,noreferrer'
+  );
+
+  if (nuevaVentana) {
+    nuevaVentana.opener = null;
+  }
+}
+
+cerrarAvisoDemo(): void {
+  this.avisoDemoCerrado = true;
+  this.mostrarAvisoExtension = false;
+}
+
+private iniciarAvisoExtensionSiNoCarga(): void {
+  if (this.iframeFallbackTimer) {
+    clearTimeout(this.iframeFallbackTimer);
+    this.iframeFallbackTimer = null;
+  }
+
+  this.iframeFallbackTimer = setTimeout(() => {
+    if (this.destroyed || this.cerrando) return;
+
+    if (this.cargando) {
+      this.cargando = false;
+      this.preparando = false;
+      this.mostrarAvisoExtension = true;
+    }
+  }, this.iframeFallbackMs);
+}
+
+private prepararSalidaInteractiva(): void {
+  this.liberarFocoActivo();
+
+  const host = this.el.nativeElement as HTMLElement;
+  const contenido = host.querySelector('.modal-contenido') as HTMLElement | null;
+  const overlay = host.querySelector('.modal-overlay') as HTMLElement | null;
+
+  /*
+    En móvil, especialmente con iframe embebido, conviene cortar interacción
+    apenas empieza el cierre para evitar que el último touch quede capturado.
+  */
+  host.style.pointerEvents = 'none';
+  contenido?.style.setProperty('pointer-events', 'none', 'important');
+  overlay?.style.setProperty('pointer-events', 'none', 'important');
+}
+
+private liberarFocoActivo(): void {
+  if (typeof document === 'undefined') return;
+
+  const active = document.activeElement;
+
+  if (active instanceof HTMLElement && typeof active.blur === 'function') {
+    active.blur();
+  }
+}
+
 private emitCloseOnce(): void {
   if (this.closeEmitted) return;
 
@@ -191,6 +338,11 @@ private clearTimers(): void {
   if (this.iframeLoadTimer) {
     clearTimeout(this.iframeLoadTimer);
     this.iframeLoadTimer = null;
+  }
+
+  if (this.iframeFallbackTimer) {
+    clearTimeout(this.iframeFallbackTimer);
+    this.iframeFallbackTimer = null;
   }
 
   if (this.closeTimer) {

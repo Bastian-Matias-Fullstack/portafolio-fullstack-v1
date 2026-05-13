@@ -2419,3 +2419,23 @@ section p {
     transform: none;
   }
 }
+/* =========================================================
+   MOBILE: TILT 3D CONTROLADO EN CARDS
+   Mantiene el efecto premium, pero evita estados pegados.
+========================================================= */
+@media (hover: none) and (pointer: coarse) {
+  .tarjeta-modulo {
+    touch-action: pan-y;
+    transition:
+      box-shadow 260ms ease,
+      border-color 260ms ease,
+      background 260ms ease;
+  }
+
+  .tarjeta-modulo.is-touch-tilting {
+    box-shadow:
+      0 26px 76px rgba(0, 0, 0, 1),
+      0 0 30px rgba(56, 189, 248, 0.22);
+    border-color: rgba(103, 210, 255, 0.48);
+  }
+}

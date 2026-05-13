@@ -60,7 +60,8 @@ export class TecnicoComponent implements OnInit, AfterViewInit, OnDestroy {
   private pendingModuleId: string | null = null;
 
   private motionDisabled = false;
-
+  private postModalUnlockTimer: ReturnType<typeof setTimeout> | null = null;
+  private postModalUnlockRaf: number | null = null;
   private readonly tecnicoContextos: Record<TecnicoOrigin, TecnicoContextPresentation> = {
   directo: {
     sectionTitle: 'Módulos Técnicos',
@@ -481,6 +482,9 @@ ngOnDestroy(): void {
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
   }
 
+  this.cancelarLiberacionScrollPendiente();
+  this.liberarFocoActivo();
+
   this.modalAbierto = false;
   this.isCalendlyOpen = false;
   this.scrollLock.clear();
@@ -669,6 +673,9 @@ abrirModal(modulo: TecnicoModule, event?: MouseEvent): void {
 
   if (this.modalAbierto || this.isCalendlyOpen) return;
 
+  this.cancelarLiberacionScrollPendiente();
+  this.liberarFocoActivo();
+
   this.legalappWarmupService.precalentar();
   this.moduloSeleccionado = modulo;
   this.modalAbierto = true;
@@ -679,8 +686,67 @@ cerrarModal(): void {
   if (!this.modalAbierto) return;
 
   this.modalAbierto = false;
-  this.scrollLock.unlock();
+  this.liberarScrollDespuesDeCerrarModal();
 }
+private liberarScrollDespuesDeCerrarModal(): void {
+  this.cancelarLiberacionScrollPendiente();
+  this.liberarFocoActivo();
+
+  if (typeof window === 'undefined') {
+    this.scrollLock.clear();
+    return;
+  }
+
+  /*
+    En móvil damos 1 frame + unos ms para que Angular retire el componente,
+    el iframe desaparezca y el navegador suelte el gesto táctil anterior.
+  */
+  this.postModalUnlockRaf = window.requestAnimationFrame(() => {
+    this.postModalUnlockRaf = null;
+
+    this.postModalUnlockTimer = setTimeout(() => {
+      this.postModalUnlockTimer = null;
+
+      if (this.modalAbierto || this.isCalendlyOpen) return;
+
+      this.liberarFocoActivo();
+      this.scrollLock.clear();
+
+      /*
+        Segunda pasada defensiva:
+        corrige casos móviles donde el primer restore ocurre mientras el browser
+        todavía está terminando el ciclo touch/click del cierre.
+      */
+      window.requestAnimationFrame(() => {
+        if (this.modalAbierto || this.isCalendlyOpen) return;
+        this.scrollLock.clear();
+      });
+    }, 80);
+  });
+}
+
+private cancelarLiberacionScrollPendiente(): void {
+  if (this.postModalUnlockTimer) {
+    clearTimeout(this.postModalUnlockTimer);
+    this.postModalUnlockTimer = null;
+  }
+
+  if (this.postModalUnlockRaf !== null && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(this.postModalUnlockRaf);
+    this.postModalUnlockRaf = null;
+  }
+}
+
+private liberarFocoActivo(): void {
+  if (typeof document === 'undefined') return;
+
+  const active = document.activeElement;
+
+  if (active instanceof HTMLElement && typeof active.blur === 'function') {
+    active.blur();
+  }
+}
+
 
   // ============================================================
   // COPIAR AL PORTAPAPELES
@@ -886,47 +952,96 @@ private initCardTilt(): void {
     };
 
     if (!allowInteractiveTilt) {
-      const handleMobilePress = (event: PointerEvent) => {
-        const rect = card.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
+  let startX = 0;
+  let startY = 0;
+  let moved = false;
 
-        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * 3.2;
-        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * -3.2;
-
-        if (mobileResetTimer) {
-          clearTimeout(mobileResetTimer);
-          mobileResetTimer = null;
-        }
-
-        gsap.to(card, {
-          rotationX: rotateX,
-          rotationY: rotateY,
-          z: 6,
-          transformPerspective: 900,
-          transformOrigin: 'center center',
-          duration: 0.16,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      };
-
-      const handleMobileRelease = () => {
-        if (mobileResetTimer) {
-          clearTimeout(mobileResetTimer);
-        }
-
-        mobileResetTimer = setTimeout(() => {
-          resetCard();
-        }, 70);
-      };
-
-      card.addEventListener('pointerdown', handleMobilePress);
-      card.addEventListener('pointerup', handleMobileRelease);
-      card.addEventListener('pointercancel', handleMobileRelease);
-      card.addEventListener('pointerleave', handleMobileRelease);
-      return;
+  const resetCard = (duration = 0.42) => {
+    if (mobileResetTimer) {
+      clearTimeout(mobileResetTimer);
+      mobileResetTimer = null;
     }
+
+    card.classList.remove('is-touch-tilting');
+
+    gsap.to(card, {
+      rotationX: 0,
+      rotationY: 0,
+      z: 0,
+      duration,
+      ease: 'power3.out',
+      overwrite: 'auto'
+    });
+  };
+
+  const scheduleReset = (delay = 900, duration = 0.42) => {
+    if (mobileResetTimer) {
+      clearTimeout(mobileResetTimer);
+    }
+
+    mobileResetTimer = setTimeout(() => {
+      resetCard(duration);
+    }, delay);
+  };
+
+  const handleMobilePress = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') return;
+
+    startX = event.clientX;
+    startY = event.clientY;
+    moved = false;
+
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * 3.2;
+    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * -3.2;
+
+    card.classList.add('is-touch-tilting');
+
+    gsap.to(card, {
+      rotationX: rotateX,
+      rotationY: rotateY,
+      z: 6,
+      transformPerspective: 900,
+      transformOrigin: 'center center',
+      duration: 0.16,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+
+    /*
+      Reset de seguridad:
+      aunque Android/Safari no dispare pointerup perfecto,
+      la tarjeta vuelve sola al estado normal.
+    */
+    scheduleReset(950, 0.44);
+  };
+
+  const handleMobileMove = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') return;
+
+    const dx = Math.abs(event.clientX - startX);
+    const dy = Math.abs(event.clientY - startY);
+
+    if (dx > 10 || dy > 10) {
+      moved = true;
+      scheduleReset(120, 0.28);
+    }
+  };
+
+  const handleMobileRelease = () => {
+    scheduleReset(moved ? 120 : 850, moved ? 0.28 : 0.42);
+  };
+
+  card.addEventListener('pointerdown', handleMobilePress, { passive: true });
+  card.addEventListener('pointermove', handleMobileMove, { passive: true });
+  card.addEventListener('pointerup', handleMobileRelease, { passive: true });
+  card.addEventListener('pointercancel', () => resetCard(0.24), { passive: true });
+  card.addEventListener('pointerleave', handleMobileRelease, { passive: true });
+  return;
+}
 
     const handleMove = (event: MouseEvent) => {
       const rect = card.getBoundingClientRect();
