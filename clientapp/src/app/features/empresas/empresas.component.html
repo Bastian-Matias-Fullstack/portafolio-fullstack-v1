@@ -53,12 +53,10 @@
     </div>
 
     <div class="hero-actions">
-<button class="btn-primary" (click)="openCalendlyModal()">
-  Agendar reunión
+<button type="button" class="btn-primary" (click)="openCalendlyModal()">  Agendar reunión
 </button>
 
-      <button class="btn-secondary" (click)="scrollTo('demo-empresarial')">
-        Ver demo empresarial
+<button type="button" class="btn-secondary" (click)="scrollTo('demo-empresarial')">        Ver demo empresarial
       </button>
     </div>
   </div>
@@ -73,8 +71,7 @@
   </div>
   <p class="intro">
     Las empresas pierden eficiencia, tiempo y dinero cuando sus procesos son manuales, lentos o desordenados.
-    Yo desarrollo software que elimina estos problemas y centraliza todo en una plataforma interna única.
-  </p>
+Desarrollo software que ayuda a reducir estos problemas, ordenar la operación y centralizar información clave en una plataforma interna.  </p>
 
   <div class="problems-grid">
     <article class="problem-card">
@@ -163,11 +160,11 @@
       </div>
 
       <h3>Gestión de Casos / Órdenes</h3>
-      <p>Registro, seguimiento y resolución de solicitudes, casos u órdenes con estados, historial y trazabilidad completa.</p>
+      <p>Registro, seguimiento y resolución de solicitudes, casos u órdenes con estados, historial y trazabilidad de acciones clave.</p>
       <ul>
         <li>Estados y transiciones</li>
         <li>Historial y comentarios</li>
-        <li>Trazabilidad completa</li>
+        <li>Trazabilidad de acciones clave</li>
       </ul>
     </article>
 
@@ -295,7 +292,7 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
       </svg>
 
       <h3>Dashboards con reportes</h3>
-      <p>Información en tiempo real para la gerencia, con indicadores claros y filtros avanzados.</p>
+      <p>Información actualizada según la fuente de datos definida, con indicadores claros, filtros y reportes para apoyar decisiones.</p>
     </article>
 
     <!-- 3. Sistemas internos -->
@@ -342,7 +339,7 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
       </svg>
 
       <h3>Integraciones empresariales</h3>
-      <p>Conecto tu sistema con bases de datos, APIs o servicios externos para evitar duplicidad de trabajo y centralizar la operación.</p>
+      <p>Conecto tu sistema con bases de datos, APIs o servicios externos, previa revisión de documentación, accesos y alcance técnico.</p>
     </article>
 
     <!-- 6. Aplicaciones fullstack -->
@@ -385,20 +382,17 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
 
 <div class="demo-actions">
   <div class="demo-float demo-float-1">
-    <button class="btn-primary demo-cta" (click)="openCalendlyModal()">
-      Agendar reunión
+<button type="button" class="btn-primary demo-cta" (click)="openCalendlyModal()">      Agendar reunión
     </button>
   </div>
 
   <div class="demo-float demo-float-2">
-    <button class="btn-secondary demo-cta" (click)="openDemo()">
-      Explorar demostración interactiva
+<button type="button" class="btn-secondary demo-cta" (click)="openDemo()">      Explorar demostración interactiva
     </button>
   </div>
 
   <div class="demo-float demo-float-3">
-    <button class="btn-secondary demo-cta" (click)="openTechnicalDetail()">
-      Ver ficha técnica del sistema
+<button type="button" class="btn-secondary demo-cta" (click)="openTechnicalDetail()">      Ver ficha técnica del sistema
     </button>
   </div>
 </div>
@@ -612,7 +606,7 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
         <line x1="4" y1="4" x2="20" y2="20"></line>
         <line x1="20" y1="4" x2="4" y2="20"></line>
       </svg>
-      Soporte, ajustes y evolución posterior según el uso real.
+      Soporte, ajustes y evolución posterior como etapas separadas según el uso real.
     </li>
   </ul>
 </section>
@@ -681,19 +675,17 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
     </div>
 
     <p class="cta-sub">
-      Agenda una reunión inicial sin compromiso. Revisamos tu caso, te muestro cómo podría tomar forma una solución interna para tu empresa y definimos el siguiente paso con claridad.
+      Agenda una reunión inicial sin compromiso. Revisamos tu caso, identificamos si corresponde a diagnóstico, MVP, módulo interno, dashboard, integración o mejora por etapas, y definimos el siguiente paso con claridad.
     </p>
 
     <div class="cta-actions">
       <div class="cta-float cta-float-1">
-        <button class="btn-primary cta-btn" (click)="openCalendlyModal()">
-          Agendar ahora
+<button type="button" class="btn-primary cta-btn" (click)="openCalendlyModal()">          Agendar ahora
         </button>
       </div>
 
       <div class="cta-float cta-float-2">
-        <button class="btn-secondary cta-btn" (click)="openDemo()">
-          Explorar demostración interactiva
+<button type="button" class="btn-secondary cta-btn" (click)="openDemo()">          Explorar demostración interactiva
         </button>
       </div>
     </div>
@@ -702,16 +694,15 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
 
 <!-- ========================= BOTONES FLOTANTES ========================= -->
 <div class="floating-buttons">
-  
+
   <!-- Botón LinkedIn -->
-  <button class="floating-cta linkedin" (click)="openLinkedIn()">
-    <span class="floating-dot linkedin-dot"></span>
+<button  type="button"  class="floating-cta linkedin"  aria-label="Hablar con Bastián por LinkedIn"  (click)="openLinkedIn()">
+      <span class="floating-dot linkedin-dot"></span>
     <span class="floating-text">Hablemos por LinkedIn</span>
   </button>
 
   <!-- Botón WhatsApp (tu botón actual) -->
-  <button class="floating-cta whatsapp" (click)="openWhatsApp()">
-    <span class="floating-dot"></span>
+<button  type="button"  class="floating-cta whatsapp"  aria-label="Abrir formulario de contacto empresarial por WhatsApp"  (click)="openWhatsApp()">    <span class="floating-dot"></span>
     <span class="floating-text">Hablemos por WhatsApp</span>
   </button>
 
@@ -730,15 +721,18 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
     <!-- HEADER -->
     <div class="calendly-header">
       <h2>Agenda una reunión</h2>
-      <button class="calendly-close" (click)="closeCalendlyModal()">✕</button>
-    </div>
+<button  type="button"  class="calendly-close"  aria-label="Cerrar agenda"  (click)="closeCalendlyModal()">
+  ✕
+</button>    </div>
 
     <!-- BODY -->
     <div class="calendly-body">
-      <iframe
-src="https://calendly.com/bastian-dev-fullstack-mzjy/30min?hide_gdpr_banner=1&primary_color=6cf4ff"        frameborder="0"
-        class="calendly-iframe">
-      </iframe>
+<iframe
+  src="https://calendly.com/bastian-dev-fullstack-mzjy/30min?hide_gdpr_banner=1&primary_color=6cf4ff"
+  title="Agenda una reunión con Bastián Espinoza"
+  frameborder="0"
+  class="calendly-iframe">
+</iframe>
     </div>
 
   </div>
@@ -753,7 +747,13 @@ src="https://calendly.com/bastian-dev-fullstack-mzjy/30min?hide_gdpr_banner=1&pr
 
 
 
-<app-modal-detalle-tecnico 
+<app-modal-detalle-tecnico
   *ngIf="showTechnicalDetail"
   (closeModal)="closeTechnicalDetail()">
 </app-modal-detalle-tecnico>
+
+<app-modal-contacto-empresas
+  *ngIf="isContactModalOpen"
+  [source]="contactModalSource"
+  (cerrar)="closeContactModal()">
+</app-modal-contacto-empresas>

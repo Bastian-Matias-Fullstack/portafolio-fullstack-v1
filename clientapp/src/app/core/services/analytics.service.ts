@@ -32,12 +32,13 @@ export class AnalyticsService {
     window.dataLayer = window.dataLayer ?? [];
     window.dataLayer.push(payload);
 
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', event, cleanData);
-    }
+    // if (typeof window.gtag === 'function') {
+    //   window.gtag('event', event, cleanData);
+    // }
 
-    this.saveDebugEvent(payload);
-    try {
+  this.saveDebugEvent(payload);
+
+try {
   const debugEnabled =
     typeof window !== 'undefined' &&
     sessionStorage.getItem('portfolio_debug_analytics_enabled') === 'true';

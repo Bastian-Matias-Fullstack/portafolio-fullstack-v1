@@ -38,7 +38,7 @@ constructor(
   // ================
   close() {
     this.isClosing = true;                     // 1. activa animación de cierre
-    
+
     setTimeout(() => {                          // 2. espera animación
       this.closeModal.emit();                   // 3. emite evento
       this.isClosing = false;                   // 4. reseteo por seguridad
@@ -59,8 +59,17 @@ openWhatsApp(): void {
     source: 'technical_detail_modal'
   });
 
+const message = encodeURIComponent(
+`Hola Bastián,
+Vengo desde la ficha técnica del módulo Empresas.
+
+Me interesa conversar sobre una solución interna similar para mi empresa/equipo.
+
+Quiero revisar alcance técnico, etapas y una posible primera versión funcional.`
+);
+
   window.open(
-    'https://wa.me/56933311504?text=Hola, quiero conocer más sobre la solución empresarial.',
+    `https://wa.me/56940095052?text=${message}`,
     '_blank',
     'noopener,noreferrer'
   );
@@ -83,7 +92,7 @@ async openTechnicalProfileReference(): Promise<void> {
     // silencioso a propósito
   });
 
-  try {  
+  try {
     const navigated = await this.router.navigate(['/tecnico'], {
       queryParams: {
         from: 'empresas',

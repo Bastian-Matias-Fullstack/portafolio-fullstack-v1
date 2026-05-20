@@ -1,3 +1,4 @@
+import { ModalContactoEmpresasComponent } from './contacto/modal-contacto-empresas.component';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -9,12 +10,16 @@ import { ScrollLockService } from '../../core/services/scroll-lock.service';
 @Component({
   selector: 'app-empresas',
   standalone: true,
-  imports: [CommonModule,ModalDetalleTecnicoComponent,DemoModalComponent],
+  imports: [CommonModule,ModalDetalleTecnicoComponent,DemoModalComponent,ModalContactoEmpresasComponent],
   templateUrl: './empresas.component.html',
   styleUrls: ['./empresas.component.css']
 })
 export class EmpresasComponent implements OnInit, AfterViewInit, OnDestroy {// ===== Modal Demo Empresarial =====
   isDemoOpen = false;
+
+  // ===== Modal Contacto Empresas =====
+  isContactModalOpen = false;
+  contactModalSource = 'floating_whatsapp';
 
 constructor(
   private scrollLock: ScrollLockService,
@@ -77,7 +82,7 @@ closeDemo(): void {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
-  
+
   goHome(): void {
   this.router.navigate(['/']);
 }
@@ -90,16 +95,30 @@ window.open(
 );}
 
 openWhatsApp(): void {
-  this.analytics.track('empresas_whatsapp_click', {
+  this.openContactModal('floating_whatsapp');
+}
+
+openContactModal(source: string = 'empresas_page'): void {
+  this.analytics.track('empresas_contact_modal_open', {
     module: 'empresas',
-    source: 'empresas_page'
+    source
   });
 
-  const message = encodeURIComponent(
-    "Hola Bastián 👋\nVengo desde tu portafolio y quiero hacerte una consulta rápida sobre los sistemas internos empresariales."
-  );
+  (document.activeElement as HTMLElement | null)?.blur();
 
-  window.open(`https://wa.me/56933311504?text=${message}`, '_blank', 'noopener,noreferrer');
+  this.contactModalSource = source;
+  this.isContactModalOpen = true;
+  this.scrollLock.lock();
+}
+
+closeContactModal(): void {
+  this.analytics.track('empresas_contact_modal_close', {
+    module: 'empresas',
+    source: this.contactModalSource
+  });
+
+  this.isContactModalOpen = false;
+  this.scrollLock.unlock();
 }
 
 openLinkedIn(): void {
@@ -133,6 +152,11 @@ closeTechnicalDetail() {
 isCalendlyOpen: boolean = false;
 
 openCalendlyModal(): void {
+  this.analytics.track('empresas_calendly_open', {
+    module: 'empresas',
+    source: 'empresas_page'
+  });
+
   this.scrollLock.lock();
   this.isCalendlyOpen = true;
 }
@@ -150,7 +174,7 @@ ngOnDestroy(): void {
   this.isDemoOpen = false;
   this.showTechnicalDetail = false;
   this.isCalendlyOpen = false;
+  this.isContactModalOpen = false;
   this.scrollLock.clear();
 }
-
 }

@@ -27,10 +27,11 @@ export class ServiciosExpressComponent implements OnInit, OnDestroy {
   // ===============================
   //  ESTADOS DE MODALES
   // ===============================
-  modalAgendar = false;            // Calendly
-  modalExpress = false;            // NUEVO Modal Express
-  servicioSeleccionado: string | null = null;
-
+modalAgendar = false;            // Calendly
+modalExpress = false;            // NUEVO Modal Express
+servicioSeleccionado: string | null = null;
+modalExpressSource = 'express_page';
+modalAgendarSource = 'express_page';
 constructor(
   public router: Router,
   private route: ActivatedRoute,
@@ -51,82 +52,96 @@ ngOnInit(): void {
   // ===============================
   //  LISTA DE SERVICIOS EXPRESS
   // ===============================
-  services: ExpressService[] = [
+services: ExpressService[] = [
   {
     id: 'fix',
-    name: 'Arreglo urgente de sistema',
-    tagline: 'Resuelvo bugs, errores visibles o flujos rotos que necesitan salir esta semana.',
-    delivery: 'Entrega: 1–3 días',
+    name: 'Fix Express',
+    tagline: 'Corrección puntual de errores, pantallas, formularios o flujos que necesitan volver a funcionar.',
+    delivery: 'Desde 1–3 días hábiles en casos simples',
     bullets: [
-      'Fix de errores en .NET o Angular',
-      'Corrección de pantallas, formularios o lógica puntual',
-      'Ajustes rápidos de UI o rendimiento'
+      'Fix de errores en .NET, Angular, SQL Server o frontend',
+      'Corrección de pantallas, formularios, validaciones o lógica puntual',
+      'Si la causa no está clara, primero se revisa como Diagnóstico Express'
     ],
-    fromPrice: 'CLP $99.000 – $220.000'
+    fromPrice: 'Desde CLP $99.000'
   },
   {
     id: 'api',
-    name: 'Integración / API puntual',
-    tagline: 'Conecto sistemas o endpoints cuando necesitas que algo empiece a funcionar ya.',
-    delivery: 'Entrega: 2–5 días',
+    name: 'API / Integración Express',
+    tagline: 'Conexión puntual entre formularios, sistemas, APIs, bases de datos o endpoints acotados.',
+    delivery: 'Desde 3–7 días hábiles',
     bullets: [
-      'Endpoint puntual o integración específica',
-      'Swagger o documentación básica',
-      'Prueba funcional y deploy según entorno'
+      'Endpoint puntual, ajuste de API o integración específica',
+      'Validación de origen, destino, datos y autenticación',
+      'APIs externas, tokens o flujos con riesgo se cotizan según diagnóstico'
     ],
-    fromPrice: 'CLP $149.000 – $320.000'
+    fromPrice: 'Desde CLP $180.000'
   },
   {
     id: 'landing',
-    name: 'Landing Page Express',
-    tagline: 'Página rápida para validar una campaña, servicio o negocio sin entrar a un proyecto grande.',
-    delivery: 'Entrega: 3–5 días',
+    name: 'Landing Express',
+    tagline: 'Página one-page para presentar una oferta, captar contactos y dejar un canal de acción claro.',
+    delivery: 'Desde 3–7 días hábiles',
     bullets: [
-      'Diseño responsive y moderno',
-      'Formulario conectado a tu correo o WhatsApp',
-      'Estructura lista para conversión básica'
+      'Diseño responsive orientado a conversión básica',
+      'CTA, WhatsApp o formulario según alcance acordado',
+      'Si falta oferta, textos o estructura, primero se ordena como diagnóstico'
     ],
-    fromPrice: 'CLP $169.000 – $330.000'
+    fromPrice: 'Desde CLP $180.000'
   },
-{
-  id: 'dashboard',
-  name: 'Panel interno express',
-  tagline: 'Vista interna simple para seguir métricas, estados o información clave de tu operación.',
-  delivery: 'Entrega: 3–5 días',
-  bullets: [
-    'Panel interno simple y funcional',
-    'Métricas, tablas o estados clave',
-    'Alcance acotado dentro de mi stack actual'
-  ],
-  fromPrice: 'CLP $199.000 – $320.000'
-},
-{
-  id: 'ia',
-  name: 'Automatización operativa con IA',
-  tagline: 'Próximamente: pensado para tareas puntuales, flujos simples y automatización asistida con IA.',
-  delivery: '',
-  bullets: [
-    'Pensado para casos puntuales y bien delimitados',
-    'Automatización simple con revisión humana',
-    'Disponible próximamente para casos seleccionados'
-  ],
-  fromPrice: 'Disponible próximamente'
-}
+  {
+    id: 'dashboard',
+    name: 'Dashboard Express',
+    tagline: 'Panel simple para visualizar datos, contactos, estados, métricas o registros clave.',
+    delivery: 'Desde 5–10 días hábiles',
+    bullets: [
+      'Vista simple con métricas, filtros o tabla operativa',
+      'Puede conectarse a SQL, API o datos existentes si el alcance está claro',
+      'Si no están claras fuentes, métricas o calidad de datos, parte como diagnóstico'
+    ],
+    fromPrice: 'Desde CLP $300.000'
+  },
+  {
+    id: 'ia',
+    name: 'Automatización / IA asistida',
+    tagline: 'Evaluación de tareas repetitivas, flujos simples o apoyo con IA supervisada en casos puntuales.',
+    delivery: '',
+    bullets: [
+      'Automatizaciones simples, medibles y supervisables',
+      'IA como apoyo, borrador, clasificación o resumen con revisión humana',
+      'No incluye agentes autónomos, decisiones críticas, spam ni procesos 24/7'
+    ],
+    fromPrice: 'Bajo diagnóstico'
+  }
 ];
+readonly diagnosticExpress = {
+  badge: 'Ruta recomendada si el caso no está claro',
+  title: 'Diagnóstico Express',
+  summary: 'Para casos donde todavía no está clara la causa, el alcance, los datos, la integración o la viabilidad. Primero revisamos el problema, clasificamos el caso y definimos el siguiente paso sin prometer implementación a ciegas.',
+  fromPrice: 'Desde CLP $60.000',
+  bullets: [
+    'Revisión inicial del problema, flujo o necesidad',
+    'Clasificación: Fix, API, Landing, Dashboard, Automatización o Proyecto mayor',
+    'Riesgos, requisitos y recomendación de siguiente paso'
+  ],
+  cta: 'Consultar diagnóstico'
+};
 readonly expressRules = {
   responseLabel: 'Respuesta inicial el mismo día hábil',
-  initialPayment: '50% inicial para comenzar',
-  finalPayment: '50% final contra entrega',
+  initialPayment: '50% inicial para reservar bloque de trabajo y comenzar',
+  finalPayment: '50% final contra entrega del alcance acordado',
   paymentMethod: 'Transferencia bancaria o medio acordado previamente',
-  includedAdjustments: '1 ronda breve de ajustes incluida',
-  requoteRule: 'Si el alcance crece o aparecen nuevas dependencias, se recotiza y pasa a solución mayor.'
+  includedAdjustments: '1 ronda breve de ajustes incluida si aplica al servicio',
+  scheduleRule: 'Los plazos corren desde que están disponibles accesos, contenido, datos y pago inicial.',
+  diagnosticRule: 'Si el problema, datos, integración o alcance no están claros, primero se trabaja como Diagnóstico Express.',
+  requoteRule: 'Si el alcance crece, aparecen nuevas dependencias o deja de ser Express, se recotiza y pasa a una etapa mayor.'
 };
 
 readonly expressReference = {
-  badge: 'Referencia disponible',
-  title: 'Ver referencia de trabajo y capacidad técnica',
-  summary: 'Antes de escribir, también puedes revisar una referencia funcional para evaluar el nivel de ejecución, enfoque y criterio de producto.',
-  cta: 'Ver referencia'
+  badge: 'Demo técnica funcional',
+  title: 'Ver demo técnica funcional y criterio de ejecución',
+  summary: 'Antes de escribir, también puedes revisar una demo técnica funcional para evaluar mi forma de construir, documentar y presentar una solución realista.',
+  cta: 'Ver demo técnica'
 };
 
 
@@ -134,45 +149,52 @@ readonly expressReference = {
   // ===============================
   //  CTA – CALENDLY
   // ===============================
-abrirAgendar(origin: string = 'unknown') {
+abrirAgendar(source: string = 'unknown') {
+  this.modalAgendarSource = source;
+
   this.analytics.trackCtaClick({
     module: 'express',
-    origin,
+    source,
     target: 'calendly_modal'
   });
 
   this.analytics.trackModalOpen({
     module: 'express',
     modal: 'agendar',
-    origin
+    source
   });
 
   (document.activeElement as HTMLElement | null)?.blur();
 
   this.modalAgendar = true;
-    this.scrollLock.lock();
-
+  this.scrollLock.lock();
 }
 
 cerrarAgendar() {
+  const source = this.modalAgendarSource || 'express_page';
+
   this.analytics.trackModalClose({
     module: 'express',
-    modal: 'agendar'
+    modal: 'agendar',
+    source
   });
 
   this.modalAgendar = false;
+  this.modalAgendarSource = 'express_page';
   this.scrollLock.unlock();
 }
 
   // ===============================
   //  MODAL EXPRESS
   // ===============================
-abrirExpress(servicio?: string, origin: string = 'unknown') {
+abrirExpress(servicio?: string, source: string = 'unknown') {
   const service = servicio ?? 'general';
+
+  this.modalExpressSource = source;
 
   this.analytics.trackCtaClick({
     module: 'express',
-    origin,
+    source,
     target: 'express_modal',
     service
   });
@@ -180,13 +202,13 @@ abrirExpress(servicio?: string, origin: string = 'unknown') {
   this.analytics.trackModalOpen({
     module: 'express',
     modal: 'express',
-    origin,
+    source,
     service
   });
 
   this.analytics.trackServiceInterest(service, {
     module: 'express',
-    origin
+    source
   });
 
   (document.activeElement as HTMLElement | null)?.blur();
@@ -197,21 +219,27 @@ abrirExpress(servicio?: string, origin: string = 'unknown') {
 }
 
 cerrarExpress() {
+  const service = this.servicioSeleccionado ?? 'general';
+  const source = this.modalExpressSource || 'express_page';
+
   this.analytics.trackModalClose({
     module: 'express',
     modal: 'express',
-    service: this.servicioSeleccionado ?? 'general'
+    source,
+    service
   });
 
   this.modalExpress = false;
+  this.servicioSeleccionado = null;
+  this.modalExpressSource = 'express_page';
   this.scrollLock.unlock();
 }
 
   // ===============================
   //  CTA EXPRESS (WhatsApp VIA MODAL)
   // ===============================
-contactWhatsApp(servicio?: string, origin: string = 'unknown') {
-  this.abrirExpress(servicio, origin);
+contactWhatsApp(servicio?: string, source: string = 'unknown') {
+  this.abrirExpress(servicio, source);
 }
 
   // ===============================
@@ -225,12 +253,12 @@ contactWhatsApp(servicio?: string, origin: string = 'unknown') {
     this.router.navigate(['/explorar']);
   }
 irAReferenciaDemo(
-  origin: string = 'reference_block',
+  source: string = 'reference_block',
   mode: ExpressReferenceMode = 'tecnica'
 ): void {
   this.analytics.trackCtaClick({
     module: 'express',
-    origin,
+    source,
     target: 'reference_demo',
     referenceMode: mode
   });

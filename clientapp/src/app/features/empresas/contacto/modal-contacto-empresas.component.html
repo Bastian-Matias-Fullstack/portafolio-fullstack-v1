@@ -1,0 +1,162 @@
+<div
+  class="contact-modal-backdrop"
+  role="presentation"
+  (click)="cerrarModal()">
+
+  <section
+    class="contact-modal-window"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contacto-empresas-title"
+    data-scroll-lock-allow-y
+    (click)="$event.stopPropagation()">
+
+    <header class="contact-modal-header">
+      <div class="contact-header-left">
+        <div class="contact-header-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+
+        <div class="contact-header-text">
+          <h2 id="contacto-empresas-title">Evaluar solución interna</h2>
+          <p>Pre-diagnóstico empresarial para preparar tu consulta por WhatsApp.</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="contact-close-btn"
+        aria-label="Cerrar formulario de contacto"
+        (click)="cerrarModal()">
+        ×
+      </button>
+    </header>
+
+    <div class="contact-modal-content">
+      <section class="contact-summary-box">
+        <h3>Cuéntame brevemente el contexto</h3>
+        <p>
+          Este formulario no genera una cotización automática. Sirve para ordenar la información inicial
+          y abrir WhatsApp con una solicitud más clara.
+        </p>
+
+        <div class="contact-security-note">
+          No incluyas contraseñas, accesos, RUTs, datos sensibles ni información confidencial.
+          Solo describe el contexto general del proyecto.
+        </div>
+      </section>
+
+      <form class="contact-form" (ngSubmit)="enviarWhatsApp()">
+
+        <label class="contact-field">
+          <span>Nombre *</span>
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            maxlength="60"
+            autocomplete="name"
+            placeholder="Tu nombre">
+
+          <small class="field-help" *ngIf="nombre && nombreError">
+            {{ nombreError }}
+          </small>
+        </label>
+
+        <label class="contact-field">
+        <span>Empresa / proyecto *</span>
+        <input
+          type="text"
+          name="empresaProyecto"
+          [(ngModel)]="empresaProyecto"
+          maxlength="120"
+          placeholder="Nombre de la empresa, equipo o proyecto">
+
+        <small class="field-help" *ngIf="empresaProyecto && empresaProyectoError">
+          {{ empresaProyectoError }}
+        </small>
+        </label>
+
+        <label class="contact-field">
+          <span>Tipo de necesidad *</span>
+          <select name="tipoNecesidad" [(ngModel)]="tipoNecesidad">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let item of tiposNecesidad" [value]="item">{{ item }}</option>
+          </select>
+        </label>
+
+        <label class="contact-field">
+          <span>Proceso que quieren ordenar *</span>
+          <select name="proceso" [(ngModel)]="proceso">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let item of procesos" [value]="item">{{ item }}</option>
+          </select>
+        </label>
+
+        <label class="contact-field">
+          <span>Hoy lo manejan con *</span>
+          <select name="manejoActual" [(ngModel)]="manejoActual">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let item of formasActuales" [value]="item">{{ item }}</option>
+          </select>
+        </label>
+
+        <label class="contact-field">
+          <span>Usuarios aproximados *</span>
+          <select name="usuarios" [(ngModel)]="usuarios">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let item of rangosUsuarios" [value]="item">{{ item }}</option>
+          </select>
+        </label>
+
+        <label class="contact-field">
+          <span>Urgencia *</span>
+          <select name="urgencia" [(ngModel)]="urgencia">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let item of urgencias" [value]="item">{{ item }}</option>
+          </select>
+        </label>
+
+        <label class="contact-field contact-field-full">
+          <span>Descripción breve *</span>
+          <textarea
+           name="descripcion"
+  [(ngModel)]="descripcion"
+  maxlength="1400"
+  rows="5"
+  data-scroll-lock-allow-y
+  (wheel)="onDescripcionWheel($event)"
+  placeholder="Ejemplo: hoy manejamos solicitudes por Excel y WhatsApp, necesitamos ordenar estados, responsables, reportes e integraciones futuras.">
+          </textarea>
+          <small class="field-help" *ngIf="descripcion && descripcionError">
+            {{ descripcionError }}
+          </small>
+
+        <small>{{ descripcion.trim().length }}/1400</small>
+        </label>
+
+        <p class="contact-form-help" *ngIf="!formularioValido">
+          {{ ayudaFormulario }}
+        </p>
+
+        <div class="contact-actions">
+          <button
+            type="button"
+            class="contact-btn-secondary"
+            (click)="cerrarModal()">
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="contact-btn-primary"
+            [disabled]="!formularioValido">
+            Abrir WhatsApp con mi solicitud
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>

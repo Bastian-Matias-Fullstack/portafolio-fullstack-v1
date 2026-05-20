@@ -40,26 +40,26 @@
   </div>
 
   <div class="sx-hero-copy">
-    <h1 class="sx-hero-title">
-      ¿Tu sistema se frenó o necesitas lanzar algo esta semana?
-      <span>Lo resuelvo en pocos días con alcance claro y entrega rápida.</span>
-    </h1>
+<h1 class="sx-hero-title">
+  ¿Tienes un problema puntual o una mejora express pendiente?
+  <span>Lo reviso con alcance claro, precio de entrada y ruta de diagnóstico si aplica.</span>
+</h1>
 
-    <p class="sx-hero-sub">
-      Arreglo bugs, conecto APIs y saco entregables web puntuales en
-      <strong>.NET, Angular y SQL Server</strong>, sin entrar de inmediato
-      a un proyecto gigante.
-    </p>
+<p class="sx-hero-sub">
+  Resuelvo fixes, integraciones, landings, dashboards simples y entregables web puntuales en
+  <strong>.NET, Angular y SQL Server</strong>, sin convertir todo de inmediato
+  en un proyecto gigante.
+</p>
   </div>
 
   <div class="sx-hero-meta">
-    <div class="sx-hero-badges">
-      <span class="sx-badge">Fixes urgentes</span>
-      <span class="sx-badge">Integraciones puntuales</span>
-      <span class="sx-badge">Entrega estimada: 1–5 días hábiles</span>
-      <span class="sx-badge">{{ expressRules.initialPayment }}</span>
-      <span class="sx-badge">{{ expressRules.finalPayment }}</span>
-    </div>
+<div class="sx-hero-badges">
+  <span class="sx-badge">Fixes puntuales</span>
+  <span class="sx-badge">Integraciones acotadas</span>
+  <span class="sx-badge">Diagnóstico si el caso no está claro</span>
+  <span class="sx-badge">{{ expressRules.initialPayment }}</span>
+  <span class="sx-badge">{{ expressRules.finalPayment }}</span>
+</div>
   </div>
 
   <div class="sx-hero-actions-wrap">
@@ -80,16 +80,16 @@
     </div>
 
     <div class="sx-hero-reference">
-    <p class="sx-hero-note">
-      ¿Aún evaluando si te sirve? Mira una referencia real y, si tu caso calza,
-      lo bajamos a formato Express.
-    </p>
+<p class="sx-hero-note">
+  ¿Aún evaluando si te sirve? Mira una demo técnica funcional y, si tu caso calza,
+  lo bajamos a formato Express o Diagnóstico Express.
+</p>
 
 <button
   class="sx-btn sx-btn-reference sx-btn-sm"
   type="button"
-  (click)="irAReferenciaDemo('hero_reference', 'real')">
-  Ver referencia real
+  (click)="irAReferenciaDemo('hero_reference', 'tecnica')">
+  Ver demo técnica
 </button>
     </div>
   </div>
@@ -107,19 +107,18 @@
     </p>
   </div>
 
-  <ul class="sx-hero-card-list">
-    <li>Fix urgente, integración puntual o landing express</li>
-    <li>Entrega estimada entre <strong>1 y 5 días hábiles</strong>.</li>
-    <li>1 ronda breve de ajustes incluida.</li>
-    <li>Si el alcance crece, pasa a solución mayor.</li>
-  </ul>
+<ul class="sx-hero-card-list">
+  <li>Fix, integración, landing, dashboard simple o diagnóstico inicial.</li>
+  <li>Plazos según alcance, accesos, datos, contenido y pago inicial.</li>
+  <li>1 ronda breve de ajustes incluida si aplica al servicio.</li>
+  <li>Si el alcance crece, se recotiza o pasa a solución mayor.</li>
+</ul>
 
   <div class="sx-hero-card-footer">
     <div class="sx-hero-card-price">
       <span class="sx-price-label">Desde</span>
       <span class="sx-price-main">CLP $99.000</span>
-      <span class="sx-price-note">según tipo de servicio, alcance, complejidad y tiempo de entrega.</span>
-    </div>
+      <span class="sx-price-note">valor de entrada para casos acotados; el monto final depende de alcance, riesgo, accesos y complejidad.</span>    </div>
 
     <button
       class="sx-btn sx-btn-primary sx-btn-full"
@@ -135,11 +134,11 @@
   =========================== -->
   <section class="sx-section sx-animate-up sx-animate-delay-1">
   <div class="sx-section-heading">
-    <span class="sx-section-kicker">Servicios Express</span>
-    <h2>Lo principal para resolver algo esta semana</h2>
-    <p>
-      Empiezo por lo que más suele destrabar operación, ventas o conexión entre sistemas.
-    </p>
+<span class="sx-section-kicker">Servicios Express</span>
+<h2>Servicios puntuales con alcance claro</h2>
+<p>
+  Empiezo por lo que más suele destrabar operación, ventas, contacto con clientes o conexión entre sistemas.
+</p>
   </div>
 
   <div class="sx-grid sx-grid-primary">
@@ -175,10 +174,10 @@
   </div>
 
   <div class="sx-section-heading sx-section-heading-secondary">
-    <h3>Otros servicios que también puedo tomar</h3>
-    <p>
-      Son servicios complementarios: algunos ya los puedo tomar y otros estarán disponibles próximamente.
-    </p>
+<h3>Servicios complementarios o bajo diagnóstico</h3>
+<p>
+  Algunos casos pueden tomarse como Express, otros conviene evaluarlos primero para no prometer alcance a ciegas.
+</p>
   </div>
 
   <div class="sx-grid sx-grid-secondary">
@@ -219,6 +218,52 @@
 
 <section class="sx-section sx-section--glass sx-animate-up">
   <header class="sx-section-header">
+    <span class="sx-section-kicker">{{ diagnosticExpress.badge }}</span>
+    <h2>{{ diagnosticExpress.title }}</h2>
+    <p>{{ diagnosticExpress.summary }}</p>
+  </header>
+
+  <div class="sx-fit-grid">
+    <article class="sx-fit-card sx-fit-card--next">
+      <span class="sx-fit-pill">{{ diagnosticExpress.fromPrice }}</span>
+      <ul class="sx-fit-list">
+        <li *ngFor="let bullet of diagnosticExpress.bullets">
+          {{ bullet }}
+        </li>
+      </ul>
+
+      <div class="sx-reference-actions">
+        <button
+          class="sx-btn sx-btn-primary"
+          type="button"
+          (click)="abrirExpress('general', 'diagnostic_express_block')">
+          {{ diagnosticExpress.cta }}
+        </button>
+      </div>
+    </article>
+
+    <article class="sx-fit-card sx-fit-card--ok">
+      <span class="sx-fit-pill">Cuándo conviene</span>
+      <ul class="sx-fit-list">
+        <li>Cuando algo falla, pero todavía no sabes la causa.</li>
+        <li>Cuando quieres una API, dashboard, landing o automatización, pero el alcance no está definido.</li>
+        <li>Cuando hay dudas de accesos, datos, documentación, contenido o viabilidad técnica.</li>
+      </ul>
+    </article>
+
+    <article class="sx-fit-card sx-fit-card--no">
+      <span class="sx-fit-pill">Qué evita</span>
+      <ul class="sx-fit-list">
+        <li>Cotizar implementación sin entender el problema.</li>
+        <li>Prometer tiempos o precios con información incompleta.</li>
+        <li>Convertir un Express pequeño en un proyecto ambiguo o infinito.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sx-section sx-section--glass sx-animate-up">
+  <header class="sx-section-header">
     <h2>Cómo saber si tu caso califica como Express</h2>
     <p>
       Este formato funciona mejor cuando el problema está acotado, tiene objetivo claro
@@ -231,21 +276,21 @@
       <span class="sx-fit-pill">Sí entra como Express</span>
       <ul class="sx-fit-list">
         <li>Un bug puntual que frena operación, ventas o uso interno.</li>
-        <li>Una integración específica entre sistemas, APIs o formularios.</li>
-        <li>Una landing puntual con objetivo claro y contenido acotado.</li>
-        <li>Un panel interno simple para visualizar métricas, estados o información clave.</li>
-        <li>Una automatización simple podrá evaluarse más adelante cuando este servicio quede disponible.</li>
-       </ul>
+        <li>Una integración específica entre sistemas, APIs, formularios o bases de datos.</li>
+        <li>Una landing one-page con oferta, contenido y CTA definidos.</li>
+        <li>Un dashboard simple para visualizar métricas, estados o información clave.</li>
+        <li>Un diagnóstico inicial cuando todavía no están claros causa, datos o alcance.</li>
+      </ul>
     </article>
 
     <article class="sx-fit-card sx-fit-card--no">
       <span class="sx-fit-pill">No entra como Express</span>
       <ul class="sx-fit-list">
-        <li>Un sistema completo o una app grande desde cero.</li>
-        <li>Varios módulos al mismo tiempo o alcance todavía ambiguo.</li>
-        <li>Rediseños integrales con muchos cambios abiertos.</li>
-        <li>Mantención indefinida sin entregable puntual.</li>
-        <li>Consultoría amplia sin objetivo técnico concreto.</li>
+        <li>Un sistema completo, ERP, CRM, ecommerce o app grande desde cero.</li>
+        <li>Pagos online, integraciones críticas o varios sistemas conectados al mismo tiempo.</li>
+        <li>BI avanzado, múltiples fuentes de datos o reportes ilimitados.</li>
+        <li>Automatizaciones sin supervisión humana, agentes autónomos o procesos 24/7.</li>
+        <li>Mantención indefinida, soporte permanente o alcance abierto sin entregable puntual.</li>
       </ul>
     </article>
 
@@ -253,10 +298,10 @@
       <span class="sx-fit-pill">Pasa a solución mayor</span>
       <ul class="sx-fit-list">
         <li>Cuando el alcance crece mientras revisamos el caso.</li>
-        <li>Cuando aparecen varias dependencias, flujos o roles.</li>
-        <li>Cuando necesitas continuidad, roadmap o nuevas etapas.</li>
+        <li>Cuando aparecen varias dependencias, flujos, roles o integraciones.</li>
+        <li>Cuando necesitas roadmap, continuidad, soporte o nuevas etapas.</li>
         <li>Cuando deja de ser una entrega puntual y se vuelve proyecto.</li>
-        <li>Cuando conviene plantearlo como una solución más robusta.</li>
+        <li>Cuando conviene plantearlo como Empresas, MVP o solución por fases.</li>
       </ul>
     </article>
   </div>
@@ -287,8 +332,8 @@
     </article>
 
 <article class="sx-benefit">
-  <h3>Pago y tiempos definidos</h3>
-  <p>Trabajo con rango de precio, fecha estimada, 50% inicial para comenzar y 50% final contra entrega.</p>
+  <h3>Pago, alcance y tiempos definidos</h3>
+  <p>Trabajo con valor referencial, alcance confirmado, fecha estimada, 50% inicial para comenzar y 50% final contra entrega.</p>
 </article>
   </div>
 </section>
@@ -302,39 +347,39 @@
     <p>Un flujo simple para evaluar rápido, definir alcance y entregar sin alargar el proceso.</p>
   </header>
 
-  <ol class="sx-steps">
-    <li class="sx-step">
-      <div class="sx-step-number">1</div>
-      <div class="sx-step-body">
-        <h3>Me cuentas el problema</h3>
-        <p>Desde el formulario Express o por WhatsApp, con el contexto mínimo para revisar si califica como Express.</p>
-      </div>
-    </li>
+<ol class="sx-steps">
+  <li class="sx-step">
+    <div class="sx-step-number">1</div>
+    <div class="sx-step-body">
+      <h3>Me cuentas el problema</h3>
+      <p>Desde el formulario Express o por WhatsApp, con el contexto mínimo para revisar si califica como Express o Diagnóstico Express.</p>
+    </div>
+  </li>
 
-<li class="sx-step">
-  <div class="sx-step-number">2</div>
-  <div class="sx-step-body">
-    <h3>Te confirmo alcance, tiempo, valor y forma de pago</h3>
-    <p>Defino qué incluye, qué no incluye, fecha estimada, rango o precio y la forma de pago antes de comenzar.</p>
-  </div>
-</li>
+  <li class="sx-step">
+    <div class="sx-step-number">2</div>
+    <div class="sx-step-body">
+      <h3>Clasifico el caso</h3>
+      <p>Reviso si corresponde a Fix, API, Landing, Dashboard, Automatización, Diagnóstico o solución mayor.</p>
+    </div>
+  </li>
 
-<li class="sx-step">
-  <div class="sx-step-number">3</div>
-  <div class="sx-step-body">
-    <h3>Pago inicial y comienzo</h3>
-    <p>Con el 50% inicial bloqueo agenda y empiezo el trabajo; el 50% final queda contra entrega de lo acordado.</p>
-  </div>
-</li>
+  <li class="sx-step">
+    <div class="sx-step-number">3</div>
+    <div class="sx-step-body">
+      <h3>Te confirmo alcance, tiempo, valor y forma de pago</h3>
+      <p>Defino qué incluye, qué no incluye, fecha estimada, precio de entrada o diagnóstico, y condiciones antes de comenzar.</p>
+    </div>
+  </li>
 
-    <li class="sx-step">
-      <div class="sx-step-number">4</div>
-      <div class="sx-step-body">
-        <h3>Entrega puntual y ajuste corto</h3>
-        <p>Entrego lo acordado, validamos funcionamiento y dejo una ronda breve de ajustes si corresponde.</p>
-      </div>
-    </li>
-  </ol>
+  <li class="sx-step">
+    <div class="sx-step-number">4</div>
+    <div class="sx-step-body">
+      <h3>Pago inicial, ejecución y entrega</h3>
+      <p>Con el 50% inicial bloqueo agenda y comienzo; el 50% final queda contra entrega del alcance acordado.</p>
+    </div>
+  </li>
+</ol>
 </section>
 
 <section class="sx-section sx-section--glass sx-animate-up">
@@ -346,27 +391,37 @@
     </p>
   </header>
 
-  <div class="sx-benefits">
-    <article class="sx-benefit">
-      <h3>Respuesta y evaluación inicial</h3>
-      <p>{{ expressRules.responseLabel }}. Primero reviso si el caso realmente califica como Express.</p>
-    </article>
+<div class="sx-benefits">
+  <article class="sx-benefit">
+    <h3>Respuesta y evaluación inicial</h3>
+    <p>{{ expressRules.responseLabel }}. Primero reviso si el caso realmente califica como Express.</p>
+  </article>
 
-    <article class="sx-benefit">
-      <h3>Forma de pago</h3>
-      <p>{{ expressRules.initialPayment }} y {{ expressRules.finalPayment }}. Método habitual: {{ expressRules.paymentMethod }}.</p>
-    </article>
+  <article class="sx-benefit">
+    <h3>Forma de pago</h3>
+    <p>{{ expressRules.initialPayment }} y {{ expressRules.finalPayment }}. Método habitual: {{ expressRules.paymentMethod }}.</p>
+  </article>
 
-    <article class="sx-benefit">
-      <h3>Entrega y ajustes</h3>
-      <p>{{ expressRules.includedAdjustments }}. El objetivo es cerrar una entrega puntual, no abrir un scope indefinido.</p>
-    </article>
+  <article class="sx-benefit">
+    <h3>Plazos</h3>
+    <p>{{ expressRules.scheduleRule }}</p>
+  </article>
 
-    <article class="sx-benefit">
-      <h3>Si el caso crece</h3>
-      <p>{{ expressRules.requoteRule }}</p>
-    </article>
-  </div>
+  <article class="sx-benefit">
+    <h3>Diagnóstico si aplica</h3>
+    <p>{{ expressRules.diagnosticRule }}</p>
+  </article>
+
+  <article class="sx-benefit">
+    <h3>Entrega y ajustes</h3>
+    <p>{{ expressRules.includedAdjustments }}. El objetivo es cerrar una entrega puntual, no abrir un scope indefinido.</p>
+  </article>
+
+  <article class="sx-benefit">
+    <h3>Si el caso crece</h3>
+    <p>{{ expressRules.requoteRule }}</p>
+  </article>
+</div>
 </section>
 
 <!-- ==========================
@@ -449,7 +504,7 @@
   class="sx-btn sx-btn-primary"
   type="button"
   (click)="irAReferenciaDemo('reference_block', 'tecnica')">
-  Ver demo real
+Ver demo técnica
 </button>
   </div>
 </article>
@@ -461,11 +516,11 @@
   =========================== -->
 <section class="sx-final sx-animate-up sx-animate-delay-1">
   <div class="sx-final-inner">
-    <h2>¿Tienes algo que resolver esta semana?</h2>
-    <p>
-      Si es un problema puntual, una landing rápida o una integración específica,
-      lo reviso contigo y te digo si califica como Express.
-    </p>
+ <h2>¿Tienes algo puntual que resolver o diagnosticar?</h2>
+<p>
+  Si es un problema, landing, integración, dashboard o mejora acotada,
+  lo reviso contigo y te digo si califica como Express, Diagnóstico Express o solución mayor.
+</p>
 
     <div class="sx-final-actions">
       <button class="sx-btn sx-btn-primary"
@@ -481,10 +536,10 @@
       </button>
     </div>
 
-    <p class="sx-final-note">
-      Si tu caso ya excede el formato Express, lo podemos llevar a una solución mayor
-      dentro de <strong>Soluciones para Empresas</strong>.
-    </p>
+<p class="sx-final-note">
+  Si tu caso excede el formato Express, lo podemos llevar a Diagnóstico, MVP,
+  solución por etapas o <strong>Soluciones para Empresas</strong>.
+</p>
   </div>
 </section>
 
@@ -505,5 +560,6 @@
 <app-modal-express
   *ngIf="modalExpress"
   [servicio]="servicioSeleccionado"
+  [source]="modalExpressSource"
   (cerrar)="cerrarExpress()">
 </app-modal-express>
