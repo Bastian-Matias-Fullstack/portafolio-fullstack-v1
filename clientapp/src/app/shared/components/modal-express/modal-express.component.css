@@ -349,6 +349,11 @@
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
 }
 
 .fallback-ok {
@@ -364,13 +369,20 @@
 }
 
 @media (max-width: 640px) {
-  .fallback-actions {
+
+.fallback-actions {
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
   flex-direction: column;
 }
 
 .fallback-actions .btn-secondary,
 .fallback-link {
   width: 100%;
+  max-width: 100%;
+  flex: 1 1 100%;
+  box-sizing: border-box;
 }
   :host {
     padding: 0.75rem;

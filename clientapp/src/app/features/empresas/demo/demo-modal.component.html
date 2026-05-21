@@ -223,6 +223,13 @@
   <p class="demo-hint">
     Flujo simulado de gestión interna (datos no persistentes).
   </p>
+  <p
+  class="demo-export-status"
+  *ngIf="casePdfFallbackMessage"
+  role="status"
+  aria-live="polite">
+  {{ casePdfFallbackMessage }}
+</p>
 
   <div class="cases-toolbar">
     <input
@@ -481,7 +488,7 @@
 
   <p class="report-intro">
     Este módulo permite obtener visibilidad completa del rendimiento operativo: creación de casos,
-    tiempos de resolución, productividad de áreas y tendencias históricas.  
+    tiempos de resolución, productividad de áreas y tendencias históricas.
     Ideal para supervisores, jefaturas o áreas de control interno.
   </p>
 

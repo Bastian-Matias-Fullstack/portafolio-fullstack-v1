@@ -26,6 +26,24 @@ export class ModalContactoEmpresasComponent {
   descripcion = '';
 
   private readonly numeroWhatsApp = '56940095052';
+  get numeroWhatsAppLegible(): string {
+  const compact = this.numeroWhatsApp.replace(/\D/g, '');
+
+  if (compact.startsWith('569') && compact.length === 11) {
+    return `+56 9 ${compact.slice(3, 7)} ${compact.slice(7)}`;
+  }
+
+  return `+${compact}`;
+}
+
+  mensajeWhatsAppGenerado = '';
+  whatsappUrl = '';
+  whatsappFallbackVisible = false;
+  whatsappBlockedLikely = false;
+  copySuccess = false;
+  copyError = false;
+  numeroCopiado = false;
+  numeroCopyError = false;
 
   readonly tiposNecesidad = [
     'Diagnóstico',
@@ -192,19 +210,106 @@ get ayudaFormulario(): string {
     || 'Completa los campos requeridos.';
 }
 
-  enviarWhatsApp(): void {
-    if (!this.formularioValido) return;
+enviarWhatsApp(): void {
+  if (!this.formularioValido) return;
 
-    this.analytics.track('empresas_contact_modal_submit', {
-      module: 'empresas',
-      source: this.source,
-      needType: this.tipoNecesidad,
-      urgency: this.urgencia,
-      usersRange: this.usuarios
-    });
+  this.mensajeWhatsAppGenerado = this.buildMensajeWhatsApp();
+  this.whatsappUrl = `https://wa.me/${this.numeroWhatsApp}?text=${encodeURIComponent(this.mensajeWhatsAppGenerado)}`;
 
-    const mensaje = encodeURIComponent(
-`Hola Bastián
+  this.whatsappFallbackVisible = true;
+  this.whatsappBlockedLikely = false;
+  this.copySuccess = false;
+  this.copyError = false;
+  this.numeroCopiado = false;
+  this.numeroCopyError = false;
+
+  this.analytics.track('empresas_contact_modal_submit', {
+    module: 'empresas',
+    source: this.source,
+    needType: this.tipoNecesidad,
+    urgency: this.urgencia,
+    usersRange: this.usuarios
+  });
+
+  this.analytics.track('empresas_whatsapp_open', {
+    module: 'empresas',
+    source: this.source,
+    needType: this.tipoNecesidad,
+    urgency: this.urgencia,
+    usersRange: this.usuarios
+  });
+
+  const opened = window.open(this.whatsappUrl, '_blank');
+
+  if (opened) {
+    opened.opener = null;
+    return;
+  }
+
+  this.whatsappBlockedLikely = true;
+
+  this.analytics.track('empresas_whatsapp_blocked_likely', {
+    module: 'empresas',
+    source: this.source,
+    needType: this.tipoNecesidad,
+    urgency: this.urgencia,
+    usersRange: this.usuarios
+  });
+}
+
+trackWhatsAppManualOpen(): void {
+  this.analytics.track('empresas_whatsapp_manual_open', {
+    module: 'empresas',
+    source: this.source,
+    needType: this.tipoNecesidad,
+    urgency: this.urgencia,
+    usersRange: this.usuarios
+  });
+}
+
+copiarSolicitud(): void {
+  if (!this.mensajeWhatsAppGenerado && !this.formularioValido) return;
+
+  this.whatsappFallbackVisible = true;
+  this.whatsappBlockedLikely = false;
+  this.copySuccess = false;
+  this.copyError = false;
+
+  const text = this.mensajeWhatsAppGenerado || this.buildMensajeWhatsApp();
+  const copied = this.copyWithFallback(text);
+
+  this.copySuccess = copied;
+  this.copyError = !copied;
+
+  this.analytics.track('empresas_request_copy', {
+    module: 'empresas',
+    source: this.source,
+    needType: this.tipoNecesidad,
+    urgency: this.urgencia,
+    usersRange: this.usuarios
+  });
+}
+
+copiarNumero(): void {
+  this.numeroCopiado = false;
+  this.numeroCopyError = false;
+
+  const copied = this.copyWithFallback(this.numeroWhatsAppLegible);
+
+  this.numeroCopiado = copied;
+  this.numeroCopyError = !copied;
+
+  this.analytics.track('empresas_phone_copy', {
+    module: 'empresas',
+    source: this.source,
+    needType: this.tipoNecesidad,
+    urgency: this.urgencia,
+    usersRange: this.usuarios
+  });
+}
+
+private buildMensajeWhatsApp(): string {
+  return `Hola Bastián
 Vengo desde el módulo Empresas de tu portafolio.
 
 Quiero evaluar una solución interna para mi empresa/equipo.
@@ -220,25 +325,43 @@ Datos iniciales:
 
 Descripción breve:
 ${this.cleanText(this.descripcion)}
-Me gustaría revisar si esto corresponde a diagnóstico, MVP, módulo interno, dashboard, integración o una mejora por etapas.`
-    );
 
-    this.analytics.track('empresas_whatsapp_open', {
-      module: 'empresas',
-      source: this.source,
-      needType: this.tipoNecesidad,
-      urgency: this.urgencia,
-      usersRange: this.usuarios
-    });
+Me gustaría revisar si esto corresponde a diagnóstico, MVP, módulo interno, dashboard, integración o una mejora por etapas.`;
+}
 
-    window.open(
-      `https://wa.me/${this.numeroWhatsApp}?text=${mensaje}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+private copyWithFallback(text: string): boolean {
+  if (!text.trim()) return false;
 
-    this.cerrar.emit();
+  if (navigator.clipboard?.writeText) {
+    try {
+      navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback clásico abajo
+    }
   }
+
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    textarea.style.top = '0';
+
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+
+    const copied = document.execCommand('copy');
+    document.body.removeChild(textarea);
+
+    return copied;
+  } catch {
+    return false;
+  }
+}
+
 onDescripcionWheel(event: WheelEvent): void {
   const textarea = event.currentTarget as HTMLTextAreaElement | null;
 

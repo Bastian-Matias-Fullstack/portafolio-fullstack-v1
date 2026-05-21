@@ -696,10 +696,16 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
 <div class="floating-buttons">
 
   <!-- Botón LinkedIn -->
-<button  type="button"  class="floating-cta linkedin"  aria-label="Hablar con Bastián por LinkedIn"  (click)="openLinkedIn()">
-      <span class="floating-dot linkedin-dot"></span>
-    <span class="floating-text">Hablemos por LinkedIn</span>
-  </button>
+<a
+  class="floating-cta linkedin"
+  href="https://www.linkedin.com/in/bastian-espinoza-ubilla-4663a6189/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Hablar con Bastián por LinkedIn"
+  (click)="trackLinkedIn()">
+  <span class="floating-dot linkedin-dot"></span>
+  <span class="floating-text">Hablemos por LinkedIn</span>
+</a>
 
   <!-- Botón WhatsApp (tu botón actual) -->
 <button  type="button"  class="floating-cta whatsapp"  aria-label="Abrir formulario de contacto empresarial por WhatsApp"  (click)="openWhatsApp()">    <span class="floating-dot"></span>
@@ -749,7 +755,8 @@ PANELES · GESTIÓN · REPORTES · INTEGRACIONES · OPERACIÓN
 
 <app-modal-detalle-tecnico
   *ngIf="showTechnicalDetail"
-  (closeModal)="closeTechnicalDetail()">
+  (closeModal)="closeTechnicalDetail()"
+  (contactRequested)="openContactFromTechnicalDetail()">
 </app-modal-detalle-tecnico>
 
 <app-modal-contacto-empresas

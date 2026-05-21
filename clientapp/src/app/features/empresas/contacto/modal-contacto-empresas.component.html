@@ -123,12 +123,12 @@
           <span>Descripción breve *</span>
           <textarea
            name="descripcion"
-  [(ngModel)]="descripcion"
-  maxlength="1400"
-  rows="5"
-  data-scroll-lock-allow-y
-  (wheel)="onDescripcionWheel($event)"
-  placeholder="Ejemplo: hoy manejamos solicitudes por Excel y WhatsApp, necesitamos ordenar estados, responsables, reportes e integraciones futuras.">
+          [(ngModel)]="descripcion"
+          maxlength="1400"
+          rows="5"
+          data-scroll-lock-allow-y
+          (wheel)="onDescripcionWheel($event)"
+          placeholder="Ejemplo: hoy manejamos solicitudes por Excel y WhatsApp, necesitamos ordenar estados, responsables, reportes e integraciones futuras.">
           </textarea>
           <small class="field-help" *ngIf="descripcion && descripcionError">
             {{ descripcionError }}
@@ -140,6 +140,61 @@
         <p class="contact-form-help" *ngIf="!formularioValido">
           {{ ayudaFormulario }}
         </p>
+        <div
+  class="contact-whatsapp-fallback"
+  *ngIf="whatsappFallbackVisible"
+  role="status"
+  aria-live="polite">
+
+  <p class="contact-fallback-title" *ngIf="whatsappBlockedLikely">
+    No pudimos confirmar la apertura de WhatsApp. Tu navegador o una extensión de privacidad puede haber bloqueado la ventana.
+  </p>
+
+  <p class="contact-fallback-title" *ngIf="!whatsappBlockedLikely">
+    Si WhatsApp no se abrió automáticamente, puedes abrirlo manualmente o copiar la solicitud.
+  </p>
+
+  <div class="contact-fallback-actions">
+    <a
+      class="contact-btn-secondary contact-fallback-link"
+      [attr.href]="whatsappUrl || null"
+      target="_blank"
+      rel="noopener noreferrer"
+      (click)="trackWhatsAppManualOpen()">
+      Abrir WhatsApp manualmente
+    </a>
+
+    <button
+      class="contact-btn-secondary"
+      type="button"
+      (click)="copiarSolicitud()">
+      Copiar solicitud
+    </button>
+
+    <button
+      class="contact-btn-secondary"
+      type="button"
+      (click)="copiarNumero()">
+      Copiar número
+    </button>
+  </div>
+
+  <small class="contact-fallback-ok" *ngIf="copySuccess">
+    Solicitud copiada. Puedes pegarla manualmente en WhatsApp.
+  </small>
+
+  <small class="contact-fallback-ok" *ngIf="numeroCopiado">
+    Número copiado.
+  </small>
+
+  <small class="contact-fallback-error" *ngIf="copyError">
+    No se pudo copiar la solicitud automáticamente. Intenta nuevamente o selecciona el texto manualmente.
+  </small>
+
+  <small class="contact-fallback-error" *ngIf="numeroCopyError">
+    No se pudo copiar el número automáticamente. Puedes escribir: {{ numeroWhatsAppLegible }}.
+  </small>
+</div>
 
         <div class="contact-actions">
           <button

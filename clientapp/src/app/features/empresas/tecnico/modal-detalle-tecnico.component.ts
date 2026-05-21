@@ -14,7 +14,7 @@ import { LegalappWarmupService } from '../../../core/services/legalapp-warmup.se
 export class ModalDetalleTecnicoComponent {
 
   @Output() closeModal = new EventEmitter<void>();
-
+@Output() contactRequested = new EventEmitter<void>();
   isClosing = false; // ← controla la animación de cierre
 
   tabs = [
@@ -59,20 +59,7 @@ openWhatsApp(): void {
     source: 'technical_detail_modal'
   });
 
-const message = encodeURIComponent(
-`Hola Bastián,
-Vengo desde la ficha técnica del módulo Empresas.
-
-Me interesa conversar sobre una solución interna similar para mi empresa/equipo.
-
-Quiero revisar alcance técnico, etapas y una posible primera versión funcional.`
-);
-
-  window.open(
-    `https://wa.me/56940095052?text=${message}`,
-    '_blank',
-    'noopener,noreferrer'
-  );
+  this.contactRequested.emit();
 }
   precalentarLegalApp(): void {
   this.legalappWarmupService.precalentar();

@@ -35,6 +35,7 @@ export class DemoModalComponent {
   loginSuccess = false;
   comentario?: string;
   isOpeningTechnicalDemo = false;
+  casePdfFallbackMessage = '';
     // =========================
   // Detalle de Caso (estado)
   // =========================
@@ -46,7 +47,7 @@ export class DemoModalComponent {
     tipo: 'Solicitud de revisión',
     estado: 'Pendiente',
     responsable: 'Operador Juan',
-    
+
   };
   casosMock: CasoDetalle[] = [
   {
@@ -92,6 +93,9 @@ setDemoView(view: DemoView): void {
   });
 
   this.activeDemoView = view;
+  if (view !== 'casos') {
+  this.casePdfFallbackMessage = '';
+}
 }
 
   simulateLogin(): void {
@@ -217,7 +221,7 @@ iniciarRevision(caso: CasoDetalle): void {
   caso.responsable = 'Operador asignado';
 }
 
-//cerrar caso 
+//cerrar caso
 cerrarCaso(caso: CasoDetalle): void {
   if (caso.estado === 'Pendiente') return;
 
@@ -275,7 +279,7 @@ comentarCaso(caso: CasoDetalle): void {
   this.onActionConfirm = (comentario) => {
     if (!comentario) return;
 
-    caso.comentario = comentario; 
+    caso.comentario = comentario;
     this.showActionModal = false;
   };
 
@@ -286,7 +290,20 @@ comentarCaso(caso: CasoDetalle): void {
 
 
 exportarCasoPDF(caso: CasoDetalle): void {
-  this.casePdfService.openCasoPdf(caso);
+  this.casePdfFallbackMessage = '';
+
+  this.analytics.track('empresas_case_pdf_export', {
+    module: 'empresas',
+    source: 'demo_modal',
+    status: caso.estado
+  });
+
+  const opened = this.casePdfService.openCasoPdf(caso);
+
+  if (!opened) {
+    this.casePdfFallbackMessage =
+      'No pudimos confirmar la apertura del informe. Tu navegador o una extensión puede haber bloqueado la ventana. Si se descargó un archivo, ábrelo manualmente.';
+  }
 }
 
 

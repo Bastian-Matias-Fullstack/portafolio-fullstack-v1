@@ -4,16 +4,52 @@ import { CasoDetalle } from '../../features/empresas/demo/casos/caso-detalle-mod
 @Injectable({ providedIn: 'root' })
 export class CasePdfService {
 
-  openCasoPdf(caso: CasoDetalle): void {
-    const html = this.buildHtml(caso);
+openCasoPdf(caso: CasoDetalle): boolean {
+  const html = this.buildHtml(caso);
+  const fileName = this.buildFileName(caso);
 
-    const win = window.open('', '_blank');
-    if (!win) return;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
 
-    win.document.open();
-    win.document.write(html);
-    win.document.close();
+  const win = window.open(url, '_blank');
+
+  if (win) {
+    win.opener = null;
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 60000);
+
+    return true;
   }
+
+  this.downloadHtmlFallback(url, fileName);
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 60000);
+
+  return false;
+}
+
+private downloadHtmlFallback(url: string, fileName: string): void {
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = fileName;
+  link.rel = 'noopener noreferrer';
+  link.style.display = 'none';
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+private buildFileName(caso: CasoDetalle): string {
+  const safeId = caso.id.replace(/[^a-zA-Z0-9_-]/g, '');
+
+  return `informe-caso-${safeId || 'demo'}.html`;
+}
 
   private buildHtml(caso: CasoDetalle): string {
     const fecha = new Date().toLocaleDateString();

@@ -2938,7 +2938,7 @@ animation: badgeFloat 6s ease-in-out infinite;}
   padding-left: 0.5rem;  /* márgenes de seguridad */
   padding-right: 0.5rem;
 
-  
+
 
 }
 
@@ -3419,9 +3419,17 @@ animation: badgeFloat 6s ease-in-out infinite;}
   background-color: rgba(5, 18, 45, 0.98);
   box-shadow: 0 14px 26px rgba(0, 0, 0, 0.32), 0 0 18px rgba(0,255,255,0.34);
 }
+a.floating-cta {
+  color: inherit;
+  text-decoration: none;
+}
+
+.floating-cta {
+  box-sizing: border-box;
+}
 
 /* =========================================================
-   WHATSAPP 
+   WHATSAPP
 ========================================================= */
 .floating-cta.whatsapp {
   border-color: rgba(0,255,170,0.7);
@@ -3429,7 +3437,7 @@ animation: badgeFloat 6s ease-in-out infinite;}
 }
 
 /* =========================================================
-   LINKEDIN 
+   LINKEDIN
 ========================================================= */
 .floating-cta.linkedin {
   border-color: rgba(0,140,255,0.75);
@@ -3469,6 +3477,14 @@ animation: badgeFloat 6s ease-in-out infinite;}
       border-color 0.28s ease;
     will-change: transform, box-shadow;
   }
+  a.floating-cta {
+  color: inherit;
+  text-decoration: none;
+}
+
+.floating-cta {
+  box-sizing: border-box;
+}
 
   .floating-cta:hover {
     transform: translate3d(0, -3px, 0) scale(1.01);

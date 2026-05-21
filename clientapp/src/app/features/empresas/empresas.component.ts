@@ -121,17 +121,11 @@ closeContactModal(): void {
   this.scrollLock.unlock();
 }
 
-openLinkedIn(): void {
+trackLinkedIn(): void {
   this.analytics.track('empresas_linkedin_click', {
     module: 'empresas',
     source: 'empresas_page'
   });
-
-  window.open(
-    'https://www.linkedin.com/in/bastian-espinoza-ubilla-4663a6189/',
-    '_blank',
-    'noopener,noreferrer'
-  );
 }
 showTechnicalDetail = false;
 
@@ -143,6 +137,14 @@ openTechnicalDetail(): void {
 
   this.showTechnicalDetail = true;
   this.scrollLock.lock();
+}
+openContactFromTechnicalDetail(): void {
+  this.showTechnicalDetail = false;
+  this.scrollLock.unlock();
+
+  setTimeout(() => {
+    this.openContactModal('technical_detail_modal');
+  }, 0);
 }
 
 closeTechnicalDetail() {
