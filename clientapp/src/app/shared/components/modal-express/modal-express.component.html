@@ -618,11 +618,58 @@ Completa estos datos para revisar si tu caso califica como Express y darte el si
 </div>
 
 <div
-  class="form-status"
-  *ngIf="whatsappFallbackMessage"
+  class="whatsapp-fallback"
+  *ngIf="whatsappFallbackVisible"
   role="status"
   aria-live="polite">
-  {{ whatsappFallbackMessage }}
+
+  <p class="fallback-title" *ngIf="whatsappBlockedLikely">
+    No pudimos confirmar la apertura de WhatsApp. Tu navegador o una extensión de privacidad puede haber bloqueado la ventana.
+  </p>
+
+  <p class="fallback-title" *ngIf="!whatsappBlockedLikely">
+    Si WhatsApp no se abrió automáticamente, puedes abrirlo manualmente o copiar la solicitud.
+  </p>
+
+  <div class="fallback-actions">
+    <a
+      class="btn-secondary fallback-link"
+      [attr.href]="whatsappUrl || null"
+      target="_blank"
+      rel="noopener noreferrer"
+      (click)="trackWhatsAppManualOpen()">
+      Abrir WhatsApp manualmente
+    </a>
+
+    <button
+      class="btn-secondary"
+      type="button"
+      (click)="copiarSolicitud()">
+      Copiar solicitud
+    </button>
+
+    <button
+      class="btn-secondary"
+      type="button"
+      (click)="copiarNumero()">
+      Copiar número
+    </button>
+  </div>
+
+  <small class="fallback-ok" *ngIf="copySuccess">
+    Solicitud copiada. Puedes pegarla manualmente en WhatsApp.
+  </small>
+
+  <small class="fallback-ok" *ngIf="numeroCopiado">
+    Número copiado.
+  </small>
+
+  <small class="fallback-error" *ngIf="copyError">
+    No se pudo copiar la solicitud automáticamente. Intenta nuevamente o selecciona el texto manualmente.
+  </small>
+
+  <small class="fallback-error" *ngIf="numeroCopyError">
+   No se pudo copiar el número automáticamente. Puedes escribir: {{ numeroWhatsAppLegible }}.  </small>
 </div>
 
   </div>

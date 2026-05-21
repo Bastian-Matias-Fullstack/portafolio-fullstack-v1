@@ -87,8 +87,24 @@ export class ModalExpressComponent {
   // CONFIG
   // ===============================
   private readonly numeroWhatsApp = '56940095052';
-  private readonly calendlyUrl = 'https://calendly.com/bastian-dev-fullstack-mzjy/30min';
+  get numeroWhatsAppLegible(): string {
+  const compact = this.numeroWhatsApp.replace(/\D/g, '');
 
+  if (compact.startsWith('569') && compact.length === 11) {
+    return `+56 9 ${compact.slice(3, 7)} ${compact.slice(7)}`;
+  }
+
+  return `+${compact}`;
+}
+  private readonly calendlyUrl = 'https://calendly.com/bastian-dev-fullstack-mzjy/30min';
+  mensajeWhatsAppGenerado = '';
+  whatsappUrl = '';
+  whatsappFallbackVisible = false;
+  whatsappBlockedLikely = false;
+  copySuccess = false;
+  copyError = false;
+  numeroCopiado = false;
+  numeroCopyError = false;
 // ===============================
 // VALIDACIÓN DE CALIDAD DE TEXTO
 // ===============================
@@ -1013,37 +1029,40 @@ lines.push(
 enviarWhatsApp(): void {
   if (!this.formularioValido) return;
 
-  this.whatsappFallbackMessage = '';
-  this.solicitudCopiada = false;
+  this.mensajeWhatsAppGenerado = this.mensajeWhatsApp;
+  this.whatsappUrl = `https://wa.me/${this.numeroWhatsApp}?text=${encodeURIComponent(this.mensajeWhatsAppGenerado)}`;
 
-  const analyticsPayload = {
+  this.whatsappFallbackVisible = true;
+  this.whatsappBlockedLikely = false;
+  this.copySuccess = false;
+  this.copyError = false;
+  this.numeroCopiado = false;
+  this.numeroCopyError = false;
+
+  this.analytics.track('express_whatsapp_open', {
     module: 'express',
-    source: this.source,
     service: this.serviceKey,
     urgency: this.urgencia,
-    needType: this.getNeedTypeForAnalytics()
-  };
+    meetingPreference: this.necesitaReunion,
+    source: 'express_modal'
+  });
 
-  this.analytics.track('express_contact_submit', analyticsPayload);
-
-  const url = `https://wa.me/${this.numeroWhatsApp}?text=${encodeURIComponent(this.mensajeWhatsApp)}`;
-  const opened = window.open(url, '_blank');
+  const opened = window.open(this.whatsappUrl, '_blank');
 
   if (opened) {
-  opened.opener = null;
-}
-
-  if (!opened) {
-    this.whatsappFallbackMessage = 'WhatsApp no se abrió automáticamente. Puedes copiar la solicitud y enviarla manualmente.';
-
-    this.analytics.track('express_whatsapp_blocked', analyticsPayload);
-
+    opened.opener = null;
     return;
   }
 
-  this.analytics.track('express_whatsapp_open', analyticsPayload);
+  this.whatsappBlockedLikely = true;
 
-  this.cerrarModal();
+  this.analytics.track('express_whatsapp_blocked_likely', {
+    module: 'express',
+    service: this.serviceKey,
+    urgency: this.urgencia,
+    meetingPreference: this.necesitaReunion,
+    source: 'express_modal'
+  });
 }
 
 abrirCalendly(): void {
@@ -1057,41 +1076,57 @@ abrirCalendly(): void {
 
   window.open(this.calendlyUrl, '_blank', 'noopener,noreferrer');
 }
+trackWhatsAppManualOpen(): void {
+  this.analytics.track('express_whatsapp_manual_open', {
+    module: 'express',
+    source: this.source,
+    service: this.serviceKey,
+    urgency: this.urgencia,
+    needType: this.getNeedTypeForAnalytics()
+  });
+}
 async copiarSolicitud(): Promise<void> {
   if (!this.formularioValido) return;
 
+  this.copySuccess = false;
+  this.copyError = false;
   this.whatsappFallbackMessage = '';
 
-  const text = this.mensajeWhatsApp;
-  let copied = false;
+  const text = this.mensajeWhatsAppGenerado || this.mensajeWhatsApp;
+  const copied = this.copyWithFallback(text);
 
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      copied = true;
-    }
-  } catch {
-    copied = false;
-  }
-
-  if (!copied) {
-    copied = this.copyWithFallback(text);
-  }
-
+  this.copySuccess = copied;
+  this.copyError = !copied;
   this.solicitudCopiada = copied;
+
   this.whatsappFallbackMessage = copied
     ? 'Solicitud copiada. Ahora puedes pegarla en WhatsApp o enviarla por el canal que prefieras.'
     : 'No pude copiar automáticamente. Selecciona el texto manualmente o intenta abrir WhatsApp nuevamente.';
 
-  if (copied) {
-    this.analytics.track('express_request_copy', {
-      module: 'express',
-      source: this.source,
-      service: this.serviceKey,
-      urgency: this.urgencia,
-      needType: this.getNeedTypeForAnalytics()
-    });
-  }
+  this.analytics.track('express_request_copy', {
+    module: 'express',
+    source: this.source,
+    service: this.serviceKey,
+    urgency: this.urgencia,
+    needType: this.getNeedTypeForAnalytics()
+  });
+}
+copiarNumero(): void {
+  this.numeroCopiado = false;
+  this.numeroCopyError = false;
+
+  const copied = this.copyWithFallback(this.numeroWhatsAppLegible);
+
+  this.numeroCopiado = copied;
+  this.numeroCopyError = !copied;
+
+  this.analytics.track('express_phone_copy', {
+    module: 'express',
+    source: this.source,
+    service: this.serviceKey,
+    urgency: this.urgencia,
+    needType: this.getNeedTypeForAnalytics()
+  });
 }
 private copyWithFallback(text: string): boolean {
   try {
@@ -1113,6 +1148,10 @@ private copyWithFallback(text: string): boolean {
     return false;
   }
 }
+
+
+
+
 
   cerrarModal(): void {
     this.cerrar.emit();
