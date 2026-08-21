@@ -10,9 +10,9 @@ export const TECNICO_CONFIG = {
 // 1. URLs DE LOS DEMOS
 // -------------------------------
 demoUrls: {
-  casos: 'https://legalapp-demo.onrender.com/login.html',
-  roles: 'https://legalapp-demo.onrender.com/login.html',
-  usuarios: 'https://legalapp-demo.onrender.com/login.html'
+  casos: 'https://legalapp-demo.onrender.com/login.html?demo=casos',
+  roles: 'https://legalapp-demo.onrender.com/login.html?demo=roles',
+  usuarios: 'https://legalapp-demo.onrender.com/login.html?demo=usuarios'
 },
 
   // -------------------------------
