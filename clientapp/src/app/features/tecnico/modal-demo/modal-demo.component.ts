@@ -37,7 +37,6 @@ private posibleBloqueoDemo = false;
 mensajeCarga = 'Preparando demo real...';
 detalleCarga = 'Iniciando backend y base de datos para que la primera carga se sienta lo mejor posible.';
 
-private readonly demoDirectUrl = 'https://legalapp-demo.onrender.com/login.html';
 private readonly iframeFallbackMs = 9500;
 
   animacion!: gsap.core.Timeline;
@@ -263,7 +262,7 @@ abrirDemoNuevaPestana(): void {
   if (typeof window === 'undefined') return;
 
   const nuevaVentana = window.open(
-    this.demoDirectUrl,
+    this.modulo.demoDirectUrl,
     '_blank',
     'noopener,noreferrer'
   );

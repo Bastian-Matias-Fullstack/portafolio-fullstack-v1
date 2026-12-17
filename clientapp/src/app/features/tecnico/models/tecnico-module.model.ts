@@ -5,6 +5,7 @@ export interface TecnicoModule {
   descripcion: string; // Descripción del módulo
   tecnologias: string[]; // Tecnologías usadas (.NET, Angular, JWT...)
   flujos: string[]; // Flujos funcionales implementados
+  demoDirectUrl: string; // URL HTTPS del mismo módulo, para abrir fuera del iframe
   demoUrl: SafeResourceUrl; // URL al demo funcional (iframe)
   //swaggerUrl: string; // URL a la API Swagger
   repoUrl: string; // Enlace al repositorio GitHub

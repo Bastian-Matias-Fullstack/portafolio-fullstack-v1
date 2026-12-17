@@ -5,6 +5,7 @@ export const routes: Routes = [
   // Selector de entrada
   {
     path: '',
+    pathMatch: 'full',
     loadComponent: () =>
       import('./features/selector/selector.component')
         .then(m => m.HomeSelectorComponent),

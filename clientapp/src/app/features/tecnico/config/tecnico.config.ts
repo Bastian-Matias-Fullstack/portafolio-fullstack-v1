@@ -16,13 +16,15 @@ demoUrls: {
 },
 
   // -------------------------------
-  // 3. REPOSITORIOS GITHUB PLACEHOLDER
+  // 3. REPOSITORIOS PÚBLICOS
   // -------------------------------
 repos: {
-  casos: '',
-  roles: '',
-  usuarios: ''
+  casos: 'https://github.com/Bastian-Matias-Fullstack/ControlLex-demo',
+  roles: 'https://github.com/Bastian-Matias-Fullstack/ControlLex-demo',
+  usuarios: 'https://github.com/Bastian-Matias-Fullstack/ControlLex-demo'
 },
+
+  portfolioRepo: 'https://github.com/Bastian-Matias-Fullstack/portafolio-fullstack-v1',
 
   // -------------------------------
   // 4. RUTA PARA EL CV DEL USUARIO
