@@ -17,3 +17,7 @@ En CI se conserva el reporte HTML y la evidencia de escritorio/móvil. No se alt
 ## Corrección de la primera ejecución
 
 La primera ejecución (11/16) detectó un localizador ambiguo en el menú y tres cierres de modal que no desmontaban el componente en escritorio. Se usa el nombre exacto del botón, se respeta la preferencia de movimiento reducido, y se emite el cierre dentro de la zona de Angular. Se comprueba también la liberación del scroll y reapertura con animaciones normales. La nueva ejecución debe confirmar la hipótesis; no se considera validada hasta contar con el resultado.
+
+## Segunda ejecución (16/18)
+
+Compilación y pruebas unitarias correctas. Seis cierres de demo y reapertura con animaciones pasaron en escritorio/móvil. Los dos fallos del selector indican que `article` intercepta los clics sobre su botón. El pseudo-elemento decorativo `.card::after` cubre la tarjeta; se desactiva su captura de puntero sin alterar sus estilos visuales. Se elimina el rol de botón y tabindex redundante del article; el botón nativo sigue siendo accesible por teclado y toda la tarjeta conserva su clic. Pendiente verificar la tercera ejecución.

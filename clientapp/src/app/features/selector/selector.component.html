@@ -43,8 +43,7 @@ const build = () => optimize();
     <!-- Cards principales -->
     <main class="cards">
 
-      <article class="card" tabindex="0" role="button"
-               (click)="go('/empresas')" (keyup.enter)="go('/empresas')">
+      <article class="card" (click)="go('/empresas')">
         <div class="card-top">
           <div class="icon-wrap">
             <svg viewBox="0 0 24 24" width="36" height="36">
@@ -58,8 +57,7 @@ const build = () => optimize();
         <button class="btn" (click)="go('/empresas'); $event.stopPropagation()">Ver soluciones</button>
       </article>
 
-      <article class="card" tabindex="0" role="button"
-               (click)="go('/tecnico')" (keyup.enter)="go('/tecnico')">
+      <article class="card" (click)="go('/tecnico')">
         <div class="card-top">
           <div class="icon-wrap">
             <svg viewBox="0 0 24 24" width="36" height="36">
@@ -73,8 +71,7 @@ const build = () => optimize();
         <button class="btn" (click)="go('/tecnico'); $event.stopPropagation()">Ver perfil técnico</button>
       </article>
 
-      <article class="card" tabindex="0" role="button"
-               (click)="go('/servicios')" (keyup.enter)="go('/servicios')">
+      <article class="card" (click)="go('/servicios')">
         <div class="card-top">
           <div class="icon-wrap">
             <svg viewBox="0 0 24 24" width="36" height="36">
