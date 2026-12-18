@@ -7,6 +7,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TecnicoService } from './tecnico.service';
+import { TECNICO_CONFIG } from './config/tecnico.config';
 import { TecnicoModule } from './models/tecnico-module.model';
 import { ModalDemoComponent } from './modal-demo/modal-demo.component';
 import { ScrollLockService } from '../../core/services/scroll-lock.service';
@@ -45,6 +46,8 @@ gsap.registerPlugin(ScrollTrigger);
 })
 export class TecnicoComponent implements OnInit, AfterViewInit, OnDestroy {
 
+  readonly controlLexRepo = TECNICO_CONFIG.repos.casos;
+  readonly portfolioRepo = TECNICO_CONFIG.portfolioRepo;
   modulos: TecnicoModule[] = [];
   modalAbierto = false;
   moduloSeleccionado!: TecnicoModule;
@@ -64,8 +67,8 @@ export class TecnicoComponent implements OnInit, AfterViewInit, OnDestroy {
   private postModalUnlockRaf: number | null = null;
   private readonly tecnicoContextos: Record<TecnicoOrigin, TecnicoContextPresentation> = {
   directo: {
-    sectionTitle: 'Módulos Técnicos',
-    sectionSubtitle: 'Evalúa CRUD avanzados, reglas de negocio, seguridad aplicada y flujos empresariales reales.',
+    sectionTitle: 'Explorar los tres módulos de ControlLex',
+    sectionSubtitle: 'Prueba flujos de negocio, validaciones y seguridad. La demo puede tardar en iniciar; el código y la documentación no requieren acceder al entorno demo.',
     ctaLabel: 'Abrir demo técnica',
     cards: {
       casos: {
@@ -454,6 +457,8 @@ if (this.fromGuia) {
     if (window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.motionDisabled = true;
+      this.viewReady = true;
+      this.tryHandleInboundFocus();
       return;
     }
 
@@ -507,7 +512,7 @@ scrollToModulos(): void {
 
   window.scrollTo({
     top,
-    behavior: 'smooth'
+    behavior: this.motionDisabled ? 'auto' : 'smooth'
   });
 }
 precalentarLegalApp(): void {
@@ -647,7 +652,7 @@ if (scrollTarget) {
 
   window.scrollTo({
     top,
-    behavior: 'smooth'
+    behavior: this.motionDisabled ? 'auto' : 'smooth'
   });
 }
 

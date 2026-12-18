@@ -33,7 +33,8 @@ private safe(url: string): SafeResourceUrl{
           'Roles y permisos basados en JWT',
           'Cierre técnico con reglas de negocio'
         ],
-        demoUrl: this.safe(TECNICO_CONFIG.demoUrls.casos),
+        demoDirectUrl: TECNICO_CONFIG.demoUrls.casos,
+  demoUrl: this.safe(TECNICO_CONFIG.demoUrls.casos),
         //swaggerUrl: TECNICO_CONFIG.swaggerUrls.casos,
         repoUrl: TECNICO_CONFIG.repos.casos,
         credenciales: {
@@ -60,6 +61,7 @@ private safe(url: string): SafeResourceUrl{
     'Asociación de roles a usuarios',
     'Validación de acceso'
   ],
+  demoDirectUrl: TECNICO_CONFIG.demoUrls.roles,
   demoUrl: this.safe(TECNICO_CONFIG.demoUrls.roles),
   //swaggerUrl: TECNICO_CONFIG.swaggerUrls.roles,
   repoUrl: TECNICO_CONFIG.repos.roles,
@@ -86,6 +88,7 @@ private safe(url: string): SafeResourceUrl{
     'Asignar roles',
     'Cambiar contraseña con validación avanzada'
   ],
+  demoDirectUrl: TECNICO_CONFIG.demoUrls.usuarios,
   demoUrl: this.safe(TECNICO_CONFIG.demoUrls.usuarios),
  //swaggerUrl: TECNICO_CONFIG.swaggerUrls.usuarios,
   repoUrl: TECNICO_CONFIG.repos.usuarios,

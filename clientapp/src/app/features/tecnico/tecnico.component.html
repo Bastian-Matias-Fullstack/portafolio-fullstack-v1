@@ -23,6 +23,118 @@
   <!-- ========================================================= -->
   <!-- 1) HERO — Presentación Principal -->
   <!-- ========================================================= -->
+  <ng-container *ngIf="origenTecnico === 'directo'; else commercialIntro">
+    <section id="hero-tecnico" class="hero-tecnico glass-panel">
+      <p class="hero-kicker">Bastián Espinoza · Desarrollo de software .NET</p>
+      <h1>Desarrollo de software .NET y Angular</h1>
+      <p class="hero-subtitle">
+        Experiencia en aplicaciones empresariales con C#, ASP.NET, SQL Server, Oracle e integraciones, complementada con desarrollo independiente en .NET y Angular. Revisa mi trayectoria, decisiones técnicas y proyectos con código disponible.
+      </p>
+      <div class="hero-ctas">
+        <button type="button" class="btn-primary" (click)="scrollToModulos()">Explorar ControlLex</button>
+        <a class="btn-ghost professional-link" [href]="controlLexRepo" target="_blank" rel="noopener noreferrer">Revisar código y pruebas</a>
+        <a class="btn-ghost professional-link" href="mailto:bastian.dev.fullstack@gmail.com">Contacto profesional</a>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-badge">C# / .NET</span>
+        <span class="hero-badge">ASP.NET Core / Framework</span>
+        <span class="hero-badge">SQL Server / Oracle</span>
+        <span class="hero-badge">Angular / TypeScript</span>
+        <span class="hero-badge">REST / SOAP</span>
+      </div>
+    </section>
+
+    <section id="mini-perfil" class="mini-perfil-section">
+      <div class="mini-perfil glass-panel professional-evidence">
+        <div class="mini-perfil-main">
+          <h2>Trayectoria profesional</h2>
+          <p>Experiencia en aplicaciones empresariales existentes y desarrollo independiente, desde análisis de requerimientos hasta implementación, pruebas y mantenimiento.</p>
+        </div>
+        <div class="professional-grid">
+          <article class="mini-card glass-panel">
+            <h3>Freelance · 2024–2026</h3>
+            <p class="professional-role">Desarrollador de software .NET | Encargos intermitentes hasta septiembre de 2026.</p>
+            <p>Backoffice de licencias digitales para operación interna y postventa; código privado.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>Análisis de necesidades, alcance MVP y desarrollo de consultas de compradores, compras confirmadas, productos, SKU y disponibilidad.</li>
+                <li>API REST con ASP.NET Core 8, Angular 20, EF Core y SQL Server; validaciones, roles y persistencia.</li>
+                <li>Pruebas, publicación con Azure y soporte evolutivo/correctivo del alcance entregado.</li>
+              </ul>
+            </details>
+          </article>
+          <article class="mini-card glass-panel">
+            <h3>AFP ProVida · 2023–2024</h3>
+            <p class="professional-role">Grupo MetLife | Desarrollo de software en aplicaciones previsionales y de RR. HH.</p>
+            <p>Submódulos empresariales con C#, ASP.NET Web Forms, SQL Server y servicios SOAP/WCF.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>Consulta web de personas con filtros, grillas y detalle; lógica C# y T-SQL multitabla mediante procedimientos almacenados, considerando estado y vigencia.</li>
+                <li>Formularios y procesamiento de poderes y facultades de emisores, confirmaciones y estados.</li>
+                <li>Mantenimiento de funcionalidades de RR. HH. e integraciones SOAP/WCF/XML; ajustes en consultas previsionales de saldos y jubilación, con participación en actividades de producción junto al equipo.</li>
+              </ul>
+            </details>
+          </article>
+          <article class="mini-card glass-panel">
+            <h3>SII Group / cliente Citibank · 2022</h3>
+            <p class="professional-role">Consultor .NET | Julio–diciembre de 2022.</p>
+            <p>Aplicaciones bancarias y operacionales con ASP.NET MVC 5, .NET 6, SQL Server y Oracle PL/SQL.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>Mantenimiento de funcionalidades de tarjetas de crédito y portal operacional; formularios y reglas de negocio.</li>
+                <li>Consultas, DML y procedimientos almacenados CRUD en SQL Server; trabajo funcional con Oracle PL/SQL y revisión de paquetes SSIS existentes.</li>
+                <li>Validación y revalidación con QA; control de versiones mediante Git y Bitbucket.</li>
+              </ul>
+            </details>
+          </article>
+          <article class="mini-card glass-panel">
+            <h3>Grupo Expro · 2021–2022</h3>
+            <p class="professional-role">Analista Programador Junior.</p>
+            <p>Mantenimiento correctivo y evolutivo del ERP WorkGes y de la aplicación independiente PSOL.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>WorkGes: módulos de RR. HH., finanzas, operaciones y reportabilidad; C#, Web Forms, ADO.NET y SQL Server/T-SQL.</li>
+                <li>PSOL: vistas Razor, formularios, validaciones y controladores con ASP.NET Core MVC (.NET 5).</li>
+                <li>Consumo de servicios REST y SOAP desde C#, ajustes acotados, verificación SQL y retesting con QA.</li>
+              </ul>
+            </details>
+          </article>
+        </div>
+        <p class="professional-note">Los sistemas de empleadores y clientes se describen por su alcance profesional. Los repositorios públicos corresponden a proyectos independientes.</p>
+      </div>
+    </section>
+
+    <section class="modulo-organizacion glass-panel professional-evidence">
+      <h2>ControlLex · Proyecto independiente</h2>
+      <p>Aplicación independiente de gestión jurídica con casos, clientes, roles y usuarios. Los tres módulos de demostración pertenecen a una misma aplicación; el repositorio incluye arquitectura, reglas de negocio y documentación de ejecución.</p>
+      <ul>
+        <li>Separación API, Application, Domain e Infrastructure; reglas de negocio y autorización en backend.</li>
+        <li>Persistencia EF Core / SQL Server, restricción de un caso activo por cliente, concurrencia optimista con rowversion y errores HTTP mediante ProblemDetails.</li>
+        <li>Pruebas unitarias, integración HTTP/SQL Server y pruebas de arquitectura; Docker y GitHub Actions. El README documenta 121 pruebas exitosas en el baseline V1.</li>
+      </ul>
+      <div class="professional-actions">
+        <a class="footer-link" [href]="controlLexRepo" target="_blank" rel="noopener noreferrer">Repositorio, README y documentación</a>
+      </div>
+    </section>
+
+    <section class="modulo-organizacion glass-panel professional-evidence">
+      <h2>Portafolio web · Angular 20</h2>
+      <p>Este sitio es también un proyecto de desarrollo independiente: una entrada profesional directa y recorridos contextuales para empresas, servicios Express y orientación de soluciones.</p>
+      <ul>
+        <li>Angular, TypeScript, Router y componentes organizados por funcionalidades.</li>
+        <li>Navegación contextual, integración de demos en modales, diseño responsivo y animaciones.</li>
+        <li>El repositorio permite revisar la implementación y la estrategia de validación.</li>
+      </ul>
+      <div class="professional-actions">
+        <a class="footer-link" [href]="portfolioRepo" target="_blank" rel="noopener noreferrer">Código Angular de este portafolio</a>
+      </div>
+    </section>
+  </ng-container>
+  <ng-template #commercialIntro>
   <section id="hero-tecnico" class="hero-tecnico glass-panel">
     <p class="hero-kicker">Demos empresariales listas · .NET 8 + Angular</p>
 
@@ -139,7 +251,7 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
     <li><strong>Gestión de usuarios</strong> con seguridad y control de acceso</li>
   </ul>
 </section>
-
+  </ng-template>
 
   <!-- ========================================================= -->
   <!-- 6) GRID DE DEMOS -->
@@ -345,6 +457,7 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
   (focus)="precalentarLegalApp()"  (touchstart)="precalentarLegalApp()"  (click)="abrirModal(m, $event)">
 {{ getCardCtaLabel() }}
 </button>
+<a *ngIf="origenTecnico === 'directo'" class="professional-link" [href]="m.demoDirectUrl" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
 </div>
         <div class="tarjeta-credenciales" *ngIf="m.credenciales as c">
           <p>Credenciales:</p>
@@ -373,7 +486,7 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
 <!-- 9) STACK TÉCNICO -->
 <!-- ========================================================= -->
 <section id="stack-tecnico" class="stack-section glass-panel sr-advanced">
-  <h2>Stack Técnico Utilizado</h2>
+  <h2>{{ origenTecnico === 'directo' ? 'Stack de ControlLex y del portafolio' : 'Stack Técnico Utilizado' }}</h2>
 
   <div class="stack-grid">
 
@@ -425,19 +538,23 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
         <tbody>
           <tr>
             <td>HTML / CSS / JavaScript</td>
-            <td>Frontend desacoplado orientado a evaluación técnica</td>
+            <td>{{ origenTecnico === 'directo' ? 'Interfaz de ControlLex' : 'Frontend desacoplado orientado a evaluación técnica' }}</td>
           </tr>
           <tr>
             <td>Bootstrap</td>
             <td>Estructura visual y layout responsivo</td>
           </tr>
+          <tr *ngIf="origenTecnico === 'directo'">
+            <td>Angular 20 / TypeScript</td>
+            <td>Portafolio y navegación contextual</td>
+          </tr>
           <tr>
             <td>Glassmorphism</td>
-            <td>UI moderna sin interferir en la evaluación lógica</td>
+            <td>UI del portafolio</td>
           </tr>
           <tr>
             <td>GSAP</td>
-            <td>Animaciones suaves y controladas</td>
+            <td>Animaciones del portafolio Angular</td>
           </tr>
         </tbody>
       </table>
@@ -450,7 +567,7 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
   <!-- ========================================================= -->
   <!-- 10) PARA RECLUTADORES -->
   <!-- ========================================================= -->
-  <section id="para-reclutadores" class="reclutadores-section glass-panel sr-advanced">
+  <section *ngIf="origenTecnico !== 'directo'" id="para-reclutadores" class="reclutadores-section glass-panel sr-advanced">
     <h2>Qué puede evaluar un reclutador o líder técnico</h2>
 
     <ul class="reclutadores-list">
@@ -469,7 +586,7 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
 <!-- ========================================================= -->
 <!-- 11) ENFOQUE PROFESIONAL -->
 <!-- ========================================================= -->
-<section id="nivel-objetivo" class="nivel-section glass-panel sr-advanced">
+<section *ngIf="origenTecnico !== 'directo'" id="nivel-objetivo" class="nivel-section glass-panel sr-advanced">
   <h2>Enfoque profesional</h2>
 
   <p>

@@ -1,0 +1,42 @@
+name: Portfolio preview validation
+on:
+  pull_request:
+    paths:
+      - 'clientapp/**'
+      - '.github/workflows/portfolio-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clientapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: clientapp/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/features/tecnico/tecnico.service.spec.ts
+      - name: Install isolated E2E tooling
+        run: npm install --prefix e2e --no-audit --no-fund
+      - name: Install Chromium for E2E
+        run: cd e2e && npx playwright install --with-deps chromium
+      - name: Run E2E acceptance suite
+        run: npm --prefix e2e test
+      - name: Upload E2E evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-e2e-evidence
+          path: |
+            clientapp/e2e/playwright-report/
+            clientapp/e2e/test-results/
+            clientapp/e2e/package-lock.json
+          retention-days: 7
+          if-no-files-found: warn
