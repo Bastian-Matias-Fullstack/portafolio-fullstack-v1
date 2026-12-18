@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const repo = 'https://github.com/Bastian-Matias-Fullstack/ControlLex-demo';
 const portfolio = 'https://github.com/Bastian-Matias-Fullstack/portafolio-fullstack-v1';
-const heading = 'Experiencia empresarial y evidencia técnica';
+const heading = 'Desarrollo de software .NET y Angular';
 const modules = ['casos', 'roles', 'usuarios'];
 
 test.beforeEach(async ({ page }) => {
@@ -33,6 +33,9 @@ test('entrada directa, trayectoria, enlaces y recarga', async ({ page }, testInf
   await expect(page.getByRole('heading', { name: /SII Group/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Grupo Expro/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Freelance/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Portafolio web · Angular 20' })).toBeVisible();
+  await expect(page.locator('.professional-details')).toHaveCount(4);
+  await expect(page.locator('.professional-details[open]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Revisar código y pruebas' })).toHaveAttribute('href', repo);
   await expect(page.getByRole('link', { name: 'Código Angular de este portafolio' })).toHaveAttribute('href', portfolio);
   await expect(page.getByRole('link', { name: 'Contacto profesional', exact: true })).toHaveAttribute('href', /^mailto:/);
@@ -56,7 +59,9 @@ test('navegación desde selector y vuelta al menú', async ({ page }) => {
   await expect(page.getByRole('heading', { name: heading })).toBeVisible();
   await page.getByRole('button', { name: 'Volver al menú' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { name: 'Perfil Técnico / Evaluación' })).toBeVisible();
+  const menuHeading = page.getByRole('heading', { name: 'Perfil Técnico / Evaluación', exact: true });
+  await expect(menuHeading).toHaveCount(1);
+  await expect(menuHeading).toBeVisible();
 });
 
 for (const [origin, banner, destination] of [
@@ -104,4 +109,27 @@ test('cierre de demo con animaciones habilitadas y reapertura', async ({ page })
     await expect(modal).toHaveCount(0);
     await expect(page.locator('body')).not.toHaveClass(/no-scroll/);
   }
+});
+
+test('detalle profesional desplegable y lectura por teclado', async ({ page }) => {
+  await page.goto('/tecnico');
+  const details = page.locator('.professional-details').first();
+  const summary = details.locator('summary');
+  const evidence = details.getByText(/compras confirmadas, productos, SKU/);
+  await expect(evidence).toBeHidden();
+  await summary.focus();
+  await summary.press('Enter');
+  await expect(details).toHaveAttribute('open', '');
+  await expect(evidence).toBeVisible();
+  await summary.press('Enter');
+  await expect(evidence).toBeHidden();
+});
+
+test('referencia Express real con foco conserva el contexto', async ({ page }) => {
+  await page.goto('/tecnico?from=express&ref=real&focus=casos');
+  await expect(page.locator('#express-reference-entry')).toBeVisible();
+  await expect(page.locator('#express-reference-entry h3')).toContainText('referencia real');
+  await expect(page.locator('.professional-details')).toHaveCount(0);
+  await expect(page.locator('#modulo-casos')).toBeVisible();
+  await expect.poll(async () => await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });

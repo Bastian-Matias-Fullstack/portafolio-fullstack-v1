@@ -2457,3 +2457,11 @@ section p {
   .professional-evidence .professional-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .professional-evidence .mini-card { animation: none; will-change: auto; }
+
+/* Detalle desplegable de trayectoria: solo entrada profesional directa. */
+.professional-evidence .professional-role { font-weight: 600; margin-bottom: .5rem; }
+.professional-details { margin-top: .75rem; border-top: 1px solid rgba(103, 210, 255, .18); padding-top: .75rem; }
+.professional-details summary { cursor: pointer; color: #d5f5ff; font-weight: 600; line-height: 1.5; }
+.professional-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.professional-details ul { margin: .65rem 0 0; padding-inline-start: 1.2rem; }
+.professional-details li { line-height: 1.55; margin-bottom: .45rem; }

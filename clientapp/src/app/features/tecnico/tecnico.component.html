@@ -26,10 +26,9 @@
   <ng-container *ngIf="origenTecnico === 'directo'; else commercialIntro">
     <section id="hero-tecnico" class="hero-tecnico glass-panel">
       <p class="hero-kicker">Bastián Espinoza · Desarrollo de software .NET</p>
-      <h1>Experiencia empresarial y evidencia técnica</h1>
+      <h1>Desarrollo de software .NET y Angular</h1>
       <p class="hero-subtitle">
-        Desarrollo y mantenimiento de aplicaciones con C#, ASP.NET, SQL Server, integraciones y Angular.
-        Revisa mi experiencia profesional y el código de proyectos independientes para evaluar mis decisiones técnicas.
+        Experiencia en aplicaciones empresariales con C#, ASP.NET, SQL Server, Oracle e integraciones, complementada con desarrollo independiente en .NET y Angular. Revisa mi trayectoria, decisiones técnicas y proyectos con código disponible.
       </p>
       <div class="hero-ctas">
         <button type="button" class="btn-primary" (click)="scrollToModulos()">Explorar ControlLex</button>
@@ -54,19 +53,55 @@
         <div class="professional-grid">
           <article class="mini-card glass-panel">
             <h3>Freelance · 2024–2026</h3>
-            <p>Backoffice de licencias digitales: gestión operativa de compras confirmadas, productos y disponibilidad. ASP.NET Core, Angular y SQL Server. Proyecto de cliente; código privado.</p>
+            <p class="professional-role">Desarrollador de software .NET | Encargos intermitentes hasta septiembre de 2026.</p>
+            <p>Backoffice de licencias digitales para operación interna y postventa; código privado.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>Análisis de necesidades, alcance MVP y desarrollo de consultas de compradores, compras confirmadas, productos, SKU y disponibilidad.</li>
+                <li>API REST con ASP.NET Core 8, Angular 20, EF Core y SQL Server; validaciones, roles y persistencia.</li>
+                <li>Pruebas, publicación con Azure y soporte evolutivo/correctivo del alcance entregado.</li>
+              </ul>
+            </details>
           </article>
           <article class="mini-card glass-panel">
             <h3>AFP ProVida · 2023–2024</h3>
-            <p>Desarrollo de submódulos previsionales y de RR. HH., lógica de negocio, procedimientos almacenados e integraciones SOAP/WCF, en C# y ASP.NET.</p>
+            <p class="professional-role">Grupo MetLife | Desarrollo de software en aplicaciones previsionales y de RR. HH.</p>
+            <p>Submódulos empresariales con C#, ASP.NET Web Forms, SQL Server y servicios SOAP/WCF.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>Consulta web de personas con filtros, grillas y detalle; lógica C# y T-SQL multitabla mediante procedimientos almacenados, considerando estado y vigencia.</li>
+                <li>Formularios y procesamiento de poderes y facultades de emisores, confirmaciones y estados.</li>
+                <li>Mantenimiento de funcionalidades de RR. HH. e integraciones SOAP/WCF/XML; ajustes en consultas previsionales de saldos y jubilación, con participación en actividades de producción junto al equipo.</li>
+              </ul>
+            </details>
           </article>
           <article class="mini-card glass-panel">
             <h3>SII Group / cliente Citibank · 2022</h3>
-            <p>Aplicaciones operacionales con ASP.NET MVC y Core, SQL Server y Oracle PL/SQL; colaboración con QA y control de versiones.</p>
+            <p class="professional-role">Consultor .NET | Julio–diciembre de 2022.</p>
+            <p>Aplicaciones bancarias y operacionales con ASP.NET MVC 5, .NET 6, SQL Server y Oracle PL/SQL.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>Mantenimiento de funcionalidades de tarjetas de crédito y portal operacional; formularios y reglas de negocio.</li>
+                <li>Consultas, DML y procedimientos almacenados CRUD en SQL Server; trabajo funcional con Oracle PL/SQL y revisión de paquetes SSIS existentes.</li>
+                <li>Validación y revalidación con QA; control de versiones mediante Git y Bitbucket.</li>
+              </ul>
+            </details>
           </article>
           <article class="mini-card glass-panel">
             <h3>Grupo Expro · 2021–2022</h3>
-            <p>Mantenimiento correctivo y evolutivo de WorkGes (ERP) y aplicación independiente PSOL, con Web Forms, ASP.NET Core MVC y SQL Server.</p>
+            <p class="professional-role">Analista Programador Junior.</p>
+            <p>Mantenimiento correctivo y evolutivo del ERP WorkGes y de la aplicación independiente PSOL.</p>
+            <details class="professional-details">
+              <summary>Ver alcance técnico</summary>
+              <ul>
+                <li>WorkGes: módulos de RR. HH., finanzas, operaciones y reportabilidad; C#, Web Forms, ADO.NET y SQL Server/T-SQL.</li>
+                <li>PSOL: vistas Razor, formularios, validaciones y controladores con ASP.NET Core MVC (.NET 5).</li>
+                <li>Consumo de servicios REST y SOAP desde C#, ajustes acotados, verificación SQL y retesting con QA.</li>
+              </ul>
+            </details>
           </article>
         </div>
         <p class="professional-note">Los sistemas de empleadores y clientes se describen por su alcance profesional. Los repositorios públicos corresponden a proyectos independientes.</p>
@@ -75,14 +110,26 @@
 
     <section class="modulo-organizacion glass-panel professional-evidence">
       <h2>ControlLex · Proyecto independiente</h2>
-      <p>Aplicación de gestión jurídica con casos, clientes, roles y usuarios. La misma aplicación contiene los tres módulos que puedes explorar abajo. No es un producto comercial ni acredita operación con SLA.</p>
+      <p>Aplicación independiente de gestión jurídica con casos, clientes, roles y usuarios. Los tres módulos de demostración pertenecen a una misma aplicación; el repositorio incluye arquitectura, reglas de negocio y documentación de ejecución.</p>
       <ul>
         <li>Separación API, Application, Domain e Infrastructure; reglas de negocio y autorización en backend.</li>
-        <li>Persistencia EF Core / SQL Server, concurrencia optimista con rowversion y contratos de errores HTTP.</li>
-        <li>Pruebas unitarias, integración HTTP/SQL Server y pruebas de arquitectura; Docker y GitHub Actions según documentación del repositorio.</li>
+        <li>Persistencia EF Core / SQL Server, restricción de un caso activo por cliente, concurrencia optimista con rowversion y errores HTTP mediante ProblemDetails.</li>
+        <li>Pruebas unitarias, integración HTTP/SQL Server y pruebas de arquitectura; Docker y GitHub Actions. El README documenta 121 pruebas exitosas en el baseline V1.</li>
       </ul>
       <div class="professional-actions">
         <a class="footer-link" [href]="controlLexRepo" target="_blank" rel="noopener noreferrer">Repositorio, README y documentación</a>
+      </div>
+    </section>
+
+    <section class="modulo-organizacion glass-panel professional-evidence">
+      <h2>Portafolio web · Angular 20</h2>
+      <p>Este sitio es también un proyecto de desarrollo independiente: una entrada profesional directa y recorridos contextuales para empresas, servicios Express y orientación de soluciones.</p>
+      <ul>
+        <li>Angular, TypeScript, Router y componentes organizados por funcionalidades.</li>
+        <li>Navegación contextual, integración de demos en modales, diseño responsivo y animaciones.</li>
+        <li>El repositorio permite revisar la implementación y la estrategia de validación.</li>
+      </ul>
+      <div class="professional-actions">
         <a class="footer-link" [href]="portfolioRepo" target="_blank" rel="noopener noreferrer">Código Angular de este portafolio</a>
       </div>
     </section>
@@ -491,11 +538,15 @@ Las demos replican flujos reales con autenticación, roles y reglas de negocio a
         <tbody>
           <tr>
             <td>HTML / CSS / JavaScript</td>
-            <td>Frontend desacoplado orientado a evaluación técnica</td>
+            <td>{{ origenTecnico === 'directo' ? 'Interfaz de ControlLex' : 'Frontend desacoplado orientado a evaluación técnica' }}</td>
           </tr>
           <tr>
             <td>Bootstrap</td>
             <td>Estructura visual y layout responsivo</td>
+          </tr>
+          <tr *ngIf="origenTecnico === 'directo'">
+            <td>Angular 20 / TypeScript</td>
+            <td>Portafolio y navegación contextual</td>
           </tr>
           <tr>
             <td>Glassmorphism</td>
