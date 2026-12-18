@@ -13,3 +13,7 @@ npm --prefix e2e test
 ```
 
 En CI se conserva el reporte HTML y la evidencia de escritorio/móvil. No se alteran dependencias de producción, servicio de demos, configuración Vercel ni main. El paquete de test fija la versión de Playwright; falta consolidar el lockfile independiente tras la primera instalación exitosa.
+
+## Corrección de la primera ejecución
+
+La primera ejecución (11/16) detectó un localizador ambiguo en el menú y tres cierres de modal que no desmontaban el componente en escritorio. Se usa el nombre exacto del botón, se respeta la preferencia de movimiento reducido, y se emite el cierre dentro de la zona de Angular. Se comprueba también la liberación del scroll y reapertura con animaciones normales. La nueva ejecución debe confirmar la hipótesis; no se considera validada hasta contar con el resultado.

@@ -5,7 +5,8 @@ import {
   Output,
   OnInit,
   OnDestroy,
-  ElementRef
+  ElementRef,
+  NgZone
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SafeResourceUrl } from '@angular/platform-browser';
@@ -50,7 +51,8 @@ private destroyed = false;
 
   constructor(
     private el: ElementRef,
-    private legalappWarmupService: LegalappWarmupService
+    private legalappWarmupService: LegalappWarmupService,
+    private ngZone: NgZone
   ) {}
 
   ngOnInit(): void {
@@ -70,6 +72,8 @@ ngOnDestroy(): void {
 iniciarAnimacionEntrada() {
   const overlay = this.el.nativeElement.querySelector('.modal-overlay');
   const contenido = this.el.nativeElement.querySelector('.modal-contenido');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   this.animacion = gsap.timeline();
 
@@ -119,7 +123,7 @@ cerrarModal() {
     this.emitCloseOnce();
   }, 360);
 
-  if (!contenido || !overlay) {
+  if (!contenido || !overlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     this.emitCloseOnce();
     return;
   }
@@ -325,7 +329,8 @@ private emitCloseOnce(): void {
 
   this.closeEmitted = true;
   this.clearTimers();
-  this.cerrar.emit();
+  // GSAP may invoke completion outside Angular's zone; notify the parent inside it.
+  this.ngZone.run(() => this.cerrar.emit());
 }
 
 private clearTimers(): void {

@@ -51,7 +51,7 @@ test('entrada directa, trayectoria, enlaces y recarga', async ({ page }, testInf
 
 test('navegación desde selector y vuelta al menú', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Ver perfil técnico' }).click();
+  await page.getByRole('button', { name: 'Ver perfil técnico', exact: true }).click();
   await expect(page).toHaveURL(/\/tecnico$/);
   await expect(page.getByRole('heading', { name: heading })).toBeVisible();
   await page.getByRole('button', { name: 'Volver al menú' }).click();
@@ -85,7 +85,23 @@ for (const moduleId of modules) {
     await expect(modal).toBeVisible();
     await expect(modal.getByRole('link', { name: 'Ver Código (GitHub)' })).toHaveAttribute('href', repo);
     await expect(modal.locator('iframe[title="Demo funcional"]')).toHaveAttribute('src', direct);
-    await modal.locator('.btn-cerrar').click();
+    await modal.getByRole('button', { name: 'Cerrar demo', exact: true }).click();
     await expect(modal).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveClass(/no-scroll/);
+    await expect(page.locator('html')).not.toHaveClass(/no-scroll/);
   });
 }
+
+test('cierre de demo con animaciones habilitadas y reapertura', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/tecnico');
+  const open = page.locator('#modulo-casos').getByRole('button', { name: 'Abrir demo técnica' });
+  const modal = page.locator('app-modal-demo');
+  for (let i = 0; i < 2; i++) {
+    await open.click();
+    await expect(modal.locator('iframe[title="Demo funcional"]')).toHaveAttribute('src', /demo=casos/);
+    await modal.getByRole('button', { name: 'Cerrar demo', exact: true }).click();
+    await expect(modal).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveClass(/no-scroll/);
+  }
+});
