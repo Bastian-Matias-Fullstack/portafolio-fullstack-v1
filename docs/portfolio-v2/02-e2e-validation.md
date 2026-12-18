@@ -1,0 +1,15 @@
+# Validación E2E del portafolio
+
+Se añaden pruebas Playwright independientes del paquete Angular. Chromium escritorio y emulación Pixel 7. Cada ejecución verifica entrada, recarga, evidencia profesional, enlaces, selector, contextos comerciales, modales e iframe, y ausencia de desbordamiento global en la entrada directa.
+
+Los servicios externos de ControlLex se simulan mediante interceptación localizada para mantener repetibilidad: estas pruebas NO certifican disponibilidad de Render, autenticación real, datos ni flujos del backend. Tampoco prueban el hosting Vercel ni constituyen una auditoría completa de accesibilidad. El acceso público a /tecnico, los tres recorridos reales de ControlLex y la revisión de capturas siguen siendo criterios de aceptación antes de producción.
+
+Ejecutar en Windows/Linux desde clientapp tras npm ci:
+
+```sh
+npm install --prefix e2e --no-audit --no-fund
+npm --prefix e2e run install:chromium
+npm --prefix e2e test
+```
+
+En CI se conserva el reporte HTML y la evidencia de escritorio/móvil. No se alteran dependencias de producción, servicio de demos, configuración Vercel ni main. El paquete de test fija la versión de Playwright; falta consolidar el lockfile independiente tras la primera instalación exitosa.
